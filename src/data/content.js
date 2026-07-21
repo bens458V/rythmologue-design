@@ -59,10 +59,10 @@ export const energies = [
 
 // Statistics presented as standalone, citable facts (GEO).
 export const stats = [
-  { value: '750 000+', label: 'personnes concernées par la FA en France' },
+  { value: 'Plus d’un million', label: 'de patients atteints de FA en France' },
   { value: '×4,8', label: 'risque d’AVC sans prise en charge, précisément ce que le traitement prévient' },
-  { value: '> 10 %', label: 'de prévalence après 80 ans : la FA augmente fortement avec l’âge' },
-  { value: '110–230 000', label: 'nouveaux cas de FA par an en France' },
+  { value: '1 sur 4', label: 'adultes de plus de 40 ans développeront une FA' },
+  { value: 'Près de 230 000', label: 'nouveaux cas de FA par an en France' },
 ]
 
 export const faPagFaq = [

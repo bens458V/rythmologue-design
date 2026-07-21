@@ -10,7 +10,7 @@ export const site = {
   role: 'Rythmologue interventionnelle',
   tagline: 'Rétablir le rythme.',
   taglineEn: "Restoring the heart's rhythm. Interventional electrophysiology, Paris.",
-  phones: ['07 55 50 52 58', '07 61 83 99 92'],
+  phones: ['07 55 50 52 58'],
   email: 'secretariatdramraoui@myeva.ovh',
   doctolib: DOCTOLIB_URL,
   social: {
@@ -63,6 +63,8 @@ export const nav = [
       { label: 'Défibrillateur (DAI)', href: '/traitements/defibrillateur' },
     ],
   },
+  { label: 'Prévention', href: '/prevention' },
+  { label: 'FAQ', href: '/faq' },
   { label: 'Cardio Check-Up', href: '/cardio-check-up' },
   { label: 'Montres connectées', href: '/montres-connectees-telesuivi' },
   { label: 'Blog', href: '/blog' },

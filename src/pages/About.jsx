@@ -4,26 +4,22 @@ import { Container, Section, Eyebrow, Reveal } from '../components/ui/primitives
 import InlineCTA from '../components/ui/InlineCTA'
 import CategoryDropdown from '../components/ui/CategoryDropdown'
 
-const timeline = [
-  { year: '2008–2012', title: 'Internat de cardiologie', org: 'Université de Bordeaux-Segalen' },
-  { year: '2011', title: 'Fellowship', org: 'Columbia Memorial Health · New York' },
-  { year: '2012', title: 'Fellowship', org: 'St Thomas’ Hospital · Londres' },
-  { year: '2012–2016', title: 'Chef de clinique de rythmologie', org: 'Hôpital Haut-Lévêque · Pessac' },
-  { year: '2021', title: 'Executive MSc / MBA, Health Economics', org: 'London School of Economics' },
-  { year: '2020–', title: 'Cheffe d’unité · cardiologie & arythmie', org: 'Hôpital Américain de Paris' },
+const experiences = [
+  { year: '2020 – Présent', name: 'Cardiologue et Rythmologue | Cheffe d’unité', institution: 'département de cardiologie et d’arythmie, Hôpital Américain de Paris' },
+  { year: '2012 – 2016', name: 'Chef de clinique de Rythmologie', institution: 'Hôpital Haut-Lévêque, Pessac' },
+  { year: '2012', name: 'Fellowship', institution: 'St Thomas’ Hospital, Londres' },
+  { year: '2008 – 2012', name: 'Interne en Cardiologie et maladies cardio-vasculaires', institution: 'Université Bordeaux-Segalen' },
+  { year: '2011', name: 'Fellowship', institution: 'Columbia Memorial Health Hospital, New York, NY' },
 ]
 
-// Concise dropdown items — closed shows year + name, open reveals institution + location.
 const diplomas = [
-  { year: '2011', name: 'Échographie cardiaque', institution: 'Université Bordeaux Segalen', location: 'Bordeaux, France' },
-  { year: '2012', name: 'DESS de cardiologie et maladies vasculaires', institution: 'Université Bordeaux Segalen', location: 'Bordeaux, France' },
-  { year: '2012', name: 'Doctorat en sciences médicales', institution: 'Université Bordeaux Segalen', location: 'Bordeaux, France' },
-  { year: '2014', name: 'Master 2 en sciences de la vie et de la santé', institution: 'Université Paris 7 · Diderot', location: 'Paris, France' },
-  { year: '2015', name: 'DIU de rythmologie, stimulation et défibrillation', institution: 'Université Bordeaux Segalen', location: 'Bordeaux, France' },
-  { year: '2021', name: 'Executive MSc / MBA · Health Economics', institution: 'London School of Economics', location: 'Londres, Royaume-Uni' },
+  { year: '2011', name: 'Diplôme interuniversitaire en Échographie cardiaque', institution: 'Université Bordeaux Segalen' },
+  { year: '2012', name: 'Diplôme d’études supérieures spécialisées en cardiologie et maladies vasculaires', institution: 'Université Bordeaux Segalen' },
+  { year: '2012', name: 'Doctorat en sciences médicales', institution: 'Université Bordeaux Segalen' },
+  { year: '2014', name: 'Master 2 en sciences de la vie et de la santé', institution: 'Université Paris 7 – Diderot' },
+  { year: '2015', name: 'Diplôme interuniversitaire en Rythmologie, stimulation et défibrillation cardiaque', institution: 'Université Bordeaux Segalen' },
+  { year: '2021', name: 'Executive MSc in Health Economics, Outcomes and Management in Cardiovascular Sciences (MBA)', institution: 'London School of Economics and Political Science' },
 ]
-
-const experiences = timeline.map((t) => ({ year: t.year, name: t.title, institution: t.org }))
 
 export default function About() {
   return (
@@ -36,7 +32,7 @@ export default function About() {
         crumbs={[{ label: 'À propos' }]}
         eyebrow="Le parcours"
         title="Une experte du rythme cardiaque, formée à Bordeaux, Londres, New York et à la LSE"
-        answer="Le Dr Sana Amraoui est rythmologue interventionnelle et cheffe d’unité du département de cardiologie et d’arythmie de l’Hôpital Américain de Paris. Elle est aussi fondatrice et CEO de Cardio Check-Up."
+        answer="Le Dr Sana Amraoui est rythmologue interventionnelle et cheffe d’unité de rythmologie à l’Hôpital Américain de Paris. Elle est aussi fondatrice et CEO de Cardio Check-Up."
       />
 
       <Section className="py-20">
@@ -52,24 +48,19 @@ export default function About() {
           <Reveal delay={0.1}>
             <div className="space-y-5 text-slate">
               <p className="text-lg text-ink">
-                Une double expertise rare : la médecine de pointe de l’arythmie, et une vision
-                économique de la santé.
+                Le Dr Sana Amraoui est une cardiologue rythmologue reconnue, spécialisée dans la prise en charge des troubles du rythme cardiaque, et notamment de la fibrillation atriale et des ablations complexes. Elle occupe un rôle de premier plan en tant que cheffe d’unité au département de cardiologie et d’arythmie à l’Hôpital Américain de Paris, où elle développe des approches innovantes en rythmologie et en cardiologie interventionnelle, dont l’électroporation, technique de dernière génération dans le traitement de la fibrillation atriale.
               </p>
               <p>
-                Reconnue pour sa prise en charge de la fibrillation atriale et des ablations
-                complexes, le Dr Amraoui développe à l’Hôpital Américain de Paris des approches
-                innovantes en rythmologie et en cardiologie interventionnelle, dont
-                l’électroporation, technique de dernière génération.
+                Son parcours se distingue par une double expertise rare, alliant la médecine de pointe de l’arythmie à une vision plus globale des enjeux de santé. Diplômée en économie de la santé de la prestigieuse London School of Economics, elle intègre les enjeux de santé publique, d’efficience des soins et d’innovation à sa pratique clinique comme à son activité entrepreneuriale, portant ainsi un regard résolument international sur la médecine et l’organisation des soins cardiovasculaires.
               </p>
               <p>
-                Diplômée en économie de la santé de la London School of Economics, elle intègre
-                les enjeux d’efficience des soins et d’innovation à sa pratique clinique comme à
-                son activité entrepreneuriale. Tous ses diplômes ont été obtenus avec la mention
-                <span className="text-gold"> félicitations du jury</span>.
+                Au-delà de son expertise technique, le Dr Amraoui place l’humain et l’écoute au cœur de sa pratique. Convaincue qu’une prise en charge rythmologique de pointe ne saurait se passer d’empathie et de pédagogie envers le patient, elle attache une attention particulière à accompagner chacun dans la compréhension de sa pathologie et de son parcours de soin.
               </p>
               <p>
-                Femme leader dans une sur-spécialité encore très masculine, elle s’engage pour la
-                place des femmes en cardiologie interventionnelle.
+                En parallèle de son activité hospitalière, elle est la fondatrice et CEO de Cardio Check-Up, un centre dédié à la prévention cardiovasculaire et aux bilans personnalisés, illustrant son engagement pour une médecine proactive et accessible.
+              </p>
+              <p>
+                Femme leader dans une sur-spécialité encore peu féminine, le Dr Amraoui s’engage activement pour la place des femmes en cardiologie interventionnelle, à travers la formation et l’inclusion des plus jeunes praticiens et des femmes dans cette discipline. Elle est également engagée sur le plan associatif, portant des valeurs de transmission et d’ouverture au sein de la communauté médicale.
               </p>
             </div>
 
@@ -78,6 +69,7 @@ export default function About() {
               <CategoryDropdown title="Diplômes" items={diplomas} />
               <CategoryDropdown title="Expériences" items={experiences} />
             </div>
+            <p className="mt-4 text-sm text-slate">Tous ses diplômes ont été obtenus avec la mention félicitations du jury.</p>
           </Reveal>
         </Container>
       </Section>

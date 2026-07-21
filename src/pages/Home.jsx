@@ -41,7 +41,7 @@ function HeroHeadline() {
 }
 
 const heroStats = [
-  '750 000+ personnes atteintes de FA en France',
+  'Plus d’un million de patients atteints de FA en France',
   'Ablation par électroporation disponible',
   'Hôpital Américain de Paris · Centre d’expertise',
 ]
@@ -104,7 +104,7 @@ export default function Home() {
             </Reveal>
             <Reveal delay={0.55}>
               <p className="mt-5 max-w-prose text-lg text-brume">
-                Dr Sana Amraoui · Cardiologue rythmologue · Cheffe d’unité, Hôpital Américain de Paris.
+                Dr Sana Amraoui · Cardiologue rythmologue · Cheffe d’unité, Hôpital Américain de Paris et CEO <Link to="/cardio-check-up" className="link-underline">Cardio Check-Up</Link>.
               </p>
             </Reveal>
             <Reveal delay={0.62}>
@@ -162,14 +162,15 @@ export default function Home() {
         <Container>
           <Reveal>
             <div className="mx-auto max-w-def text-center">
-              <Eyebrow>Qu’est-ce qu’une rythmologue ?</Eyebrow>
-              <p className="mx-auto mt-7 font-display text-3xl italic leading-tight text-prune sm:text-4xl">
-                « L’électricien du cœur. »
+              <Eyebrow>Qu’est-ce que la rythmologie ?</Eyebrow>
+              <p className="mt-6 text-lg text-brume">
+                La rythmologie est la branche de la cardiologie dédiée à l’étude et à la prise en charge des troubles du rythme cardiaque. Elle comporte deux volets complémentaires : un volet <strong>diagnostique</strong>, qui permet d’identifier et de caractériser les troubles du rythme cardiaque lorsque celui-ci est trop lent (bradycardie), trop rapide (tachycardie) ou irrégulier (arythmie) ; et un volet <strong>thérapeutique</strong>, qui vise le traitement des arythmies lorsque cela est nécessaire.
               </p>
               <p className="mt-6 text-lg text-brume">
-                Là où le cardiologue veille sur la santé globale du cœur, la rythmologue est l’experte
-                exclusive de son électricité. Diagnostiquer puis corriger un signal devenu chaotique :
-                c’est une sur-spécialité, et c’est tout ce que je pratique.
+                Le <strong>Dr Amraoui est rythmologue interventionnelle</strong>, une spécialisation qui l’engage non seulement dans le diagnostic fin des troubles du rythme, mais également dans leur prise en charge interventionnelle, grâce à des interventions mini-invasives faisant appel aux techniques les plus innovantes.
+              </p>
+              <p className="mt-6 text-lg text-brume">
+                <strong>Le saviez-vous ?</strong> Une personne sur quatre de plus de 40 ans développera une arythmie de type fibrillation atriale au cours de sa vie, faisant de cette arythmie la plus fréquente des troubles du rythme cardiaque. Ce risque augmente nettement avec l’âge, touchant près de 8 personnes sur 10 après 65 ans. Longtemps silencieuse, un patient sur trois ne ressent aucun symptôme, ce qui justifie un dépistage régulier.
               </p>
               <Link to="/faq" className="link-underline mt-6 inline-block text-sm font-semibold text-ardoise">
                 Les questions fréquentes
