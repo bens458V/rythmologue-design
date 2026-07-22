@@ -10,3 +10,5 @@ npm-debug.log*
 /Gemini_Generated_Image_*.png
 /WhatsApp_Image_*.png
 /hero design.png
+.vercel
+.env*
