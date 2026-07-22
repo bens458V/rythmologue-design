@@ -4,6 +4,8 @@ import { Container, Section, Eyebrow, Reveal } from '../components/ui/primitives
 import InlineCTA from '../components/ui/InlineCTA'
 import PhotoFrame from '../components/ui/PhotoFrame'
 import PulseMarker from '../components/brand/PulseMarker'
+import Accordion from '../components/ui/Accordion'
+import EcgRail from '../components/ui/EcgRail'
 import { energies } from '../data/content'
 
 const procSchema = {
@@ -15,6 +17,33 @@ const procSchema = {
     'Intervention mini-invasive neutralisant l’activité électrique anormale du muscle cardiaque par radiofréquence, cryoablation ou électroporation.',
   bodyLocation: 'Cœur',
 }
+
+/* Prose clinique verbatim, structurée en sections (aucune chaîne modifiée).
+   Rendue en accordéon : contenu TOUJOURS présent dans le DOM (GEO). */
+const ABL_SECTIONS = [
+  {
+    h: 'Historique de l’ablation',
+    body: (
+      <>
+        <p>Les premières techniques d’ablation par cathéter ont été développées en France dès 1992. Depuis, cette discipline n’a cessé de progresser, portée par des avancées technologiques majeures en matière de cartographie électro-anatomique et de sources d’énergie, faisant de la France un pionnier mondial de la rythmologie interventionnelle.</p>
+        <p>Le principe fondamental de l’ablation demeure inchangé : neutraliser, par la délivrance d’énergie ciblée, l’activité électrique anormale au sein des zones du muscle cardiaque responsables de l’arythmie, qu’il s’agisse d’un foyer ectopique, d’une voie accessoire, ou d’un circuit de réentrée. L’ablation constitue aujourd’hui le traitement curatif de référence de nombreuses arythmies, notamment le flutter atrial commun, les tachycardies supraventriculaires, et la fibrillation atriale.</p>
+        <p>Cette intervention est réalisée à l’échelle mondiale au sein de plateaux techniques hautement spécialisés, dans des centres de soins accrédités, telles que l’Hôpital Américain de Paris, par des rythmologues interventionnels. En France, le développement de nouvelles technologies pour le traitement des troubles du rythme cardiaque reste une priorité constante, avec pour objectif d’améliorer l’efficacité, la sécurité, et le confort de prise en charge des patients.</p>
+      </>
+    ),
+  },
+  {
+    h: 'Les 3 principales énergies en rythmologie interventionnelle',
+    body: (
+      <>
+        <p><strong>La cryoablation.</strong> Il s’agit du traitement de l’arythmie par le froid (environ -70°C), utilisé historiquement pour certaines arythmies telles que la fibrillation atriale paroxystique. Cette technique ne permet pas la réalisation d’une cartographie électrique fine du cœur, ce qui la rend aujourd’hui largement obsolète et peu adaptée au traitement des arythmies plus complexes, telles que la fibrillation atriale persistante ou les arythmies ventriculaires, pour lesquelles une cartographie 3D précise est indispensable.</p>
+        <p><strong>L’ablation par radiofréquence.</strong> Il s’agit du traitement de l’arythmie par la chaleur, permettant d’inactiver les zones pathologiques du cœur par un effet thermique lésionnel contrôlé. Cette technique s’appuie sur un système de cartographie électro-anatomique 3D, permettant la réalisation d’une carte électrique précise de la cavité cardiaque traitée. Cette cartographie avancée permet de visualiser et de localiser avec exactitude les zones de dysfonctionnement électrique, guidant ainsi l’ablation de façon personnalisée. Elle est particulièrement indiquée lorsqu’une arythmie organisée est associée (flutter atrial, tachycardie atriale), dont la cartographie précise et le traitement nécessitent cette approche. L’utilisation de la cartographie 3D améliore significativement l’efficacité du traitement tout en réduisant les risques de complications, et permet en outre de traiter, dans le même temps opératoire, un éventuel circuit organisé associé.</p>
+        <p><strong>L’électroporation : la technologie de référence.</strong> Il s’agit du traitement de l’arythmie par champ électrique pulsé à haute tension, permettant d’inactiver de façon sélective les zones arythmogènes du cœur. Cette méthode non thermique agit de manière ciblée sur le tissu myocardique, tout en limitant considérablement les effets sur les structures cardiaques et extracardiaques environnantes (œsophage, nerf phrénique, veines pulmonaires). L’efficacité et la sécurité de cette technique ont été démontrées par de nombreuses études cliniques, en faisant aujourd’hui la référence pour le traitement de la fibrillation atriale, y compris dans ses formes persistantes, notamment complexes.</p>
+        <p>La Dr Amraoui est spécialisée dans cette approche innovante d’ablation par électroporation 3D, et prend en charge les arythmies complexes, y compris les formes persistantes de fibrillation atriale et les circuits organisés associés, au sein d’une prise en charge interventionnelle personnalisée et à la pointe de l’innovation technologique. En fonction du type d’arythmie et des comorbidités du patient, une hospitalisation ambulatoire est souvent proposée, permettant une prise en charge plus rapide et un retour à domicile le jour même.</p>
+        <p>Pour plus d’informations, vous pouvez consulter les <a href="https://www.sfcardio.fr/publication/tachycardie-ou-une-anomalie-electrique-par-ablation-endocavitaire" target="_blank" rel="noopener noreferrer">consentements de la Société Française de Cardiologie (SFC) sur l’ablation</a>.</p>
+      </>
+    ),
+  },
+]
 
 export default function Ablation() {
   return (
@@ -31,39 +60,36 @@ export default function Ablation() {
         answer="L’ablation par cathéter est une intervention mini-invasive qui neutralise les zones du muscle cardiaque où se produisent les courts-circuits électriques. Proposée en première intention pour de nombreuses arythmies, elle se pratique dans des structures accréditées comme l’Hôpital Américain de Paris, par le Dr Amraoui."
       />
 
-      {/* Corps clinique complet — texte de référence du Dr Amraoui (verbatim) */}
-      <Section className="py-16">
-        <Container className="max-w-reading">
-          <Reveal>
-            <p className="text-lg text-ink">L’ablation par cathéter constitue aujourd’hui le traitement de référence de la grande majorité des arythmies cardiaques. Cette intervention mini-invasive, réalisée par voie endovasculaire, peut être proposée en première intention pour de nombreux troubles du rythme, offrant une alternative curative plus durable aux traitements médicamenteux, et permettant notamment de s’affranchir des effets indésirables sur le long terme des traitements anti-arythmiques.</p>
-
-            <h2 className="mt-8 font-display text-2xl text-ink">Historique de l’ablation</h2>
-            <p className="mt-4 text-slate">Les premières techniques d’ablation par cathéter ont été développées en France dès 1992. Depuis, cette discipline n’a cessé de progresser, portée par des avancées technologiques majeures en matière de cartographie électro-anatomique et de sources d’énergie, faisant de la France un pionnier mondial de la rythmologie interventionnelle.</p>
-            <p className="mt-4 text-slate">Le principe fondamental de l’ablation demeure inchangé : neutraliser, par la délivrance d’énergie ciblée, l’activité électrique anormale au sein des zones du muscle cardiaque responsables de l’arythmie, qu’il s’agisse d’un foyer ectopique, d’une voie accessoire, ou d’un circuit de réentrée. L’ablation constitue aujourd’hui le traitement curatif de référence de nombreuses arythmies, notamment le flutter atrial commun, les tachycardies supraventriculaires, et la fibrillation atriale.</p>
-            <p className="mt-4 text-slate">Cette intervention est réalisée à l’échelle mondiale au sein de plateaux techniques hautement spécialisés, dans des centres de soins accrédités, telles que l’Hôpital Américain de Paris, par des rythmologues interventionnels. En France, le développement de nouvelles technologies pour le traitement des troubles du rythme cardiaque reste une priorité constante, avec pour objectif d’améliorer l’efficacité, la sécurité, et le confort de prise en charge des patients.</p>
-
-            <h2 className="mt-8 font-display text-2xl text-ink">Les 3 principales énergies en rythmologie interventionnelle</h2>
-            <p className="mt-4 text-slate"><strong>La cryoablation.</strong> Il s’agit du traitement de l’arythmie par le froid (environ -70°C), utilisé historiquement pour certaines arythmies telles que la fibrillation atriale paroxystique. Cette technique ne permet pas la réalisation d’une cartographie électrique fine du cœur, ce qui la rend aujourd’hui largement obsolète et peu adaptée au traitement des arythmies plus complexes, telles que la fibrillation atriale persistante ou les arythmies ventriculaires, pour lesquelles une cartographie 3D précise est indispensable.</p>
-            <p className="mt-4 text-slate"><strong>L’ablation par radiofréquence.</strong> Il s’agit du traitement de l’arythmie par la chaleur, permettant d’inactiver les zones pathologiques du cœur par un effet thermique lésionnel contrôlé. Cette technique s’appuie sur un système de cartographie électro-anatomique 3D, permettant la réalisation d’une carte électrique précise de la cavité cardiaque traitée. Cette cartographie avancée permet de visualiser et de localiser avec exactitude les zones de dysfonctionnement électrique, guidant ainsi l’ablation de façon personnalisée. Elle est particulièrement indiquée lorsqu’une arythmie organisée est associée (flutter atrial, tachycardie atriale), dont la cartographie précise et le traitement nécessitent cette approche. L’utilisation de la cartographie 3D améliore significativement l’efficacité du traitement tout en réduisant les risques de complications, et permet en outre de traiter, dans le même temps opératoire, un éventuel circuit organisé associé.</p>
-            <p className="mt-4 text-slate"><strong>L’électroporation : la technologie de référence.</strong> Il s’agit du traitement de l’arythmie par champ électrique pulsé à haute tension, permettant d’inactiver de façon sélective les zones arythmogènes du cœur. Cette méthode non thermique agit de manière ciblée sur le tissu myocardique, tout en limitant considérablement les effets sur les structures cardiaques et extracardiaques environnantes (œsophage, nerf phrénique, veines pulmonaires). L’efficacité et la sécurité de cette technique ont été démontrées par de nombreuses études cliniques, en faisant aujourd’hui la référence pour le traitement de la fibrillation atriale, y compris dans ses formes persistantes, notamment complexes.</p>
-            <p className="mt-4 text-slate">La Dr Amraoui est spécialisée dans cette approche innovante d’ablation par électroporation 3D, et prend en charge les arythmies complexes, y compris les formes persistantes de fibrillation atriale et les circuits organisés associés, au sein d’une prise en charge interventionnelle personnalisée et à la pointe de l’innovation technologique. En fonction du type d’arythmie et des comorbidités du patient, une hospitalisation ambulatoire est souvent proposée, permettant une prise en charge plus rapide et un retour à domicile le jour même.</p>
-            <p className="mt-4 text-slate">Pour plus d’informations, vous pouvez consulter les <a className="link-underline font-semibold text-ink" href="https://www.sfcardio.fr/publication/tachycardie-ou-une-anomalie-electrique-par-ablation-endocavitaire" target="_blank" rel="noopener noreferrer">consentements de la Société Française de Cardiologie (SFC) sur l’ablation</a>.</p>
-          </Reveal>
+      {/* Corps clinique — chapô + 2 sections verbatim (ABL_SECTIONS). Desktop : split
+          prose ↔ rail ECG sticky. Mobile : accordéon (1ʳᵉ ouverte, contenu dans le DOM). */}
+      <Section className="bg-craie py-16 lg:py-20">
+        <Container>
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,40rem)_1fr] lg:gap-16">
+            <div className="min-w-0">
+              <Reveal>
+                <p className="font-display text-[1.2rem] leading-[1.7] text-encre">L’ablation par cathéter constitue aujourd’hui le traitement de référence de la grande majorité des arythmies cardiaques. Cette intervention mini-invasive, réalisée par voie endovasculaire, peut être proposée en première intention pour de nombreux troubles du rythme, offrant une alternative curative plus durable aux traitements médicamenteux, et permettant notamment de s’affranchir des effets indésirables sur le long terme des traitements anti-arythmiques.</p>
+              </Reveal>
+              <div className="mt-8">
+                <Accordion sections={ABL_SECTIONS} idPrefix="abl-acc" serif />
+              </div>
+            </div>
+            <EcgRail />
+          </div>
         </Container>
       </Section>
 
-      <Section className="py-16">
-        <Container className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
+      <Section className="bg-craie-soft py-16">
+        <Container className="grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:items-center">
           <Reveal>
-            <div className="space-y-5 text-slate">
-              <p className="text-lg text-ink">Neutraliser le court-circuit, restaurer le rythme.</p>
-              <p>
+            <div className="space-y-5 text-ardoise">
+              <p className="font-display text-2xl text-marine">Neutraliser le court-circuit, restaurer le rythme.</p>
+              <p className="leading-relaxed">
                 Le principe : localiser puis inactiver les zones spécifiques du tissu cardiaque
                 responsables de l’arythmie. Les premières techniques ont été développées au CHU de
                 Bordeaux dès 1992 (flutter atrial), puis étendues à la fibrillation atriale à la
                 fin des années 1990.
               </p>
-              <p>
+              <p className="leading-relaxed">
                 Aujourd’hui, l’ablation est réalisée à l’échelle mondiale dans des centres
                 d’expertise, avec une cartographie anatomique du cœur en trois dimensions qui
                 guide le geste au millimètre.
@@ -71,9 +97,11 @@ export default function Ablation() {
             </div>
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="rounded-xl2 border border-ink/8 bg-paper-pure p-7 shadow-card">
-              <p className="font-mono text-2xs uppercase tracking-eyebrow text-gold">Cartographie 3D</p>
-              <p className="mt-3 text-slate">
+            <div className="rounded-xl2 border border-bordeaux/20 bg-bordeaux/[0.04] p-7 shadow-card">
+              <p className="flex items-center gap-3 font-sans font-medium text-2xs uppercase tracking-eyebrow text-bordeaux">
+                <span className="h-px w-6 bg-or/60" aria-hidden />Cartographie 3D
+              </p>
+              <p className="mt-4 leading-relaxed text-ardoise">
                 Une carte électrique et anatomique de la cavité traitée permet de visualiser et de
                 localiser précisément les zones de dysfonctionnement, gage d’efficacité et de
                 sécurité.
@@ -83,7 +111,7 @@ export default function Ablation() {
         </Container>
       </Section>
 
-      <Section className="py-12">
+      <Section className="bg-craie py-12 lg:py-16">
         <Container>
           <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
             <Reveal>
@@ -92,15 +120,15 @@ export default function Ablation() {
             <Reveal delay={0.1}>
               <div>
                 <Eyebrow>En salle d’électrophysiologie</Eyebrow>
-                <h2 className="mt-4 text-3xl font-semibold">Une plateforme technologique de pointe</h2>
-                <p className="mt-4 text-slate">
+                <h2 className="mt-4 text-3xl font-semibold text-marine">Une plateforme technologique de pointe</h2>
+                <p className="mt-4 leading-relaxed text-ardoise">
                   Chaque geste est guidé par une cartographie tridimensionnelle du cœur, dans un
                   centre d’expertise accrédité, l’Hôpital Américain de Paris.
                 </p>
                 <ul className="mt-6 space-y-2.5">
-                  <li className="flex items-start gap-3 text-slate"><PulseMarker /> Cartographie 3D en temps réel</li>
-                  <li className="flex items-start gap-3 text-slate"><PulseMarker /> Centre d’expertise accrédité</li>
-                  <li className="flex items-start gap-3 text-slate"><PulseMarker /> Geste mini-invasif, guidé au millimètre</li>
+                  <li className="flex items-start gap-3 text-ardoise"><PulseMarker /> Cartographie 3D en temps réel</li>
+                  <li className="flex items-start gap-3 text-ardoise"><PulseMarker /> Centre d’expertise accrédité</li>
+                  <li className="flex items-start gap-3 text-ardoise"><PulseMarker /> Geste mini-invasif, guidé au millimètre</li>
                 </ul>
               </div>
             </Reveal>
@@ -108,32 +136,32 @@ export default function Ablation() {
         </Container>
       </Section>
 
-      <Section className="py-16">
+      <Section className="bg-craie-soft py-16 lg:py-20">
         <Container>
           <Reveal>
             <div className="mx-auto mb-10 max-w-2xl text-center">
-              <Eyebrow center>Les 3 énergies</Eyebrow>
-              <h2 className="mt-5 text-3xl font-semibold">Chaleur, froid ou champ électrique</h2>
+              <div className="flex justify-center"><Eyebrow center>Les 3 énergies</Eyebrow></div>
+              <h2 className="mt-5 text-3xl font-semibold text-marine">Chaleur, froid ou champ électrique</h2>
             </div>
           </Reveal>
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-3">
             {energies.map((e, i) => (
               <Reveal key={e.name} delay={i * 0.1}>
-                <div className={`flex h-full flex-col rounded-card border p-7 ${e.badge ? 'border-signal/40 bg-signal/5' : 'border-ink/8 bg-paper-pure'}`}>
+                <div className={`flex h-full flex-col rounded-xl2 border p-7 transition-all duration-200 ${e.badge ? 'border-bordeaux/40 bg-bordeaux/[0.05] shadow-card' : 'border-ardoise/8 bg-craie-pure shadow-card hover:-translate-y-1 hover:shadow-lift'}`}>
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-2xs uppercase tracking-eyebrow text-slate">0{i + 1}</span>
-                    {e.badge && <span className="rounded-full bg-signal/15 px-2.5 py-1 text-2xs font-semibold text-signal-deep">{e.badge}</span>}
+                    <span className="font-display text-sm font-semibold text-or-patine">0{i + 1}</span>
+                    {e.badge && <span className="rounded-full bg-bordeaux/12 px-2.5 py-1 text-2xs font-semibold text-bordeaux">{e.badge}</span>}
                   </div>
-                  <h3 className="mt-4 font-display text-2xl text-ink">{e.name}</h3>
-                  <p className="mt-1 font-mono text-xs text-gold">{e.by}</p>
-                  <p className="mt-4 text-sm text-slate">{e.desc}</p>
+                  <h3 className="mt-4 font-display text-2xl text-marine">{e.name}</h3>
+                  <p className="mt-1 font-sans font-medium text-xs text-or-patine">{e.by}</p>
+                  <p className="mt-4 text-sm leading-relaxed text-brume">{e.desc}</p>
                 </div>
               </Reveal>
             ))}
           </div>
           <Reveal delay={0.1}>
-            <p className="mt-8 max-w-reading text-sm text-slate">
-              Réf. : <a className="link-underline font-semibold text-ink" href="https://www.sfcardio.fr/publication/tachycardie-ou-une-anomalie-electrique-par-ablation-endocavitaire" target="_blank" rel="noopener noreferrer">Consentements SFC sur l’ablation</a>.
+            <p className="mt-8 max-w-reading text-sm text-brume">
+              Réf. : <a className="link-underline font-semibold text-bordeaux" href="https://www.sfcardio.fr/publication/tachycardie-ou-une-anomalie-electrique-par-ablation-endocavitaire" target="_blank" rel="noopener noreferrer">Consentements SFC sur l’ablation</a>.
             </p>
           </Reveal>
         </Container>

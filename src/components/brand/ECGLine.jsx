@@ -37,6 +37,7 @@ export default function ECGLine({
   stroke = 'var(--petrole)',
   height = 90,
   loop = false,
+  strokeWidth = 2,
 }) {
   const reduce = useReducedMotion()
   const d = buildPath(variant)
@@ -55,12 +56,12 @@ export default function ECGLine({
       {/* faint baseline */}
       <line x1="0" y1={BASE} x2={W} y2={BASE} stroke="currentColor" strokeOpacity="0.08" />
       {reduce ? (
-        <path d={d} stroke={stroke} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={d} stroke={stroke} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
       ) : (
         <motion.path
           d={d}
           stroke={stroke}
-          strokeWidth="2"
+          strokeWidth={strokeWidth}
           strokeLinecap="round"
           strokeLinejoin="round"
           initial={{ pathLength: 0, opacity: 0.3 }}

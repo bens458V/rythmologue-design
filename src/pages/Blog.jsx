@@ -33,7 +33,7 @@ export default function Blog() {
                 onClick={() => setActive(f.key)}
                 aria-pressed={active === f.key}
                 className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                  active === f.key ? 'bg-marine text-craie' : 'border border-marine/15 text-brume hover:border-signal hover:text-marine'
+                  active === f.key ? 'bg-bordeaux text-craie' : 'border border-bordeaux/20 text-brume hover:border-bordeaux hover:text-bordeaux'
                 }`}
               >
                 {f.label}
@@ -44,16 +44,16 @@ export default function Blog() {
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {list.map((a, i) => (
               <Reveal key={a.slug} delay={(i % 3) * 0.06}>
-                <Link to={`/blog/${a.slug}`} className="group flex h-full flex-col rounded-xl2 border border-marine/8 bg-craie-pure p-6 shadow-card transition-all duration-200 hover:-translate-y-1 hover:shadow-lift">
+                <Link to={`/blog/${a.slug}`} className="group flex h-full flex-col rounded-xl2 border border-bordeaux/12 bg-craie-pure p-6 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-bordeaux/30 hover:shadow-lift">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="rounded-full bg-signal/10 px-2.5 py-1 text-2xs font-semibold text-signal">
+                    <span className="rounded-full bg-bordeaux/10 px-2.5 py-1 text-2xs font-semibold text-bordeaux">
                       {categoryLabel(a.category)}
                     </span>
-                    <span className="font-mono text-[10px] uppercase tracking-eyebrow text-brume">{a.read} · {a.date}</span>
+                    <span className="font-sans font-medium text-[10px] uppercase tracking-eyebrow text-brume">{a.read} · {a.date}</span>
                   </div>
-                  <h2 className="mt-4 font-display text-xl leading-snug text-marine group-hover:text-signal">{a.title}</h2>
+                  <h2 className="mt-4 font-display text-xl leading-snug text-marine group-hover:text-bordeaux">{a.title}</h2>
                   <p className="mt-3 flex-1 text-sm text-brume">{a.excerpt}</p>
-                  <span className="mt-4 text-sm font-semibold text-signal">Lire →</span>
+                  <span className="mt-4 text-sm font-semibold text-bordeaux">Lire →</span>
                 </Link>
               </Reveal>
             ))}

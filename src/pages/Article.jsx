@@ -10,35 +10,37 @@ import { articles, categoryLabel } from '../data/content'
 function Block({ b }) {
   switch (b.type) {
     case 'h2':
-      return <h2 className="mt-12 font-display text-2xl text-ink sm:text-3xl">{b.text}</h2>
+      return <h2 className="mt-12 font-display text-2xl text-marine sm:text-3xl">{b.text}</h2>
     case 'h3':
-      return <h3 className="mt-8 font-display text-xl text-ink">{b.text}</h3>
+      return <h3 className="mt-8 font-display text-xl text-marine">{b.text}</h3>
     case 'list':
       return (
         <ul className="mt-5 space-y-2.5">
           {b.items.map((it, i) => (
-            <li key={i} className="flex gap-3 text-slate">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-signal" aria-hidden />
-              <span className="leading-relaxed">{it}</span>
+            <li key={i} className="flex gap-3">
+              <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-bordeaux" aria-hidden />
+              <span className="font-display text-[1.0625rem] leading-[1.6] text-encre">{it}</span>
             </li>
           ))}
         </ul>
       )
     case 'quote':
       return (
-        <figure className="my-10 border-l-2 border-prune pl-6">
-          <blockquote className="font-display text-2xl italic leading-snug text-prune">{b.text}</blockquote>
-          {b.cite && <figcaption className="mt-3 font-mono text-2xs uppercase tracking-eyebrow text-brume">— {b.cite}</figcaption>}
+        <figure className="my-10 border-l-2 border-bordeaux pl-6">
+          <blockquote className="font-display text-2xl italic leading-snug text-bordeaux">{b.text}</blockquote>
+          {b.cite && <figcaption className="mt-3 font-sans font-medium text-2xs uppercase tracking-eyebrow text-brume">— {b.cite}</figcaption>}
         </figure>
       )
     case 'tip': {
+      // Astuce ordinaire = accent bordeaux ; astuce urgente = accent or (se distingue
+      // sans virer au rouge/corail, proscrits par la charte). or-patine = AA sur ivoire.
       const urgent = b.tone === 'urgent'
       return (
-        <aside className={`my-8 rounded-xl2 border p-6 ${urgent ? 'border-alert/40 bg-alert/5' : 'border-petrole/30 bg-petrole/5'}`}>
+        <aside className={`my-8 rounded-xl2 border p-6 ${urgent ? 'border-or/50 bg-or/8' : 'border-bordeaux/25 bg-bordeaux/5'}`}>
           {b.title && (
-            <p className={`font-mono text-2xs uppercase tracking-eyebrow ${urgent ? 'text-alert' : 'text-petrole'}`}>{b.title}</p>
+            <p className={`font-sans font-medium text-2xs uppercase tracking-eyebrow ${urgent ? 'text-or-patine' : 'text-bordeaux'}`}>{b.title}</p>
           )}
-          <p className="mt-2 text-slate leading-relaxed">{b.text}</p>
+          <p className="mt-2 font-display text-[1.0625rem] leading-[1.72] text-encre">{b.text}</p>
         </aside>
       )
     }
@@ -51,7 +53,7 @@ function Block({ b }) {
       )
     case 'p':
     default:
-      return <p className="mt-5 text-slate leading-relaxed">{b.text}</p>
+      return <p className="mt-5 font-display text-[1.0625rem] leading-[1.72] text-encre">{b.text}</p>
   }
 }
 
@@ -65,7 +67,7 @@ export default function Article() {
         <Container>
           <p className="eyebrow justify-center">Article introuvable</p>
           <h1 className="mt-5 text-3xl">Cet article n’existe pas ou a été déplacé.</h1>
-          <Link to="/blog" className="link-underline mt-6 inline-block text-sm font-semibold text-ink">← Retour au blog</Link>
+          <Link to="/blog" className="link-underline mt-6 inline-block text-sm font-semibold text-bordeaux">← Retour au blog</Link>
         </Container>
       </Section>
     )
@@ -85,7 +87,7 @@ export default function Article() {
 
       <Section className="py-14">
         <Container className="mx-auto max-w-reading">
-          <p className="mb-8 font-mono text-2xs uppercase tracking-eyebrow text-brume">
+          <p className="mb-8 font-sans font-medium text-2xs uppercase tracking-eyebrow text-brume">
             {article.author} · {article.read} · {article.date}
           </p>
           <Reveal>
@@ -95,10 +97,10 @@ export default function Article() {
               ))}
             </div>
           </Reveal>
-          <p className="mt-12 text-sm text-slate">
+          <p className="mt-12 text-sm text-brume">
             Cet article est informatif et ne remplace pas une consultation médicale.
           </p>
-          <Link to="/blog" className="link-underline mt-6 inline-block text-sm font-semibold text-ink">← Tous les articles</Link>
+          <Link to="/blog" className="link-underline mt-6 inline-block text-sm font-semibold text-bordeaux">← Tous les articles</Link>
         </Container>
       </Section>
 

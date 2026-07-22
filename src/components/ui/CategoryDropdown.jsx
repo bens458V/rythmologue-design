@@ -42,7 +42,7 @@ export default function CategoryDropdown({ title, items = [] }) {
                   key={`${it.year}-${it.name}`}
                   className="flex flex-col gap-0.5 border-t border-marine/8 py-2.5 sm:flex-row sm:items-baseline sm:gap-3"
                 >
-                  <span className="shrink-0 font-mono text-[11px] text-or-patine sm:w-12">{it.year}</span>
+                  <span className="shrink-0 font-display text-[0.8125rem] font-semibold text-or-patine sm:w-12">{it.year}</span>
                   <span className="flex-1">
                     <span className="font-display text-sm text-marine">{it.name}</span>
                     {it.institution && <span className="block text-xs text-brume">{it.institution}</span>}

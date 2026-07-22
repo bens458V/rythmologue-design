@@ -16,12 +16,12 @@ export default function Hub({ path, eyebrow, title, answer, crumbs, items, video
           <div className="grid gap-4 sm:grid-cols-2">
             {items.map((it, i) => (
               <Reveal key={it.href} delay={i * 0.06}>
-                <Link to={it.href} className="group flex items-center justify-between gap-4 rounded-card border border-ink/8 bg-paper-pure p-6 shadow-card transition-all hover:-translate-y-0.5 hover:border-signal/40 hover:shadow-lift">
+                <Link to={it.href} className="group flex h-full items-center justify-between gap-4 rounded-card border border-bordeaux/12 bg-craie-pure p-6 shadow-card transition-all hover:-translate-y-0.5 hover:border-bordeaux/40 hover:shadow-lift">
                   <div>
-                    <h2 className="font-display text-xl text-ink">{it.label}</h2>
-                    {it.desc && <p className="mt-1 text-sm text-slate">{it.desc}</p>}
+                    <h2 className="font-display text-xl text-marine">{it.label}</h2>
+                    {it.desc && <p className="mt-1 text-sm text-brume">{it.desc}</p>}
                   </div>
-                  <span className="text-signal transition-transform group-hover:translate-x-1">→</span>
+                  <span className="text-bordeaux transition-transform group-hover:translate-x-1">→</span>
                 </Link>
               </Reveal>
             ))}
@@ -45,8 +45,8 @@ export default function Hub({ path, eyebrow, title, answer, crumbs, items, video
                     <YouTubeEmbed url={v.url} title={v.title} />
                     <figcaption className="mt-3">
                       <div className="flex items-center gap-2">
-                        <span className="rounded-full bg-signal/10 px-2.5 py-0.5 text-2xs font-semibold text-signal">{v.audience}</span>
-                        <span className="font-mono text-[10px] uppercase tracking-eyebrow text-brume">{v.duration}</span>
+                        <span className="rounded-full bg-bordeaux/10 px-2.5 py-0.5 text-2xs font-semibold text-bordeaux">{v.audience}</span>
+                        <span className="font-sans font-medium text-[10px] uppercase tracking-eyebrow text-brume">{v.duration}</span>
                       </div>
                       <p className="mt-2 font-display text-xl text-marine">{v.title}</p>
                       <p className="mt-1 text-sm text-brume">{v.desc}</p>

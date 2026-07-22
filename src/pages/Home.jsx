@@ -1,31 +1,46 @@
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import Seo, { physicianSchema } from '../components/ui/Seo'
-import { Container, Section, Eyebrow, Button, Reveal } from '../components/ui/primitives'
+import { Container, Section, Eyebrow, Reveal } from '../components/ui/primitives'
 import PhotoFrame from '../components/ui/PhotoFrame'
 import ECGLine from '../components/brand/ECGLine'
 import { DOCTOLIB_URL, site } from '../data/site'
-import { conditions, energies, faPagFaq, articles } from '../data/content'
+import { articles } from '../data/content'
 
 const ease = [0.22, 1, 0.36, 1]
 
-/* Hero headline animated word-by-word (staggerChildren) with reduced-motion guard. */
+// Portrait local (robuste en prod) — substituable par le HD Wix sans autre changement.
+const HERO_PHOTO = '/dr_photo.jpeg'
+
+// Voile bordeaux dense à gauche → transparent à droite (texte blanc/or AAA), réf p2-immersif.
+const HERO_VEIL = {
+  background:
+    'linear-gradient(100deg, rgba(36,7,20,.97) 0%, rgba(52,10,30,.92) 30%, rgba(70,16,42,.60) 52%, rgba(84,22,52,.20) 72%, rgba(84,22,52,0) 90%), linear-gradient(0deg, rgba(22,4,13,.55) 0%, transparent 42%), radial-gradient(52% 60% at 88% 8%, rgba(201,169,110,.14), transparent 62%)',
+}
+
+// Barre 3 cellules — 'bordeaux' (bande sombre) OU 'ivoire' (ivoire bordé or). L'équipe tranche.
+const INFOBAR_VARIANT = 'bordeaux'
+
+/* Hero headline animée mot à mot (stagger) sur le voile sombre — garde reduced-motion. */
 function HeroHeadline() {
   const reduce = useReducedMotion()
   const lines = [['L’électricité'], ['du', 'cœur.'], ['Maîtrisée.']]
   let wordIndex = 0
   return (
-    <h1 className="font-display text-5xl font-semibold leading-[1.05] tracking-tightish text-marine sm:text-6xl lg:text-7xl">
+    <h1
+      className="font-display text-4xl font-semibold leading-[1.05] tracking-tightish text-craie sm:text-6xl lg:text-7xl"
+      style={{ textShadow: '0 2px 30px rgba(0,0,0,.28)' }}
+    >
       {lines.map((line, li) => (
         <span key={li} className="block">
           {line.map((word) => {
             const i = wordIndex++
             const accent = word === 'Maîtrisée.'
-            if (reduce) return <span key={i} className={accent ? 'italic text-or-patine' : ''}>{word} </span>
+            if (reduce) return <span key={i} className={accent ? 'italic text-or-clair' : ''}>{word} </span>
             return (
               <motion.span
                 key={i}
-                className={`inline-block ${accent ? 'italic text-or-patine' : ''}`}
+                className={`inline-block ${accent ? 'italic text-or-clair' : ''}`}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.15 + i * 0.08, duration: 0.6, ease }}
@@ -75,6 +90,59 @@ const authority = [
   { tag: 'Chaîne', title: '@drsanaamraoui', org: 'YouTube', href: site.social.youtube },
 ]
 
+/* Barre d'infos pratiques — 3 cellules recolorées (hors marine). Réf p1/p2 itération 6. */
+const IconCal = () => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5" /><path d="M3 9h18M8 2.5v4M16 2.5v4" /></svg>
+)
+const IconPhone = () => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7A2 2 0 0 1 22 16.9z" /></svg>
+)
+const IconAward = () => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="9" r="6" /><path d="M8.5 14 7 22l5-3 5 3-1.5-8" /></svg>
+)
+
+function InfoBar() {
+  const dark = INFOBAR_VARIANT === 'bordeaux'
+  const cells = [
+    { as: 'a', href: DOCTOLIB_URL, ext: true, icon: <IconCal />, t: 'Prendre rendez-vous', l: 'Consultations à l’Hôpital Américain de Paris' },
+    { as: 'a', href: `tel:${site.phones[0].replace(/\s/g, '')}`, icon: <IconPhone />, t: 'Secrétariat', l: <b className={`font-sans text-[13px] font-semibold tracking-wide ${dark ? 'text-or-clair' : 'text-bordeaux'}`}>{site.phones[0]}</b> },
+    { as: 'div', icon: <IconAward />, t: 'Expertise', l: 'Ablation par électroporation · Centre d’expertise' },
+  ]
+  const divide = dark ? 'border-or/15' : 'border-or/25'
+  return (
+    <Section
+      aria-label="Informations pratiques"
+      className={dark ? 'bg-gradient-to-b from-encre to-encre-nuit text-craie' : 'border-y border-or/40 bg-craie'}
+    >
+      <Container className="grid px-0 sm:grid-cols-3">
+        {cells.map((c, i) => {
+          const inner = (
+            <Reveal delay={i * 0.08}>
+              <div
+                className={`flex items-start gap-4 px-6 py-8 sm:px-7 ${i < 2 ? `sm:border-r ${divide}` : ''} ${i < cells.length - 1 ? `border-b sm:border-b-0 ${divide}` : ''}`}
+              >
+                <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-card border ${dark ? 'border-or/35 bg-or/10 text-or-clair' : 'border-or/40 bg-or/10 text-or-patine'}`}>
+                  {c.icon}
+                </span>
+                <span className="min-w-0">
+                  <span className={`block font-display text-base font-semibold ${dark ? 'text-craie' : 'text-marine'}`}>{c.t}</span>
+                  <span className={`mt-1 block text-sm leading-relaxed ${dark ? 'text-craie/75' : 'text-ardoise'}`}>{c.l}</span>
+                </span>
+              </div>
+            </Reveal>
+          )
+          const hover = dark ? 'transition-colors hover:bg-or/5' : 'transition-colors hover:bg-or/8'
+          if (c.as === 'a') {
+            const extra = c.ext ? { target: '_blank', rel: 'noopener noreferrer' } : {}
+            return <a key={i} href={c.href} className={`block ${hover}`} {...extra}>{inner}</a>
+          }
+          return <div key={i}>{inner}</div>
+        })}
+      </Container>
+    </Section>
+  )
+}
+
 export default function Home() {
   return (
     <>
@@ -84,70 +152,112 @@ export default function Home() {
         schema={physicianSchema}
       />
 
-      {/* ── A · HERO (light — calm on arrival, Change 2) ──────────────────── */}
-      <Section className="relative overflow-hidden bg-craie text-ardoise">
-        <div className="absolute inset-0 bg-grid opacity-60" aria-hidden />
-        <div className="absolute -right-40 -top-24 -z-0 h-[520px] w-[520px] rounded-full bg-signal/5 blur-3xl" aria-hidden />
-        <Container className="relative grid items-center gap-10 pb-14 pt-28 sm:pt-36 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:pb-20 lg:pt-44">
-          {/* Text — left */}
-          <div>
-            <Reveal>
-              <p className="eyebrow">Cardiologue · Rythmologue interventionnelle</p>
-            </Reveal>
-            <div className="mt-5">
-              <HeroHeadline />
-            </div>
-            <Reveal delay={0.5}>
-              <div className="mt-6 max-w-prose">
-                <ECGLine variant="resolved" height={52} stroke="#1C5E63" />
-              </div>
-            </Reveal>
-            <Reveal delay={0.55}>
-              <p className="mt-5 max-w-prose text-lg text-brume">
-                Dr Sana Amraoui · Cardiologue rythmologue · Cheffe d’unité, Hôpital Américain de Paris et CEO <Link to="/cardio-check-up" className="link-underline">Cardio Check-Up</Link>.
-              </p>
-            </Reveal>
-            <Reveal delay={0.62}>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-                <Button href={DOCTOLIB_URL} target="_blank" rel="noopener noreferrer" variant="primary" className="w-full sm:w-auto">
-                  Prendre rendez-vous
-                </Button>
-                <a
-                  href="#approche"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-card border border-marine/30 px-6 py-3.5 text-sm font-semibold text-marine transition-colors hover:border-signal hover:text-signal sm:w-auto"
-                >
-                  Découvrir mon approche
-                </a>
-              </div>
-            </Reveal>
+      {/* ── A · HERO IMMERSIF (photo pleine page + voile bordeaux, texte blanc/or) ── */}
+      <Section className="grain relative isolate overflow-hidden bg-[#2a0816] text-craie">
+        {/* Fond desktop : 3 couches, une seule source d'image */}
+        <div className="absolute inset-0 z-0 hidden lg:block" aria-hidden>
+          <img
+            src={HERO_PHOTO}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover"
+            style={{ transform: 'scale(1.5)', filter: 'blur(28px) saturate(.8) brightness(.7)' }}
+          />
+          <div
+            className="absolute inset-y-0 right-0 w-[56%]"
+            style={{
+              WebkitMaskImage: 'linear-gradient(90deg,transparent 0%,#000 24%,#000 84%,transparent 100%)',
+              maskImage: 'linear-gradient(90deg,transparent 0%,#000 24%,#000 84%,transparent 100%)',
+            }}
+          >
+            <img
+              src={HERO_PHOTO}
+              alt=""
+              className="h-full w-full object-cover"
+              style={{ objectPosition: '55% 10%', filter: 'grayscale(.08) sepia(.10) contrast(1.02)' }}
+            />
           </div>
+          <div className="absolute inset-0" style={HERO_VEIL} />
+        </div>
 
-          {/* Photo — gradient-fade cut-out (background removed), right */}
-          <div className="relative">
-            <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-              <img
-                src="/hero-amraoui-v3.png"
-                alt="Dr Sana Amraoui, cardiologue rythmologue"
-                className="relative z-10 mx-auto w-auto max-h-[420px] object-contain object-bottom sm:max-h-[520px] lg:ml-auto lg:mr-0 lg:max-h-[600px]"
-              />
-              {/* cream fades from the left into the photo */}
-              <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-r from-craie from-5% via-craie/0 via-55% to-transparent" aria-hidden />
+        {/* Bandeau photo — mobile */}
+        <div className="relative z-0 lg:hidden">
+          <img
+            src={HERO_PHOTO}
+            alt="Dr Sana Amraoui, cardiologue rythmologue"
+            className="h-[44vh] min-h-[300px] w-full object-cover"
+            style={{
+              objectPosition: '50% 8%',
+              WebkitMaskImage: 'linear-gradient(180deg,#000 58%,transparent 100%)',
+              maskImage: 'linear-gradient(180deg,#000 58%,transparent 100%)',
+            }}
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2a0816] via-transparent to-transparent" aria-hidden />
+        </div>
+
+        {/* Copie */}
+        <div className="relative z-10 flex items-center bg-gradient-to-b from-[#37152a] to-[#2a0816] lg:min-h-[88vh] lg:bg-none">
+          <Container className="w-full py-12 lg:py-24">
+            <div className="max-w-[600px] pt-2 lg:pt-8">
+              <Reveal>
+                <p className="flex items-center gap-2.5 font-sans text-2xs font-semibold uppercase tracking-[0.24em] text-or-clair">
+                  <span className="h-px w-6 bg-or-clair" aria-hidden />
+                  Cardiologue · Rythmologue interventionnelle
+                </p>
+              </Reveal>
+              <div className="mt-5">
+                <HeroHeadline />
+              </div>
+              <Reveal delay={0.45}>
+                <div className="mt-6 max-w-[280px]">
+                  <ECGLine variant="resolved" height={44} strokeWidth={1.5} stroke="#E4C88E" />
+                </div>
+              </Reveal>
+              <Reveal delay={0.5}>
+                <p className="mt-5 max-w-[46ch] text-lg text-craie/90">
+                  Dr Sana Amraoui · Cardiologue rythmologue · Cheffe d’unité, Hôpital Américain de Paris et CEO <Link to="/cardio-check-up" className="font-semibold text-or-clair underline-offset-4 hover:underline">Cardio Check-Up</Link>.
+                </p>
+              </Reveal>
+              <Reveal delay={0.58}>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+                  <a
+                    href={DOCTOLIB_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex w-full items-center justify-center gap-2 rounded-card bg-bordeaux-soft px-6 py-3.5 text-sm font-semibold text-craie shadow-btn transition-all duration-300 hover:-translate-y-0.5 hover:bg-bordeaux hover:shadow-btn-hover sm:w-auto"
+                  >
+                    Prendre rendez-vous
+                    <span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden>→</span>
+                  </a>
+                  <a
+                    href="#approche"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-card border border-craie/40 px-6 py-3.5 text-sm font-semibold text-craie transition-colors hover:border-or-clair hover:text-or-clair sm:w-auto"
+                  >
+                    Découvrir mon approche
+                  </a>
+                </div>
+              </Reveal>
             </div>
-          </div>
-        </Container>
+          </Container>
+        </div>
 
-        {/* Bottom stat strip */}
-        <div className="relative border-t border-marine/10">
-          <Container className="grid gap-3 py-5 sm:grid-cols-3">
+        {/* Bandeau chiffres — sur le voile, bas du hero (fond renforcé + contraste lisible) */}
+        <div className="relative z-10 border-t border-or/25 bg-[#1a0410]/55 backdrop-blur-sm">
+          <Container className="grid gap-x-6 gap-y-2 py-4 sm:grid-cols-3">
             {heroStats.map((s) => (
-              <p key={s} className="font-mono text-[11px] uppercase tracking-[0.12em] text-brume">{s}</p>
+              <p key={s} className="flex items-start gap-2 font-sans font-medium text-[13px] uppercase tracking-[0.08em] leading-snug text-craie/95">
+                <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-or-clair" aria-hidden />
+                {s}
+              </p>
             ))}
           </Container>
         </div>
       </Section>
 
-      {/* ── B · TRUST BAR ─────────────────────────────────────────────────── */}
-      <Section className="border-b border-ardoise/8 bg-craie-soft/50">
+      {/* ── Barre 3 cellules (recolorée, hors marine) ── */}
+      <InfoBar />
+
+      {/* ── B · TRUST BAR ── */}
+      <Section className="border-b border-ardoise/8 bg-craie-soft">
         <Container className="py-6">
           <div className="scroll-strip flex snap-x snap-mandatory gap-x-8 gap-y-2 overflow-x-auto sm:flex-wrap sm:justify-center sm:overflow-visible">
             {institutions.map((n) => (
@@ -157,50 +267,61 @@ export default function Home() {
         </Container>
       </Section>
 
-      {/* ── C · WHAT IS A RYTHMOLOGUE ─────────────────────────────────────── */}
-      <Section id="approche" className="py-20 lg:py-28">
+      {/* ── COMPRENDRE — Qu'est-ce que la rythmologie (split latéral : prose ↔ ECG animé) ── */}
+      <Section id="approche" className="bg-craie py-20 lg:py-28">
         <Container>
-          <Reveal>
-            <div className="mx-auto max-w-def text-center">
-              <Eyebrow>Qu’est-ce que la rythmologie ?</Eyebrow>
-              <p className="mt-6 text-lg text-brume">
-                La rythmologie est la branche de la cardiologie dédiée à l’étude et à la prise en charge des troubles du rythme cardiaque. Elle comporte deux volets complémentaires : un volet <strong>diagnostique</strong>, qui permet d’identifier et de caractériser les troubles du rythme cardiaque lorsque celui-ci est trop lent (bradycardie), trop rapide (tachycardie) ou irrégulier (arythmie) ; et un volet <strong>thérapeutique</strong>, qui vise le traitement des arythmies lorsque cela est nécessaire.
-              </p>
-              <p className="mt-6 text-lg text-brume">
-                Le <strong>Dr Amraoui est rythmologue interventionnelle</strong>, une spécialisation qui l’engage non seulement dans le diagnostic fin des troubles du rythme, mais également dans leur prise en charge interventionnelle, grâce à des interventions mini-invasives faisant appel aux techniques les plus innovantes.
-              </p>
-              <p className="mt-6 text-lg text-brume">
-                <strong>Le saviez-vous ?</strong> Une personne sur quatre de plus de 40 ans développera une arythmie de type fibrillation atriale au cours de sa vie, faisant de cette arythmie la plus fréquente des troubles du rythme cardiaque. Ce risque augmente nettement avec l’âge, touchant près de 8 personnes sur 10 après 65 ans. Longtemps silencieuse, un patient sur trois ne ressent aucun symptôme, ce qui justifie un dépistage régulier.
-              </p>
-              <Link to="/faq" className="link-underline mt-6 inline-block text-sm font-semibold text-ardoise">
-                Les questions fréquentes
-              </Link>
-            </div>
-          </Reveal>
+          <div className="grid items-stretch gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+            <Reveal>
+              <div className="max-w-xl">
+                <h2 className="text-3xl sm:text-4xl">Qu’est-ce que la rythmologie ?</h2>
+                <p className="mt-6 text-lg text-brume">
+                  La rythmologie est la branche de la cardiologie dédiée à l’étude et à la prise en charge des troubles du rythme cardiaque. Elle comporte deux volets complémentaires : un volet <strong className="font-semibold text-ardoise">diagnostique</strong>, qui permet d’identifier et de caractériser les troubles du rythme cardiaque lorsque celui-ci est trop lent (bradycardie), trop rapide (tachycardie) ou irrégulier (arythmie) ; et un volet <strong className="font-semibold text-ardoise">thérapeutique</strong>, qui vise le traitement des arythmies lorsque cela est nécessaire.
+                </p>
+                <p className="mt-6 text-lg text-brume">
+                  Le <strong className="font-semibold text-ardoise">Dr Amraoui est rythmologue interventionnelle</strong>, une spécialisation qui l’engage non seulement dans le diagnostic fin des troubles du rythme, mais également dans leur prise en charge interventionnelle, grâce à des interventions mini-invasives faisant appel aux techniques les plus innovantes.
+                </p>
+                <p className="mt-6 text-lg text-brume">
+                  <strong className="font-semibold text-ardoise">Le saviez-vous ?</strong> Une personne sur quatre de plus de 40 ans développera une arythmie de type fibrillation atriale au cours de sa vie, faisant de cette arythmie la plus fréquente des troubles du rythme cardiaque. Ce risque augmente nettement avec l’âge, touchant près de 8 personnes sur 10 après 65 ans. Longtemps silencieuse, un patient sur trois ne ressent aucun symptôme, ce qui justifie un dépistage régulier.
+                </p>
+                <Link to="/faq" className="link-underline mt-6 inline-block text-sm font-semibold text-ardoise">
+                  Les questions fréquentes
+                </Link>
+              </div>
+            </Reveal>
+            {/* Panneau signature « tracé vivant » — ECG animé, desktop uniquement (allège le mobile) */}
+            <Reveal delay={0.1} className="hidden h-full lg:block">
+              <div className="grain grain-dark relative flex h-full min-h-[300px] items-center justify-center overflow-hidden rounded-xl2 bg-gradient-to-br from-encre to-encre-nuit p-10">
+                <ECGLine variant="calm" height={200} strokeWidth={1} stroke="#E4C88E" className="absolute inset-x-8 top-1/2 -translate-y-1/2 opacity-[0.12]" />
+                <ECGLine variant="resolved" height={120} strokeWidth={1.5} stroke="#E4C88E" loop className="relative z-10 w-full" />
+              </div>
+            </Reveal>
+          </div>
         </Container>
       </Section>
 
-      {/* ── D · CONDITIONS ────────────────────────────────────────────────── */}
-      <Section className="py-16 lg:py-20">
+      {/* ── [02] IDENTIFIER — vos symptômes ── */}
+      <Section className="bg-craie-soft py-16 lg:py-24">
         <Container>
           <Reveal>
             <div className="mx-auto mb-12 max-w-2xl text-center">
-              <Eyebrow center>Vos symptômes</Eyebrow>
-              <h2 className="mt-5 text-3xl sm:text-4xl">Mettre un nom sur ce que ressent votre cœur</h2>
+              <div className="flex justify-center">
+                <Eyebrow center>Vos symptômes</Eyebrow>
+              </div>
+              <h2 className="mt-3 text-3xl sm:text-4xl">Mettre un nom sur ce que ressent votre cœur</h2>
             </div>
           </Reveal>
-          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {conditionCards.map((c, i) => (
               <Reveal key={c.slug} delay={i * 0.08} className={i === 0 ? 'md:col-span-2 lg:col-span-1' : ''}>
                 <Link
-                  to={c.slug.startsWith('..') ? `/${c.slug.replace('../', '')}` : `/arythmies/${c.slug}`}
-                  className="group flex h-full flex-col justify-between rounded-xl2 border border-ardoise/8 bg-craie-pure p-7 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-prune/40 hover:shadow-lift"
+                  to={`/arythmies/${c.slug}`}
+                  className="group flex h-full flex-col justify-between rounded-xl2 border border-ardoise/8 bg-craie-pure p-7 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-bordeaux/40 hover:shadow-lift"
                 >
                   <div>
-                    <h3 className="font-display text-2xl text-ardoise">{c.name}</h3>
+                    <h3 className="font-display text-2xl text-marine">{c.name}</h3>
                     <p className="mt-3 text-sm text-brume">{c.stat}</p>
                   </div>
-                  <span className="mt-6 text-sm font-semibold text-prune">En savoir plus →</span>
+                  <span className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-bordeaux">En savoir plus <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span></span>
                 </Link>
               </Reveal>
             ))}
@@ -208,15 +329,17 @@ export default function Home() {
         </Container>
       </Section>
 
-      {/* ── E · TREATMENTS (ECG signature) ────────────────────────────────── */}
-      <Section className="relative overflow-hidden bg-encre py-20 text-craie lg:py-28">
-        <ECGLine variant="resolved" height={120} className="absolute inset-x-0 top-12 opacity-25" stroke="#2E8A8F" loop />
-        <Container className="relative">
+      {/* ── [03] TRAITER — mes traitements (bande sombre, signature ECG) ── */}
+      <Section className="grain grain-dark relative overflow-hidden bg-gradient-to-b from-encre to-encre-nuit py-20 text-craie lg:py-28">
+        <ECGLine variant="resolved" height={120} className="absolute inset-x-0 top-14 z-0 opacity-20" stroke="#E4C88E" strokeWidth={1.5} loop />
+        <Container className="relative z-10">
           <Reveal>
             <div className="mx-auto max-w-2xl text-center">
-              <Eyebrow center>Mes traitements</Eyebrow>
-              <h2 className="mt-5 text-3xl text-craie sm:text-4xl">Du diagnostic à la correction du rythme</h2>
-              <p className="mx-auto mt-5 max-w-reading text-craie/60">
+              <p className="flex items-center justify-center gap-3 font-sans text-2xs font-medium uppercase tracking-eyebrow text-or-clair">
+                <span className="h-px w-6 bg-or/50" aria-hidden />Mes traitements
+              </p>
+              <h2 className="mt-3 text-3xl text-craie sm:text-4xl">Du diagnostic à la correction du rythme</h2>
+              <p className="mx-auto mt-5 max-w-reading text-craie/70">
                 Le tracé ci-dessus part d’un rythme normal, traverse la fibrillation, puis retrouve son
                 ordre : l’image même de ce que permet une prise en charge bien menée.
               </p>
@@ -225,11 +348,11 @@ export default function Home() {
           <div className="mt-12 grid gap-px overflow-hidden rounded-xl2 border border-craie/10 bg-craie/10 md:grid-cols-3">
             {treatmentBlocks.map((b, i) => (
               <Reveal key={b.title} delay={i * 0.1}>
-                <Link to={b.href} className="block h-full bg-encre p-7 transition-colors hover:bg-encre-nuit">
-                  <span className="font-mono text-2xs uppercase tracking-eyebrow text-or">{b.n}</span>
+                <Link to={b.href} className="flex h-full flex-col bg-gradient-to-b from-encre to-encre-nuit p-7 transition-colors hover:from-[#3a1524] hover:to-[#25101a]">
+                  <span className="font-display text-sm font-semibold text-or-clair">{b.n}</span>
                   <h3 className="mt-3 font-display text-2xl text-craie">{b.title}</h3>
-                  <p className="mt-3 text-sm text-craie/60">{b.desc}</p>
-                  <span className="mt-5 inline-block text-sm font-semibold text-or">En savoir plus →</span>
+                  <p className="mt-3 flex-1 text-sm text-craie/70">{b.desc}</p>
+                  <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-or-clair">En savoir plus <span aria-hidden>→</span></span>
                 </Link>
               </Reveal>
             ))}
@@ -237,8 +360,8 @@ export default function Home() {
         </Container>
       </Section>
 
-      {/* ── F · DR AMRAOUI (split bio) ────────────────────────────────────── */}
-      <Section className="py-20 lg:py-28">
+      {/* ── À propos (bio) ── */}
+      <Section className="bg-craie py-20 lg:py-28">
         <Container className="grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <PhotoFrame ratio="3/4" src="/consultation.jpeg" alt="Dr Amraoui en consultation" label="Salle d’électrophysiologie · Hôpital Américain de Paris" />
@@ -264,7 +387,7 @@ export default function Home() {
               </div>
               <div className="mt-6 flex flex-wrap gap-2">
                 {badges.map((b) => (
-                  <span key={b} className="rounded-full border border-or/40 bg-or/10 px-3 py-1 font-mono text-2xs uppercase tracking-eyebrow text-or-patine">
+                  <span key={b} className="rounded-full border border-or/40 bg-or/10 px-3 py-1 font-sans font-medium text-2xs uppercase tracking-eyebrow text-or-patine">
                     {b}
                   </span>
                 ))}
@@ -277,8 +400,8 @@ export default function Home() {
         </Container>
       </Section>
 
-      {/* ── G · BLOG PREVIEW ──────────────────────────────────────────────── */}
-      <Section className="py-16 lg:py-20">
+      {/* ── Blog ── */}
+      <Section className="bg-craie-soft py-16 lg:py-20">
         <Container>
           <Reveal>
             <div className="mx-auto max-w-2xl text-center">
@@ -292,10 +415,10 @@ export default function Home() {
               <Reveal key={a.slug} delay={i * 0.08} className="min-w-[78%] snap-start sm:min-w-[42%] md:min-w-0">
                 <Link to={`/blog/${a.slug}`} className="group flex h-full flex-col rounded-xl2 border border-ardoise/8 bg-craie-pure p-6 shadow-card transition-all duration-200 hover:-translate-y-1 hover:shadow-lift">
                   <div className="flex items-center justify-between">
-                    <span className={`rounded-full px-2.5 py-1 text-2xs font-semibold ${a.kind === 'Guide' ? 'bg-signal/10 text-signal' : 'bg-or/15 text-or-patine'}`}>{a.kind}</span>
-                    <span className="font-mono text-[10px] uppercase tracking-eyebrow text-brume">{a.read}</span>
+                    <span className={`rounded-full px-2.5 py-1 text-2xs font-semibold ${a.kind === 'Guide' ? 'bg-bordeaux/10 text-bordeaux' : 'bg-or/15 text-or-patine'}`}>{a.kind}</span>
+                    <span className="font-sans font-medium text-[10px] uppercase tracking-eyebrow text-brume">{a.read}</span>
                   </div>
-                  <h3 className="mt-4 font-display text-xl leading-snug text-ardoise group-hover:text-prune">{a.title}</h3>
+                  <h3 className="mt-4 font-display text-xl leading-snug text-marine group-hover:text-bordeaux">{a.title}</h3>
                   <p className="mt-3 flex-1 text-sm text-brume">{a.excerpt}</p>
                 </Link>
               </Reveal>
@@ -304,23 +427,29 @@ export default function Home() {
         </Container>
       </Section>
 
-      {/* ── H · CARDIO CHECK-UP BAND ──────────────────────────────────────── */}
-      <Section className="py-8">
+      {/* ── Cardio Check-Up ── */}
+      <Section className="bg-craie py-8">
         <Container>
           <Reveal>
-            <div className="overflow-hidden rounded-xl2 bg-encre p-8 text-craie sm:p-12">
-              <div className="grid items-center gap-8 lg:grid-cols-[1.5fr_1fr]">
+            <div className="grain grain-dark relative overflow-hidden rounded-xl2 bg-gradient-to-br from-encre to-encre-nuit p-8 text-craie sm:p-12">
+              <div className="relative z-10 grid items-center gap-8 lg:grid-cols-[1.5fr_1fr]">
                 <div>
-                  <Eyebrow>Avant la maladie</Eyebrow>
+                  <p className="flex items-center gap-3 font-sans text-2xs font-medium uppercase tracking-eyebrow text-or-clair">
+                    <span className="h-px w-6 bg-or/50" aria-hidden />Avant la maladie
+                  </p>
                   <h2 className="mt-4 text-3xl text-craie sm:text-4xl">Cardio Check-Up : la prévention, pensée comme une startup</h2>
-                  <p className="mt-4 max-w-reading text-craie/60">
+                  <p className="mt-4 max-w-reading text-craie/70">
                     Mon centre dédié au bilan cardiovasculaire personnalisé et à la prévention proactive.
                   </p>
                 </div>
                 <div className="lg:text-right">
-                  <Button to="/cardio-check-up" variant="ghost" className="border-craie/30 text-craie hover:border-or hover:text-or">
+                  <Link
+                    to="/cardio-check-up"
+                    className="group inline-flex items-center justify-center gap-2 rounded-card border border-or/40 px-6 py-3.5 text-sm font-semibold text-craie transition-colors hover:border-or-clair hover:text-or-clair"
+                  >
                     Découvrir Cardio Check-Up
-                  </Button>
+                    <span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden>→</span>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -328,8 +457,8 @@ export default function Home() {
         </Container>
       </Section>
 
-      {/* ── I · SOCIAL PROOF (authority-led, no empty reviews) ────────────── */}
-      <Section className="py-16 lg:py-20">
+      {/* ── Reconnaissance ── */}
+      <Section className="bg-craie py-16 lg:py-20">
         <Container>
           <Reveal>
             <div className="mx-auto mb-12 max-w-2xl text-center">
@@ -342,7 +471,7 @@ export default function Home() {
               const inner = (
                 <figure className="flex h-full flex-col rounded-xl2 border border-ardoise/8 bg-craie-pure p-6 shadow-card transition-all duration-200 hover:-translate-y-1 hover:shadow-lift">
                   <span className="eyebrow">{m.tag}</span>
-                  <blockquote className="mt-3 font-display text-xl text-ardoise">{m.title}</blockquote>
+                  <blockquote className="mt-3 font-display text-xl text-marine">{m.title}</blockquote>
                   <figcaption className="mt-1 text-sm text-brume">{m.org}</figcaption>
                 </figure>
               )
@@ -356,18 +485,20 @@ export default function Home() {
         </Container>
       </Section>
 
-      {/* ── J · FINAL CTA + CONTACT ───────────────────────────────────────── */}
-      <Section className="bg-marine py-20 text-craie lg:py-24">
-        <Container className="text-center">
+      {/* ── CTA final (bordeaux — dernière surface, plus de bleu) ── */}
+      <Section className="grain grain-dark relative overflow-hidden bg-gradient-to-br from-bordeaux to-encre py-20 text-craie lg:py-24">
+        <Container className="relative z-10 text-center">
           <Reveal>
-            <Eyebrow><span className="text-or">Besoin d’un avis ?</span></Eyebrow>
+            <p className="flex items-center justify-center gap-3 font-sans text-2xs font-medium uppercase tracking-eyebrow text-or-clair">
+              <span className="h-px w-6 bg-or/50" aria-hidden />Besoin d’un avis ?
+            </p>
             <h2 className="mx-auto mt-5 max-w-3xl text-4xl text-craie sm:text-5xl">Remettons votre cœur en rythme.</h2>
             <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <a
                 href={DOCTOLIB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full rounded-card bg-signal px-7 py-4 text-base font-semibold text-craie shadow-accent transition-transform hover:-translate-y-0.5 sm:w-auto"
+                className="w-full rounded-card bg-craie px-7 py-4 text-base font-semibold text-bordeaux shadow-lift transition-transform hover:-translate-y-0.5 sm:w-auto"
               >
                 Prendre rendez-vous →
               </a>
@@ -375,7 +506,7 @@ export default function Home() {
                 {site.phones[0]}
               </a>
             </div>
-            <p className="mt-8 text-sm text-craie/60">
+            <p className="mt-8 text-sm text-craie/70">
               {site.email} · Hôpital Américain de Paris (Neuilly-sur-Seine) · Cabinet de consultation, Paris
             </p>
           </Reveal>

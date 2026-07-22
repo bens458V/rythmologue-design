@@ -13,13 +13,13 @@ export default function Footer() {
             Rythmologue interventionnelle. Cheffe d’unité, Hôpital Américain de Paris.
             Fondatrice de Cardio Check-Up.
           </p>
-          <p className="mt-5 font-mono text-2xs uppercase tracking-eyebrow text-gold-soft">
+          <p className="mt-5 font-sans font-medium text-2xs uppercase tracking-eyebrow text-gold-soft">
             Rétablir le rythme
           </p>
         </div>
 
         <nav aria-label="Plan du site">
-          <p className="mb-3 font-mono text-2xs uppercase tracking-eyebrow text-paper/40">Naviguer</p>
+          <p className="mb-3 font-sans font-medium text-2xs uppercase tracking-eyebrow text-paper/40">Naviguer</p>
           <ul className="space-y-2 text-sm">
             {nav.slice(0, 5).map((n) => (
               <li key={n.href}>
@@ -32,7 +32,7 @@ export default function Footer() {
         </nav>
 
         <div>
-          <p className="mb-3 font-mono text-2xs uppercase tracking-eyebrow text-paper/40">Contact</p>
+          <p className="mb-3 font-sans font-medium text-2xs uppercase tracking-eyebrow text-paper/40">Contact</p>
           <ul className="space-y-2 text-sm text-paper/70">
             {site.phones.map((p) => (
               <li key={p}>
@@ -51,7 +51,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <p className="mb-3 font-mono text-2xs uppercase tracking-eyebrow text-paper/40">Lieux de consultation</p>
+          <p className="mb-3 font-sans font-medium text-2xs uppercase tracking-eyebrow text-paper/40">Lieux de consultation</p>
           <ul className="space-y-3 text-sm text-paper/70">
             {site.locations.map((l) => (
               <li key={l.name}>
@@ -67,7 +67,7 @@ export default function Footer() {
       <div className="border-t border-paper/10">
         <div className="container-edge flex flex-col items-center gap-4 py-8 text-center sm:flex-row sm:justify-between sm:text-left">
           <div>
-            <p className="font-mono text-2xs uppercase tracking-eyebrow text-gold-soft">Votre avis compte</p>
+            <p className="font-sans font-medium text-2xs uppercase tracking-eyebrow text-gold-soft">Votre avis compte</p>
             <p className="mt-1.5 text-sm text-paper/70">Scannez le QR code pour laisser un avis Google.</p>
           </div>
           <a

@@ -4,25 +4,30 @@
 
 @layer base {
   :root {
-    /* ── Marine + Signal custom properties ─────────────────────────────── */
-    --color-marine: #0d2240;
-    --color-marine-deep: #0a1a33;
-    --color-signal: #c0392b;
-    --color-signal-deep: #a33124;
-    --color-encre: #0a1729;
-    --color-nuit: #050e1c;
-    --color-or: #cbb388;
-    --color-or-patine: #a98c5f;
-    --color-ardoise: #2a3140;
-    --color-brume: #6e7585;
-    --color-craie: #f6f2ea;
-    --color-craie-soft: #efe9dd;
-    --color-petrole: #1c5e63;
+    /* ═══ PALETTE 1 — HÉRITAGE BORDEAUX (actée équipe) ═══
+       Fond ivoire · bordeaux dominant · or accent · navy = TEXTE seul. Aucun aplat bleu. */
+    --color-bordeaux: #7b1c42;
+    --color-bordeaux-deep: #5c1030;
+    --color-or: #c9a96e;
+    --color-or-patine: #9a7526;
+    --color-craie: #fffdf9;
+    --color-craie-soft: #faf7f2;
+    --color-encre: #2b0f1d;
+    --color-nuit: #1e0a14;
+    --color-navy: #0e2f47;   /* marine — TEXTE seul (titres) */
+    --color-marine: #2b5672; /* marine acier — bouton fantôme (texte) */
+    --color-ink: #1d272f;
+    --color-muted: #5a6570;
+    --line: rgba(29, 39, 47, 0.1);
+    --gline: rgba(201, 169, 110, 0.5);
 
-    /* aliases consumed by shared components */
-    --signal: var(--color-signal);
-    --petrole: var(--color-petrole);
-    --ink: var(--color-marine);
+    /* Alias consommés par les composants existants → remappés sur bordeaux. */
+    --color-signal: var(--color-bordeaux);
+    --color-signal-deep: var(--color-bordeaux-deep);
+    --color-petrole: var(--color-bordeaux);
+    --signal: var(--color-bordeaux);
+    --petrole: var(--color-bordeaux);
+    --ink: var(--color-navy);
     --paper: var(--color-craie);
   }
 
@@ -43,13 +48,13 @@
   body {
     @apply bg-craie text-ardoise font-sans antialiased;
     text-rendering: optimizeLegibility;
-    /* prevent unintended horizontal scroll on mobile (Change 5) */
+    /* prevent unintended horizontal scroll on mobile */
     overflow-x: hidden;
   }
 
-  ::selection { background: var(--color-signal); color: #fff; }
+  ::selection { background: var(--color-bordeaux); color: #fff; }
 
-  /* Display face — Cormorant Garamond. Headings = marine navy (structural). */
+  /* Display face — Fraunces. Titres = navy (marine, TEXTE structurel). */
   h1, h2, h3 {
     @apply font-display text-marine;
     letter-spacing: -0.02em;
@@ -57,35 +62,72 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-signal);
+    outline: 2px solid var(--color-bordeaux);
     outline-offset: 3px;
     border-radius: 3px;
   }
 }
 
 @layer components {
-  /* Eyebrow labels use Inter; JetBrains Mono reserved for data moments. */
+  /* Eyebrow labels — Inter, or patiné (AA sur ivoire). Space Mono réservé aux moments data. */
   .eyebrow {
     @apply font-sans text-2xs font-medium uppercase tracking-eyebrow text-or-patine;
   }
 
+  /* Exergue (citation magazine) — le guillemet ornemental « est un pseudo-élément CSS,
+     donc absent du textContent : la preuve verbatim ne montre que la phrase citée. */
+  .exergue::before {
+    content: "«";
+    position: absolute;
+    left: 0;
+    top: -0.5rem;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 3.75rem;
+    line-height: 1;
+    color: rgba(201, 169, 110, 0.55);
+    pointer-events: none;
+  }
+
   .container-edge {
-    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12;
+    @apply mx-auto w-full max-w-edge px-5 sm:px-8 lg:px-12;
   }
 
   .skip-link { @apply sr-only; }
   .skip-link:focus {
-    @apply not-sr-only fixed left-4 top-4 z-[100] rounded-card bg-signal px-4 py-2 text-sm font-semibold text-craie;
+    @apply not-sr-only fixed left-4 top-4 z-[100] rounded-card bg-bordeaux px-4 py-2 text-sm font-semibold text-craie;
   }
 
+  /* Micro-grille structurelle — teinte encre très basse opacité (aucun bleu). */
   .bg-grid {
     background-image:
-      linear-gradient(to right, rgba(13, 34, 64, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(13, 34, 64, 0.05) 1px, transparent 1px);
+      linear-gradient(to right, rgba(29, 39, 47, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(29, 39, 47, 0.045) 1px, transparent 1px);
     background-size: 64px 64px;
   }
 
-  /* Hide scrollbars on intentional horizontal scroll strips (Change 5). */
+  /* Fond ivoire chaud à 2 halos (or + bordeaux) — tue l'aplat « slide », zéro bleu (réf hero-cisele). */
+  .bg-ivoire-halo {
+    background:
+      radial-gradient(88% 68% at 80% -6%, rgba(201, 169, 110, 0.1), transparent 60%),
+      radial-gradient(72% 82% at 8% 106%, rgba(123, 28, 66, 0.05), transparent 62%),
+      linear-gradient(180deg, #fffdf9 0%, #faf7f2 100%);
+  }
+
+  /* Grain fin anti-aplat (feTurbulence), non interactif. Poser sur un parent position:relative. */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* Grain sur bande sombre : voile clair (blend screen) pour rester visible sur bordeaux-noir. */
+  .grain-dark::after { mix-blend-mode: screen; opacity: 0.05; }
+
+  /* Hide scrollbars on intentional horizontal scroll strips. */
   .scroll-strip {
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -93,11 +135,37 @@
   .scroll-strip::-webkit-scrollbar { display: none; }
 
   .link-underline {
-    background-image: linear-gradient(var(--color-signal), var(--color-signal));
+    background-image: linear-gradient(var(--color-bordeaux), var(--color-bordeaux));
     background-size: 0% 1.5px;
     background-repeat: no-repeat;
     background-position: 0 100%;
     transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .link-underline:hover { background-size: 100% 1.5px; }
+
+  /* Accordéon prose — contenu TOUJOURS rendu dans le DOM (crawlable / GEO), jamais monté
+     au clic : le repli est purement visuel (grid-rows 0fr↔1fr + overflow). Mobile = repliable
+     (1ʳᵉ section ouverte) ; desktop (≥1024px) = tout déplié, sans affordance de toggle. */
+  .acc-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .acc-panel[data-open="true"] { grid-template-rows: 1fr; }
+  .acc-panel > .acc-panel-inner { overflow: hidden; }
+  .acc-chevron {
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-top: 0.4rem;
+    border-right: 2px solid var(--color-or-patine);
+    border-bottom: 2px solid var(--color-or-patine);
+    transform: rotate(45deg);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .acc-trigger[aria-expanded="true"] .acc-chevron { transform: rotate(-135deg); }
+  @media (min-width: 1024px) {
+    .acc-panel { grid-template-rows: 1fr !important; } /* desktop : toujours déplié */
+    .acc-trigger { cursor: default; }
+    .acc-chevron { display: none; }
+  }
 }

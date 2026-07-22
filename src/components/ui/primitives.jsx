@@ -32,6 +32,8 @@ export function Button({ to, href, children, variant = 'primary', className = ''
       'bg-prune text-craie shadow-accent hover:bg-prune-deep hover:-translate-y-0.5',
     signal: 'bg-prune text-craie hover:bg-prune-deep hover:shadow-accent hover:-translate-y-0.5',
     ghost: 'border border-current/25 text-current hover:border-prune hover:text-prune',
+    // Fond ivoire, texte bordeaux — CTA principal posé sur une bande sombre.
+    invert: 'bg-craie text-bordeaux shadow-lift hover:-translate-y-0.5 hover:bg-craie-soft',
   }
   const cls = `${base} ${styles[variant]} ${className}`
   const inner = (

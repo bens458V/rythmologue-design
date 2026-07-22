@@ -4,30 +4,32 @@ export default {
   theme: {
     extend: {
       colors: {
-        // ── Marine + Signal palette ─────────────────────────────────────────
-        // RULE: structural → marine. action → signal (red). nothing else.
-        marine: { DEFAULT: '#0D2240', deep: '#0A1A33', soft: '#1B3A5C' }, // nav, headings, structure
-        signal: { DEFAULT: '#C0392B', deep: '#A33124', soft: '#E0A39B' }, // ALL CTAs / actions / active
-        encre: { DEFAULT: '#0A1729', nuit: '#050E1C' },                   // dark surfaces — pure navy-black
-        or: { DEFAULT: '#CBB388', patine: '#A98C5F', soft: '#E2D2B0' },   // academic champagne gold
-        ardoise: { DEFAULT: '#2A3140', soft: '#3C4456' },                 // slate-navy body text
-        brume: { DEFAULT: '#6E7585', light: '#9AA0AD' },                  // muted captions
-        craie: { DEFAULT: '#F6F2EA', soft: '#EFE9DD', pure: '#FCFAF5' },  // cream backgrounds
-        petrole: { DEFAULT: '#1C5E63', glow: '#2E8A8F' },                 // ECG line stroke ONLY
+        // ═══ PALETTE 1 — HÉRITAGE BORDEAUX (actée équipe · réf maquettes/iteration8-palettes/p1-bordeaux) ═══
+        // RÈGLE : fond ivoire · bordeaux dominant (surfaces + action) · or en accent.
+        // Marine / navy = TEXTE UNIQUEMENT (titres, bouton fantôme). AUCUN aplat bleu (décision CEO).
+        bordeaux: { DEFAULT: '#7B1C42', deep: '#5C1030', soft: '#A85875', glow: '#9E3358' }, // dominant + action
+        or: { DEFAULT: '#C9A96E', patine: '#9A7526', clair: '#E4C88E', soft: '#E2D2B0' }, // patine (#9A7526)=AA texte sur ivoire · clair (#E4C88E)=texte or sur fond sombre
+        craie: { DEFAULT: '#FFFDF9', soft: '#FAF7F2', pure: '#FFFFFF' },   // ivoire — fonds
+        encre: { DEFAULT: '#2B0F1D', nuit: '#1E0A14' },                    // bandes sombres = bordeaux-noir (JAMAIS navy)
+        marine: { DEFAULT: '#0E2F47', soft: '#2B5672', deep: '#0E2F47' },  // navy — TEXTE seul (titres, ghost)
+        ardoise: { DEFAULT: '#1D272F', soft: '#3A444E' },                  // corps de texte (foncé)
+        brume: { DEFAULT: '#5A6570', light: '#8A94A0' },                   // légendes / texte secondaire
+        petrole: { DEFAULT: '#7B1C42', glow: '#9E3358' },                  // trait ECG → bordeaux (réf p1)
 
-        // ── Legacy aliases → remapped so existing pages re-skin automatically.
-        // `prune` kept as a name but now points at signal red (action).
-        prune: { DEFAULT: '#C0392B', deep: '#A33124', soft: '#E0A39B' },
-        ink: { DEFAULT: '#0D2240', soft: '#1B3A5C', mute: '#33485C' },    // → marine
-        paper: { DEFAULT: '#F6F2EA', warm: '#EFE9DD', pure: '#FCFAF5' },  // → craie
-        gold: { DEFAULT: '#CBB388', soft: '#E2D2B0' },                    // → or
-        slate: { DEFAULT: '#6E7585', light: '#9AA0AD' },                  // → brume
-        alert: { DEFAULT: '#C0392B', soft: '#E7B8B2' },                   // risk callouts (red)
+        // ── Alias legacy → remappés pour que les 12 pages se re-skinnent seules (aucune chaîne touchée).
+        signal: { DEFAULT: '#7B1C42', deep: '#5C1030', soft: '#A85875', glow: '#9E3358' }, // action → bordeaux
+        prune: { DEFAULT: '#7B1C42', deep: '#5C1030', soft: '#A85875' },                    // → bordeaux
+        alert: { DEFAULT: '#7B1C42', soft: '#E7C6D3' },                                     // callouts → bordeaux
+        ink: { DEFAULT: '#0E2F47', soft: '#2B5672', mute: '#3A444E' },   // → navy (titres, TEXTE)
+        paper: { DEFAULT: '#FFFDF9', warm: '#FAF7F2', pure: '#FFFFFF' }, // → ivoire
+        gold: { DEFAULT: '#C9A96E', patine: '#9A7526', clair: '#E4C88E', soft: '#E2D2B0' }, // → or
+        slate: { DEFAULT: '#5A6570', light: '#8A94A0' },                 // → brume
       },
       fontFamily: {
-        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        // Réf actée : Fraunces (display) · Inter (corps) · Space Mono (chiffres [01][02][03], data).
+        display: ['Fraunces', 'Georgia', 'serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        mono: ['"Space Mono"', 'ui-monospace', 'monospace'],
       },
       fontSize: {
         '2xs': ['0.75rem', { lineHeight: '1.4' }],
@@ -43,20 +45,40 @@ export default {
         '6xl': ['4.5rem', { lineHeight: '1.0' }],
         '7xl': ['5.5rem', { lineHeight: '0.98' }],
       },
-      letterSpacing: { eyebrow: '0.22em', tightish: '-0.02em' },
-      borderRadius: { card: '8px', xl2: '20px' },
-      maxWidth: { prose: '46ch', reading: '68ch', def: '720px' },
+      letterSpacing: { eyebrow: '0.22em', tightish: '-0.02em', wide: '0.18em' },
+      borderRadius: { card: '8px', xl2: '20px', pill: '999px' },
+      maxWidth: { prose: '46ch', reading: '68ch', def: '720px', edge: '1160px' },
+      spacing: {
+        // Rythme d'espacement 8px strict (réf hero-cisele : 8·16·24·32·40·48·56·64·72).
+        // La grille Tailwind par défaut couvre déjà les multiples de 8 (2,4,6,8,10,12,14,16,20…) ;
+        // on ajoute les crans manquants du rythme.
+        18: '4.5rem', // 72px — padding vertical hero
+        22: '5.5rem', // 88px
+      },
       boxShadow: {
-        card: '0 1px 2px rgba(13,34,64,0.04), 0 14px 34px -18px rgba(13,34,64,0.16)',
-        lift: '0 22px 60px -26px rgba(13,34,64,0.32)',
-        nav: '0 1px 12px rgba(0,0,0,0.08)',
-        accent: '0 10px 30px -10px rgba(192,57,43,0.40)',
+        // Ombres à 2 couches, teintées marine (43,86,114) et bordeaux (123,28,66) — jamais noires ni dures.
+        // Couche 1 = contact 1px · Couche 2 = portée diffuse basse opacité (réf hero-cisele).
+        card: '0 1px 2px rgba(43,86,114,0.06), 0 12px 32px rgba(43,86,114,0.08)',
+        lift: '0 1px 2px rgba(43,86,114,0.06), 0 18px 44px -20px rgba(43,86,114,0.22)',
+        panel: '0 1px 2px rgba(43,86,114,0.06), 0 18px 44px -20px rgba(43,86,114,0.22)',
+        photo: '0 2px 6px rgba(43,86,114,0.07), 0 24px 60px rgba(43,86,114,0.12)',
+        chip: '0 1px 2px rgba(43,86,114,0.06), 0 12px 30px -16px rgba(43,86,114,0.20)',
+        nav: '0 1px 2px rgba(43,86,114,0.06), 0 12px 32px rgba(43,86,114,0.08)',
+        mon: '0 1px 2px rgba(14,47,71,0.12), 0 14px 34px rgba(14,47,71,0.16)',
+        btn: '0 1px 2px rgba(123,28,66,0.16), 0 10px 26px rgba(123,28,66,0.20)',
+        'btn-hover': '0 2px 4px rgba(123,28,66,0.18), 0 16px 36px rgba(123,28,66,0.26)',
+        accent: '0 1px 2px rgba(123,28,66,0.16), 0 10px 26px rgba(123,28,66,0.20)',
       },
       transitionTimingFunction: { calm: 'cubic-bezier(0.22, 1, 0.36, 1)' },
       keyframes: {
         'fade-up': { '0%': { opacity: '0', transform: 'translateY(20px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+        'ecg-draw': { to: { strokeDashoffset: '0' } },
+        beat: { '0%,100%': { opacity: '0.5' }, '50%': { opacity: '1' } },
       },
-      animation: { 'fade-up': 'fade-up 0.7s cubic-bezier(0.22,1,0.36,1) both' },
+      animation: {
+        'fade-up': 'fade-up 0.7s cubic-bezier(0.22,1,0.36,1) both',
+        beat: 'beat 1s ease-in-out infinite',
+      },
     },
   },
   plugins: [],

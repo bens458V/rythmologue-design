@@ -56,9 +56,11 @@ export default function Navbar() {
 
   useEffect(() => { setOpenDrawer(false); setOpenMenu(null) }, [pathname])
 
-  // Hero is now light (Change 2), so nav text stays marine in every state;
-  // only the background frosts in on scroll.
-  const textCls = 'text-marine'
+  // Toutes les pages ont désormais un hero sombre en tête (home immersif + PageHero
+  // sombre sur les pages intérieures). Tant qu'on n'a pas scrollé, le texte nav est
+  // clair ; dès que la barre ivoire givre au scroll, il repasse en navy.
+  const onHero = !scrolled
+  const textCls = onHero ? 'text-craie' : 'text-marine'
 
   const hoverOpen = (label) => { clearTimeout(closeTimer.current); setOpenMenu(label) }
   const hoverClose = () => { closeTimer.current = setTimeout(() => setOpenMenu(null), 120) }
@@ -82,7 +84,7 @@ export default function Navbar() {
         <span aria-hidden>☏</span> Secrétariat · {site.phones[0]}
       </a>
 
-      <div className="container-edge flex h-[68px] items-center justify-between gap-6">
+      <div className={`container-edge flex items-center justify-between gap-6 transition-[height] duration-300 ease-calm ${scrolled ? 'h-[58px]' : 'h-[74px]'}`}>
         {/* Logo */}
         <Link to="/" className={`flex items-center gap-3 ${textCls}`} aria-label="Accueil, Dr Sana Amraoui">
           <LogoMark />
@@ -114,9 +116,9 @@ export default function Navbar() {
               >
                 {item.label}
                 {item.children && <span className="text-[9px] opacity-70 transition-transform group-hover:rotate-180">▼</span>}
-                {/* active underline in accent */}
+                {/* active underline in accent — or clair sur le hero sombre, bordeaux sur la barre ivoire */}
                 <span
-                  className={`absolute -bottom-0.5 left-0 h-0.5 bg-prune transition-all duration-300 ${
+                  className={`absolute -bottom-0.5 left-0 h-0.5 transition-all duration-300 ${onHero ? 'bg-or-clair' : 'bg-prune'} ${
                     isActive(item.href) ? 'w-full' : 'w-0'
                   }`}
                   aria-hidden
