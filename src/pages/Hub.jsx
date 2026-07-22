@@ -4,6 +4,7 @@ import PageHero from '../components/ui/PageHero'
 import { Container, Section, Eyebrow, Reveal } from '../components/ui/primitives'
 import InlineCTA from '../components/ui/InlineCTA'
 import YouTubeEmbed from '../components/ui/YouTubeEmbed'
+import PageFaq from '../components/ui/PageFaq'
 
 /** Generic hub page (Arythmies / Traitements). */
 export default function Hub({ path, eyebrow, title, answer, crumbs, items, videos }) {
@@ -58,6 +59,8 @@ export default function Hub({ path, eyebrow, title, answer, crumbs, items, video
           </Container>
         </Section>
       )}
+
+      <PageFaq path={path} />
 
       <InlineCTA />
     </>

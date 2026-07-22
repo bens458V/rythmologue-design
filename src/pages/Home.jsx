@@ -214,7 +214,7 @@ export default function Home() {
               </Reveal>
               <Reveal delay={0.5}>
                 <p className="mt-5 max-w-[46ch] text-lg text-craie/90">
-                  Dr Sana Amraoui · Cardiologue rythmologue · Cheffe d’unité, Hôpital Américain de Paris et CEO <Link to="/cardio-check-up" className="font-semibold text-or-clair underline-offset-4 hover:underline">Cardio Check-Up</Link>.
+                  Dr Sana Amraoui · Cardiologue rythmologue · Cheffe d’unité au département de cardiologie et d’arythmie, Hôpital Américain de Paris et CEO <Link to="/cardio-check-up" className="font-semibold text-or-clair underline-offset-4 hover:underline">Cardio Check-Up</Link>.
                 </p>
               </Reveal>
               <Reveal delay={0.58}>

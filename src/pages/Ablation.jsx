@@ -6,7 +6,12 @@ import PhotoFrame from '../components/ui/PhotoFrame'
 import PulseMarker from '../components/brand/PulseMarker'
 import Accordion from '../components/ui/Accordion'
 import EcgRail from '../components/ui/EcgRail'
-import { energies } from '../data/content'
+import PageFaq from '../components/ui/PageFaq'
+import YouTubeEmbed from '../components/ui/YouTubeEmbed'
+import { energies, treatmentVideos } from '../data/content'
+
+// 2 vidéos existantes de la Dr, pertinentes pour l'ablation (comprendre l'ablation + électroporation).
+const ablationVideos = treatmentVideos.slice(0, 2)
 
 const procSchema = {
   '@context': 'https://schema.org',
@@ -67,7 +72,7 @@ export default function Ablation() {
           <div className="grid gap-10 lg:grid-cols-[minmax(0,40rem)_1fr] lg:gap-16">
             <div className="min-w-0">
               <Reveal>
-                <p className="font-display text-[1.2rem] leading-[1.7] text-encre">L’ablation par cathéter constitue aujourd’hui le traitement de référence de la grande majorité des arythmies cardiaques. Cette intervention mini-invasive, réalisée par voie endovasculaire, peut être proposée en première intention pour de nombreux troubles du rythme, offrant une alternative curative plus durable aux traitements médicamenteux, et permettant notamment de s’affranchir des effets indésirables sur le long terme des traitements anti-arythmiques.</p>
+                <p className="font-sans text-[1.125rem] leading-[1.75] text-ardoise">L’ablation par cathéter constitue aujourd’hui le traitement de référence de la grande majorité des arythmies cardiaques. Cette intervention mini-invasive, réalisée par voie endovasculaire, peut être proposée en première intention pour de nombreux troubles du rythme, offrant une alternative curative plus durable aux traitements médicamenteux, et permettant notamment de s’affranchir des effets indésirables sur le long terme des traitements anti-arythmiques.</p>
               </Reveal>
               <div className="mt-8">
                 <Accordion sections={ABL_SECTIONS} idPrefix="abl-acc" serif />
@@ -166,6 +171,32 @@ export default function Ablation() {
           </Reveal>
         </Container>
       </Section>
+
+      <Section className="bg-craie py-16 lg:py-20">
+        <Container>
+          <Reveal>
+            <div className="mx-auto mb-10 max-w-2xl text-center">
+              <div className="flex justify-center"><Eyebrow center>En vidéo</Eyebrow></div>
+              <h2 className="mt-5 text-3xl font-semibold text-marine">L’ablation & l’électroporation, en images</h2>
+            </div>
+          </Reveal>
+          <div className="grid gap-6 md:grid-cols-2">
+            {ablationVideos.map((v, i) => (
+              <Reveal key={v.title} delay={i * 0.08}>
+                <figure>
+                  <YouTubeEmbed url={v.url} title={v.title} />
+                  <figcaption className="mt-3">
+                    <p className="font-display text-lg text-marine">{v.title}</p>
+                    <p className="mt-1 text-sm text-brume">{v.desc}</p>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      <PageFaq path="/traitements/ablation-catheter" />
 
       <InlineCTA title="Discuter d’une ablation" sub="Évaluation de votre arythmie et de la meilleure stratégie thérapeutique" />
     </>

@@ -8,21 +8,45 @@ import PhotoFrame from '../components/ui/PhotoFrame'
 import Accordion from '../components/ui/Accordion'
 import EcgRail from '../components/ui/EcgRail'
 import SectionNav from '../components/ui/SectionNav'
+import LabeledProse from '../components/ui/LabeledProse'
+import PageFaq from '../components/ui/PageFaq'
+import YouTubeEmbed from '../components/ui/YouTubeEmbed'
+
+// Vidéos YouTube existantes de la Dr, par page (feedback Maneesh v2). URL réelle, embed lazy.
+const PAGE_VIDEO = {
+  '/arythmies/holter-implantable': {
+    url: 'XusqaX3z1U8',
+    caption: 'En vidéo : le déroulement d’un Holter ECG, expliqué pas à pas.',
+  },
+}
+
+// Emplacements image des pages produit sans photo réelle (feedback Maneesh v2).
+// `src: null` → placeholder élégant (PhotoFrame : bloc ivoire + ECG + légende) ;
+// il suffira de renseigner `src` quand l'équipe fournira le visuel.
+const PAGE_IMAGE = {
+  '/arythmies/types-tachycardie': { label: 'Illustration des types d’arythmie — visuel à venir', src: null },
+  '/arythmies/palpitations': { label: 'Palpitations & rythme cardiaque — visuel à venir', src: null },
+  '/traitements/pacemaker': { label: 'Stimulateur cardiaque (pacemaker) — visuel à venir', src: null },
+  '/traitements/defibrillateur': { label: 'Défibrillateur automatique implantable — visuel à venir', src: null },
+  '/prevention': { label: 'Prévention cardiovasculaire — visuel à venir', src: null },
+}
 
 // Liens/emphase communs (strong bordeaux, liens bordeaux souligné or — jamais bleu).
 const proseInline =
   '[&_strong]:font-semibold [&_strong]:text-bordeaux [&_a]:font-semibold [&_a]:text-bordeaux [&_a]:underline [&_a]:decoration-or/60 [&_a]:underline-offset-2'
-// Corps éditorial (Fraunces, encre chaude) — pages narratives ; Inter sobre pour le légal.
-const proseEditorial = `font-display text-[1.0625rem] leading-[1.72] text-encre ${proseInline}`
+// Corps éditorial (Inter propre, ardoise, interligne généreux) — pages narratives ;
+// Inter compact pour le légal. Fraunces réservé aux titres/chiffres (feedback Maneesh v2).
+const proseEditorial = `font-sans text-[1.0625rem] leading-[1.75] text-ardoise ${proseInline}`
 const proseInter = `leading-relaxed text-ardoise ${proseInline}`
-const liEditorial = 'flex items-start gap-3 font-display text-[1.0625rem] leading-[1.6] text-encre'
+const liEditorial = 'flex items-start gap-3 font-sans text-[1.0625rem] leading-[1.65] text-ardoise'
 const liInter = 'flex items-start gap-3 leading-relaxed text-ardoise'
 
-/** Rend le contenu d'un bloc (paragraphe ou liste), sans son titre. */
+/** Rend le contenu d'un bloc (paragraphe ou liste), sans son titre.
+ *  Paragraphes menés par un <strong> → rangée à picto (LabeledProse) ; verbatim intact. */
 function BlockContent({ b, pCls = proseInter, liCls = liInter }) {
   return (
     <>
-      {b.p && <p className={pCls}>{b.p}</p>}
+      {b.p && <LabeledProse node={b.p} pCls={pCls} />}
       {b.list && (
         <ul className="space-y-2.5">
           {b.list.map((li) => (
@@ -113,6 +137,16 @@ export default function Simple({ path, eyebrow, title, answer, crumbs, blocks = 
       <Seo path={path} title={title} description={answer} />
       <PageHero crumbs={crumbs} eyebrow={eyebrow} title={title} answer={answer} variant={variant} />
 
+      {PAGE_IMAGE[path] && !legal && (
+        <Section className="bg-craie pt-10 lg:pt-12">
+          <Container>
+            <Reveal>
+              <PhotoFrame ratio="16/5" className="w-full" label={PAGE_IMAGE[path].label} src={PAGE_IMAGE[path].src} alt={PAGE_IMAGE[path].label} />
+            </Reveal>
+          </Container>
+        </Section>
+      )}
+
       <Section className="bg-craie py-16 lg:py-20">
         <Container>
           {photo ? (
@@ -138,6 +172,21 @@ export default function Simple({ path, eyebrow, title, answer, crumbs, blocks = 
           )}
         </Container>
       </Section>
+
+      {PAGE_VIDEO[path] && (
+        <Section className="bg-craie py-8 lg:py-12">
+          <Container className="max-w-3xl">
+            <Reveal>
+              <figure>
+                <YouTubeEmbed url={PAGE_VIDEO[path].url} title={PAGE_VIDEO[path].caption} />
+                <figcaption className="mt-3 text-center text-sm text-brume">{PAGE_VIDEO[path].caption}</figcaption>
+              </figure>
+            </Reveal>
+          </Container>
+        </Section>
+      )}
+
+      <PageFaq path={path} />
 
       {cta && <InlineCTA />}
     </>

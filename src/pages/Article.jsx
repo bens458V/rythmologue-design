@@ -19,7 +19,7 @@ function Block({ b }) {
           {b.items.map((it, i) => (
             <li key={i} className="flex gap-3">
               <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-bordeaux" aria-hidden />
-              <span className="font-display text-[1.0625rem] leading-[1.6] text-encre">{it}</span>
+              <span className="font-sans text-[1.0625rem] leading-[1.65] text-ardoise">{it}</span>
             </li>
           ))}
         </ul>
@@ -40,7 +40,7 @@ function Block({ b }) {
           {b.title && (
             <p className={`font-sans font-medium text-2xs uppercase tracking-eyebrow ${urgent ? 'text-or-patine' : 'text-bordeaux'}`}>{b.title}</p>
           )}
-          <p className="mt-2 font-display text-[1.0625rem] leading-[1.72] text-encre">{b.text}</p>
+          <p className="mt-2 font-sans text-[1.0625rem] leading-[1.75] text-ardoise">{b.text}</p>
         </aside>
       )
     }
@@ -53,7 +53,7 @@ function Block({ b }) {
       )
     case 'p':
     default:
-      return <p className="mt-5 font-display text-[1.0625rem] leading-[1.72] text-encre">{b.text}</p>
+      return <p className="mt-5 font-sans text-[1.0625rem] leading-[1.75] text-ardoise">{b.text}</p>
   }
 }
 

@@ -1,7 +1,47 @@
 # État session — Refonte design site Dr Amraoui (rythmologue.fr)
 
 > **Document de reprise autonome.** Une session neuve doit pouvoir continuer à
-> partir de ce seul fichier, sans autre contexte. Dernière mise à jour : 2026-07-22.
+> partir de ce seul fichier, sans autre contexte. Dernière mise à jour : 2026-07-22 (V2).
+>
+> **⚑⚑ Session V2 2026-07-22 (feedback Maneesh SEO) — voir §12 pour le détail.**
+> **ÉTAT V2 : COMMITÉ LOCAL (commit V2 en tête de `bens/design-immersif`, msg
+> `design(v2): formatage blocs, FAQ par page, corps sans-serif, vidéos — feedback Maneesh`
+> ; JAMAIS POUSSÉ) + PREVIEW DÉPLOYÉE.** Vérif complète
+> passée (verbatim vs base = seuls les 2 titres autorisés + additions FAQ/légendes ; gelés
+> byte-identiques ; `grep font-mono`=0 / aplats marine=0 ; sticky pinné 112px ; build OK ;
+> smoke test live : deep-links 200 + hydratation + sticky). **Preview V2 :**
+> `https://rythmologue-preview-n3g7degqg-mea24.vercel.app` (`target: null` = preview, jamais `--prod`).
+> **EN ATTENTE : le nouveau texte d'accroche de la cliente** (cf. ⚠️ ci-dessous). Livré :
+> **corps de texte repassé en Inter propre** (Fraunces réservé titres/chiffres/chips
+> années/exergue), **formatage anti-pavés** (rangées à picto + filet or sur les paragraphes
+> menés par `<strong>` — `LabeledProse`/`decorateParagraphs`), **FAQ par page** (`PageFaq`,
+> `<details>` + schéma FAQPage, mapping `src/data/faq.js`) **+ lien FAQ dans la navbar/drawer**,
+> **vidéos YouTube** (Ablation ×2 + Holter), **placeholder image élégant réutilisable**
+> (`PhotoFrame` no-src : ivoire + ECG + légende) sur les pages produit sans photo.
+>
+> **⚠️ CHANGEMENT IMMINENT — ACCROCHE (Correctif cliente 2, 2026-07-22).** La cliente a
+> **REJETÉ** l'accroche home *« L'électricité du cœur. Maîtrisée. »* (`Home.jsx`, tableau
+> `lines`, ~L27 + accent L38). **NON remplacée** (nouvelle accroche en attente de SA
+> validation) → **ne rien changer tant qu'elle n'a pas fourni le nouveau texte.**
+>
+> **✅ TITRE unifié appliqué (Correctif cliente 1, autorité = la Dr).** « cheffe d'unité **au
+> département de cardiologie et d'arythmie** » remplace « cheffe d'unité **de rythmologie** »
+> dans les DEUX heros : hero About (`About.jsx` `answer`) + hero home (`Home.jsx` crédit L217).
+> **Écart verbatim AUTORISÉ.** Restent en forme localisation-seule (« Cheffe d'unité, Hôpital
+> Américain… », non rejetées, non touchées) : `Footer.jsx`, `Home.jsx` L375, et les **gelés**
+> `Seo.jsx`/`content.js` (pill) — à unifier plus tard si le groupe le décide.
+>
+> **📍 ADRESSES (Correctif cliente 3, recherche `../contenu-wix/`).** Seule localisation de
+> consultation mentionnée dans contenu-wix = **« Hôpital Américain de Paris »** (caption +
+> transcript de la vidéo Holter `c28UM-JdyQc`, programme *Medical Talent*). **Aucune rue,
+> aucun « La Défense », aucun Neuilly, aucun cabinet avec adresse** dans contenu-wix (meta Wix =
+> boilerplate « Bienvenue dans notre cabinet… »). Le SITE actuel (`site.js`) affiche, lui :
+> *Hôpital Américain de Paris · 55 Bd du Château, 92200 Neuilly-sur-Seine* + *Cabinet de
+> consultation · Consultations privées, Paris* + *Cardio Check-Up*. **Rien modifié.**
+>
+> **Écarts verbatim tolérés V2 = sommaires (H2 réutilisés) + exergue About + TITRE unifié
+> (2 heros) + AJOUTS autorisés (Q/R FAQ par page reprises verbatim de /faq, légendes vidéos
+> & placeholders = chrome).**
 >
 > **⚑ Session 2026-07-22 (design immersif) — voir §11 pour le détail.** Livré et
 > vérifié (en attente du GO commit/preview du CEO) : About éditorial (chapô + exergue
@@ -480,3 +520,70 @@ eyebrows). `<details>` conservé (replié, contenu dans le DOM), **schema FAQPag
 1. `ETAT` déjà à jour. 2. Commit (message à convenir) + `npx vercel --yes` (**preview only**).
 3. Puis, plus tard : passe a11y `or-patine` texte (§6/§9), passe `ui-ux-pro-max`, responsive 768,
    et les décisions de structure du groupe (§9).
+
+---
+
+## 12. Session V2 (2026-07-22) — feedback Maneesh (SEO lead) sur la preview v1
+
+Retour Maneesh : trop dense/pavés (« blog ou livre »), pas d'images/vidéos/interactif
+sur les pages produit, pas de FAQ sur les pages, police « trop fancy » ; réf design =
+`cardio-check-up.com` (serif titres + sans corps, cartes/chips, bandes ivoire, FAQ accordéon).
+
+### Étape 1 — Police corps → Inter (global)
+Corps éditorial Fraunces perçu « trop fancy » → **Inter propre, `text-ardoise`, `leading-1.75`**.
+Fraunces conservé UNIQUEMENT pour : `h1-h3`, chiffres `AnimatedStat`, chips années `Timeline`,
+exergue About (italique), pull-quote article (même dispositif magazine). FAQ : questions **Inter
+semibold**, réponses Inter. Pages légales inchangées. Fichiers : `Simple.jsx` (const `proseEditorial`/
+`liEditorial`), `Accordion.jsx` (branche `serif`), `About.jsx` (chapô+bio), `Faq.jsx`, `Ablation.jsx`
+(chapô), `Article.jsx` (×3). ⇒ `grep "font-display.*text-encre"` = 0 · `grep text-encre` = 0.
+
+### Étape 2 — Formatage anti-pavés (verbatim strict)
+**Nouveau `components/ui/LabeledProse.jsx`** : un paragraphe menant par un `<strong>` (motif
+`Définition : / Symptômes : / Cause : / Traitement :` + sous-types) → **rangée à picto SVG maison
++ filet or gauche** (`border-l-2 border-or/30 pl-9`). Le `<svg>` est **absolu, aria-hidden, sans
+nœud texte** ⇒ `textContent` INCHANGÉ (verbatim/GEO). Pictos : info/ECG/loupe/croix médicale/losange.
+- `Simple.jsx` `BlockContent` : `<p>` → `<LabeledProse>` (couvre les 11 routes Simple).
+- `LabeledProse.decorateParagraphs(body)` : décore les `<p>` de 1er niveau menés par `<strong>` dans
+  un arbre déjà écrit ; branché dans **`Accordion.jsx`** ⇒ FA (`faSecs`) + Ablation (`ABL_SECTIONS`).
+  No-op sur les bodies « Simple » (ce sont des composants, pas des `<p>`). **Cartes énergies Ablation
+  (`energies.map`, hors accordéon) NON touchées** (dédup Kunta).
+- Page témoin `/arythmies/types-tachycardie` validée au CHECKPOINT (GO CEO reçu), puis généralisé.
+
+### Étape 3 — FAQ par page + lien navbar
+- **`src/data/faq.js`** (nouveau) : source unique des 20 Q/R (6 catégories, avec `key`), extraites
+  de `Faq.jsx` (qui les importe désormais → rendu /faq identique). Mapping **`pageFaq`** (route → Q/R
+  **par RÉFÉRENCE**, zéro duplication de chaîne) + helper `faqSchemaFor`.
+- **`components/ui/PageFaq.jsx`** (nouveau) : section « Vos questions, nos réponses », `<details>`
+  natif (contenu dans le DOM = GEO) + **`<script type="application/ld+json">` FAQPage par page** +
+  lien « Voir toutes les questions → /faq ». Branché : `Simple.jsx` (via `path`), `FibrillationAtriale.jsx`,
+  `Ablation.jsx`, `Hub.jsx`. Légal/404 sans mapping → rien.
+- **Navbar** : item `{ FAQ, /faq }` ajouté à `primaryNav` (⇒ desktop **et** drawer). Nav passée à
+  `gap-5 xl:gap-7` → 6 items tiennent à **1024-1280 sans wrap** (vérifié en capture).
+
+### Étape 4 — Vidéos YouTube (existantes de la Dr)
+`YouTubeEmbed` (déjà là). URLs réelles dans `content.js` `treatmentVideos`.
+- **Ablation** : section « En vidéo » (2 embeds : Comprendre l'ablation `VKK9bjPBDpg` + électroporation
+  `BjDfsH-kozo`).
+- **Holter** (`/arythmies/holter-implantable`) : embed `XusqaX3z1U8` via map `PAGE_VIDEO` dans `Simple.jsx`.
+
+### Étape 5 — Images : inventaire + placeholder
+- **Vraies images déjà en place** : `dr_photo.jpeg` (hero home), `about-amraoui-v2.png` (portrait About),
+  `montres-ecg.png`, `cardio-checkup.png`, `ablation-eplab.png`, QR footer. **Dispo non utilisées** :
+  `dr_photo_2.jpeg`, `hero-amraoui-v3.png`, `about-amraoui.png`. **contenu-wix** = keyframes vidéo +
+  bandeaux getty stock + vignettes 111px (rien de haute-déf réutilisable au-delà de l'existant).
+  `Gemini_Generated_Image_*` **absents du disque**.
+- **`PhotoFrame.jsx` (no-src) enrichi** = placeholder standard « facile à remplir » : **bloc ivoire
+  (`bg-ivoire-halo`) + tracé ECG maison + légende + coins or**. Dès qu'un `src` est fourni → vraie `<img>`.
+- Branché en **bande-lead** sur les pages produit sans photo via map `PAGE_IMAGE` (`Simple.jsx`) :
+  types-tachycardie, palpitations, pacemaker, defibrillateur, prevention (`src: null` → renseigner plus tard).
+
+### Correctifs cliente (voir bannière en tête)
+1. **Titre unifié** (2 heros) — écart verbatim autorisé. 2. **Accroche rejetée** — non remplacée
+   (attente). 3. **Adresses** — seule « Hôpital Américain de Paris » dans contenu-wix ; rien modifié.
+
+### Nouveaux fichiers V2
+`src/data/faq.js`, `src/components/ui/LabeledProse.jsx`, `src/components/ui/PageFaq.jsx`.
+### Modifiés V2
+`Simple.jsx`, `Accordion.jsx`, `About.jsx`, `Faq.jsx`, `Ablation.jsx`, `Article.jsx`,
+`FibrillationAtriale.jsx`, `Hub.jsx`, `Home.jsx`, `Navbar.jsx`, `PhotoFrame.jsx`, `ETAT-SESSION-DESIGN.md`.
+### Gelés — inchangés (re-vérifiés) : `App.jsx`, `site.js`, `content.js`, `Seo.jsx`.

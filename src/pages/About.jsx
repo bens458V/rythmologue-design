@@ -32,7 +32,7 @@ export default function About() {
         crumbs={[{ label: 'À propos' }]}
         eyebrow="Le parcours"
         title="Une experte du rythme cardiaque, formée à Bordeaux, Londres, New York et à la LSE"
-        answer="Le Dr Sana Amraoui est rythmologue interventionnelle et cheffe d’unité de rythmologie à l’Hôpital Américain de Paris. Elle est aussi fondatrice et CEO de Cardio Check-Up."
+        answer="Le Dr Sana Amraoui est rythmologue interventionnelle et cheffe d’unité au département de cardiologie et d’arythmie à l’Hôpital Américain de Paris. Elle est aussi fondatrice et CEO de Cardio Check-Up."
       />
 
       {/* Bio — portrait détouré (colonne visuelle latérale, sticky) + prose */}
@@ -51,16 +51,16 @@ export default function About() {
           </div>
           <Reveal delay={0.1}>
             <div className="text-ardoise">
-              {/* Chapô — 1er paragraphe traité en standfirst : Fraunces, corps plus grand,
-                  interlignage généreux (aucune chaîne modifiée). */}
-              <p className="font-display text-[1.3rem] font-normal leading-[1.55] text-marine sm:text-[1.5rem]">
+              {/* Chapô — 1er paragraphe traité en standfirst : Inter propre, corps plus grand,
+                  interlignage généreux (aucune chaîne modifiée). Fraunces réservé aux titres. */}
+              <p className="font-sans text-[1.2rem] font-normal leading-[1.65] text-marine sm:text-[1.35rem]">
                 Le Dr Sana Amraoui est une cardiologue rythmologue reconnue, spécialisée dans la prise en charge des troubles du rythme cardiaque, et notamment de la fibrillation atriale et des ablations complexes. Elle occupe un rôle de premier plan en tant que cheffe d’unité au département de cardiologie et d’arythmie à l’Hôpital Américain de Paris, où elle développe des approches innovantes en rythmologie et en cardiologie interventionnelle, dont l’électroporation, technique de dernière génération dans le traitement de la fibrillation atriale.
               </p>
 
-              {/* Corps — traitement éditorial : Fraunces (serif), interligne généreux,
-                  ardoise chaude (encre bordeaux-noir), espacement de paragraphes marqué.
-                  Le chapô ci-dessus reste plus grand pour rester le chapô. Verbatim inchangé. */}
-              <div className="mt-8 space-y-6 font-display text-[1.15rem] leading-[1.75] text-encre">
+              {/* Corps — Inter propre, interligne généreux, couleur ardoise lisible,
+                  espacement de paragraphes marqué. Le chapô reste plus grand. Verbatim inchangé.
+                  (Fraunces réservé aux titres + exergue — feedback Maneesh v2.) */}
+              <div className="mt-8 space-y-6 font-sans text-[1.0625rem] leading-[1.8] text-ardoise">
               <p>
                 Son parcours se distingue par une double expertise rare, alliant la médecine de pointe de l’arythmie à une vision plus globale des enjeux de santé. Diplômée en économie de la santé de la prestigieuse London School of Economics, elle intègre les enjeux de santé publique, d’efficience des soins et d’innovation à sa pratique clinique comme à son activité entrepreneuriale, portant ainsi un regard résolument international sur la médecine et l’organisation des soins cardiovasculaires.
               </p>

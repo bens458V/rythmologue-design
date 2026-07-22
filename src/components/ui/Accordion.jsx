@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Reveal } from './primitives'
+import { decorateParagraphs } from './LabeledProse'
 
 /**
  * Accordéon prose — pattern maison (PAS <details> : Chrome masque son contenu via
@@ -7,11 +8,12 @@ import { Reveal } from './primitives'
  * jamais monté au clic ; repli purement visuel (grid-rows 0fr↔1fr, cf. globals `.acc*`).
  * 1ʳᵉ section ouverte ; forcé déplié ≥1024px (desktop).
  * @param sections [{ h: string, body: ReactNode }]
- * @param serif  corps en Fraunces (traitement éditorial) au lieu d'Inter — pages narratives.
+ * @param serif  corps éditorial (Inter 17px, interligne généreux) — pages narratives ;
+ *               false = Inter compact (légal). Fraunces réservé aux titres (feedback Maneesh v2).
  */
 export default function Accordion({ sections, idPrefix = 'acc', serif = false }) {
   const pStyle = serif
-    ? '[&_p]:font-display [&_p]:text-[1.0625rem] [&_p]:leading-[1.72] [&_p]:text-encre'
+    ? '[&_p]:font-sans [&_p]:text-[1.0625rem] [&_p]:leading-[1.75] [&_p]:text-ardoise'
     : '[&_p]:leading-relaxed [&_p]:text-ardoise'
   const [openSet, setOpenSet] = useState(() => new Set([0]))
   const toggle = (i) =>
@@ -43,7 +45,7 @@ export default function Accordion({ sections, idPrefix = 'acc', serif = false })
               <div id={panelId} className="acc-panel" data-open={open}>
                 <div className="acc-panel-inner">
                   <div className={`pb-6 [&_p]:mt-4 [&_p:first-child]:mt-0 ${pStyle} [&_strong]:font-semibold [&_strong]:text-bordeaux [&_a]:font-semibold [&_a]:text-bordeaux [&_a]:underline [&_a]:decoration-or/60 [&_a]:underline-offset-2`}>
-                    {s.body}
+                    {decorateParagraphs(s.body)}
                   </div>
                 </div>
               </div>

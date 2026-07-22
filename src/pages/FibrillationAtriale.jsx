@@ -6,6 +6,7 @@ import AnimatedStat from '../components/ui/AnimatedStat'
 import InlineCTA from '../components/ui/InlineCTA'
 import Accordion from '../components/ui/Accordion'
 import SectionNav from '../components/ui/SectionNav'
+import PageFaq from '../components/ui/PageFaq'
 import { stats } from '../data/content'
 
 const forms = [
@@ -232,6 +233,8 @@ export default function FibrillationAtriale() {
           </div>
         </Container>
       </Section>
+
+      <PageFaq path="/arythmies/fibrillation-atriale" />
 
       <InlineCTA title="Un bilan pour votre fibrillation atriale" sub="Consultation rapide · examens complets · prise en charge personnalisée" />
 

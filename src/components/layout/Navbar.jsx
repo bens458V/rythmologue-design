@@ -25,6 +25,7 @@ export const primaryNav = [
     ],
   },
   { label: 'Montres connectées', href: '/montres-connectees-telesuivi' },
+  { label: 'FAQ', href: '/faq' },
   { label: 'Blog', href: '/blog' },
   { label: 'À propos', href: '/dr-sana-amraoui' },
 ]
@@ -96,8 +97,8 @@ export default function Navbar() {
           </span>
         </Link>
 
-        {/* Desktop nav (≥1024px) */}
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Navigation principale">
+        {/* Desktop nav (≥1024px). gap resserré à 1024-1280 (6 items dont FAQ) puis élargi en xl. */}
+        <nav className="hidden items-center gap-5 xl:gap-7 lg:flex" aria-label="Navigation principale">
           {primaryNav.map((item) => (
             <div
               key={item.href}
