@@ -5,9 +5,10 @@ import { Container, Section, Reveal } from '../components/ui/primitives'
 import InlineCTA from '../components/ui/InlineCTA'
 import PulseMarker from '../components/brand/PulseMarker'
 import PhotoFrame from '../components/ui/PhotoFrame'
-import Accordion from '../components/ui/Accordion'
 import EcgRail from '../components/ui/EcgRail'
 import SectionNav from '../components/ui/SectionNav'
+import RevealList from '../components/ui/RevealList'
+import Stepper from '../components/ui/Stepper'
 import LabeledProse from '../components/ui/LabeledProse'
 import PageFaq from '../components/ui/PageFaq'
 import YouTubeEmbed from '../components/ui/YouTubeEmbed'
@@ -20,15 +21,29 @@ const PAGE_VIDEO = {
   },
 }
 
-// Emplacements image des pages produit sans photo réelle (feedback Maneesh v2).
-// `src: null` → placeholder élégant (PhotoFrame : bloc ivoire + ECG + légende) ;
-// il suffira de renseigner `src` quand l'équipe fournira le visuel.
+// Composition image + texte des pages produit (revue CEO V2.1) : le placeholder PhotoFrame
+// devient la colonne visuelle d'un split 2 colonnes (l'image alterne gauche/droite d'une page
+// à l'autre). `src: null` → placeholder élégant en attendant le visuel IA ; il suffira de
+// remplacer `src: null` par le chemin en commentaire quand les images du run séparé arriveront.
 const PAGE_IMAGE = {
-  '/arythmies/types-tachycardie': { label: 'Illustration des types d’arythmie — visuel à venir', src: null },
-  '/arythmies/palpitations': { label: 'Palpitations & rythme cardiaque — visuel à venir', src: null },
-  '/traitements/pacemaker': { label: 'Stimulateur cardiaque (pacemaker) — visuel à venir', src: null },
-  '/traitements/defibrillateur': { label: 'Défibrillateur automatique implantable — visuel à venir', src: null },
-  '/prevention': { label: 'Prévention cardiovasculaire — visuel à venir', src: null },
+  '/arythmies/types-tachycardie': { label: 'Illustration des types d’arythmie', src: '/ia/types-arythmie.jpg', side: 'left' },
+  '/arythmies/palpitations': { label: 'Palpitations & rythme cardiaque', src: '/ia/palpitations-holter.jpg', side: 'right' },
+  '/traitements/pacemaker': { label: 'Stimulateur cardiaque (pacemaker)', src: '/ia/pacemaker.jpg', side: 'left' },
+  '/traitements/defibrillateur': { label: 'Défibrillateur automatique implantable', src: '/ia/defibrillateur.jpg', side: 'right' },
+  '/prevention': { label: 'Prévention cardiovasculaire', src: '/ia/prevention.jpg', side: 'left' },
+}
+
+// Dispositif d'interaction par page (revue CEO V2.1) — on VARIE d'une page à l'autre pour
+// ne pas paraître générique : 'cards' (fiches CCU repliées + extrait), 'flat' (<details>
+// premium à chevron or), 'stepper' (frise cliquable, langage Timeline). Défaut = 'cards'.
+const PAGE_PATTERN = {
+  '/arythmies/palpitations': 'cards',
+  '/arythmies/types-tachycardie': 'stepper',
+  '/arythmies/holter-implantable': 'flat',
+  '/traitements/pacemaker': 'cards',
+  '/traitements/defibrillateur': 'flat',
+  '/montres-connectees-telesuivi': 'cards',
+  '/prevention': 'flat',
 }
 
 // Liens/emphase communs (strong bordeaux, liens bordeaux souligné or — jamais bleu).
@@ -74,15 +89,46 @@ export default function Simple({ path, eyebrow, title, answer, crumbs, blocks = 
   const { lead, sections: rawSections } = groupBlocks(blocks)
   const sections = rawSections.map((s, i) => ({ ...s, id: `s-sec-${i}` }))
   const pCount = blocks.filter((b) => b.p).length
-  // Prose longue multi-sections → accordéon (mobile). Courte (≤3 §) → split simple.
-  const useAccordion = sections.length >= 2 && pCount >= 4
-  // Rail latéral desktop : photo si dispo, sinon sommaire (pages longues ≥4 sect.),
-  // sinon rail ECG (pages courtes). Évite le même panneau ECG partout.
-  const useSommaire = sections.length >= 4
   // Corps éditorial serif sur les pages narratives ; pages légales gardées en Inter sobre.
   const legal = path === '/mentions-legales' || path === '/politique-confidentialite'
   const pCls = legal ? proseInter : proseEditorial
   const liCls = legal ? liInter : liEditorial
+
+  // Prose dense multi-sections → dispositif replié (réduit le texte visible). Courte → visible.
+  const useReveal = sections.length >= 2 && pCount >= 4 && !legal
+  const useSommaire = sections.length >= 4
+  const pattern = PAGE_PATTERN[path] || 'cards'
+
+  // Colonne visuelle : vraie photo portrait (montres, cardio, ratio 4/3) OU image produit IA
+  // (5 pages PAGE_IMAGE, cadrage 3/2 = format paysage/bande d'origine, sujet centré).
+  const leadImg = !legal && PAGE_IMAGE[path]
+  const visual = photo ? { src: photoSrc, label: photo, side: 'left', ratio: '4/3' } : leadImg ? { ...leadImg, ratio: '3/2' } : null
+  const imgLeft = (visual?.side ?? 'left') === 'left'
+
+  // Sections repliées : cartes CCU, <details> premium plat, ou frise cliquable (on varie).
+  const revealSections = sections.map((s) => ({
+    h: s.h,
+    id: s.id,
+    body: s.items.map((b, j) => <BlockContent key={j} b={b} pCls={pCls} liCls={liCls} />),
+  }))
+  const sectionsBlock =
+    sections.length === 0 ? null : useReveal ? (
+      pattern === 'stepper' ? (
+        <Stepper sections={revealSections} idPrefix="s-step" serif={!legal} />
+      ) : (
+        <RevealList sections={revealSections} idPrefix={`s-${pattern}`} serif={!legal} variant={pattern === 'flat' ? 'flat' : 'cards'} />
+      )
+    ) : (
+      // Pages courtes : sections visibles (peu de texte, rien à replier).
+      sections.map((s, i) => (
+        <Reveal key={s.h} delay={i * 0.04} className={i === 0 && !lead.length ? '' : 'mt-12'}>
+          <h2 className="font-display text-2xl text-marine before:mb-3 before:block before:h-px before:w-8 before:bg-or/60 before:content-['']">{s.h}</h2>
+          <div className="mt-4 space-y-4">
+            {s.items.map((b, j) => <BlockContent key={j} b={b} pCls={pCls} liCls={liCls} />)}
+          </div>
+        </Reveal>
+      ))
+    )
 
   const prose = (
     <div>
@@ -92,37 +138,14 @@ export default function Simple({ path, eyebrow, title, answer, crumbs, blocks = 
         </p>
       )}
 
-      {/* Chapô (blocs sans titre, avant la 1ʳᵉ section) — toujours visible */}
+      {/* Chapô (blocs sans titre, avant la 1ʳᵉ section) — toujours visible en entier */}
       {lead.map((b, j) => (
         <Reveal key={`lead-${j}`} delay={j * 0.04} className={j ? 'mt-5' : ''}>
           <BlockContent b={b} pCls={pCls} liCls={liCls} />
         </Reveal>
       ))}
 
-      {sections.length > 0 && (
-        useAccordion ? (
-          <div className={lead.length ? 'mt-8' : ''}>
-            <Accordion
-              idPrefix="s-acc"
-              serif={!legal}
-              sections={sections.map((s) => ({
-                h: s.h,
-                id: s.id,
-                body: s.items.map((b, j) => <BlockContent key={j} b={b} pCls={pCls} liCls={liCls} />),
-              }))}
-            />
-          </div>
-        ) : (
-          sections.map((s, i) => (
-            <Reveal key={s.h} delay={i * 0.04} className={i === 0 && !lead.length ? '' : 'mt-12'}>
-              <h2 className="font-display text-2xl text-marine before:mb-3 before:block before:h-px before:w-8 before:bg-or/60 before:content-['']">{s.h}</h2>
-              <div className="mt-4 space-y-4">
-                {s.items.map((b, j) => <BlockContent key={j} b={b} pCls={pCls} liCls={liCls} />)}
-              </div>
-            </Reveal>
-          ))
-        )
-      )}
+      {sectionsBlock && <div className={lead.length ? 'mt-8' : ''}>{sectionsBlock}</div>}
 
       <Reveal>
         <p className="mt-12 text-sm text-brume">
@@ -132,39 +155,42 @@ export default function Simple({ path, eyebrow, title, answer, crumbs, blocks = 
     </div>
   )
 
+  // Colonne visuelle sticky (image + sommaire empilés) — le sticky vit sur le GRID ITEM
+  // (containing block = piste pleine hauteur), Reveal À L'INTÉRIEUR (§7 : transform framer-motion
+  // sur un ancêtre casserait le position:sticky).
+  const visualCol = visual && (
+    <div className="lg:sticky lg:top-28">
+      <Reveal>
+        <PhotoFrame ratio={visual.ratio} src={visual.src} alt={visual.label} label={visual.label} />
+      </Reveal>
+      {useSommaire && <SectionNav sections={sections} sticky={false} className="mt-8" />}
+    </div>
+  )
+
   return (
     <>
       <Seo path={path} title={title} description={answer} />
       <PageHero crumbs={crumbs} eyebrow={eyebrow} title={title} answer={answer} variant={variant} />
 
-      {PAGE_IMAGE[path] && !legal && (
-        <Section className="bg-craie pt-10 lg:pt-12">
-          <Container>
-            <Reveal>
-              <PhotoFrame ratio="16/5" className="w-full" label={PAGE_IMAGE[path].label} src={PAGE_IMAGE[path].src} alt={PAGE_IMAGE[path].label} />
-            </Reveal>
-          </Container>
-        </Section>
-      )}
-
       <Section className="bg-craie py-16 lg:py-20">
         <Container>
-          {photo ? (
-            // Page à photo : l'image est la colonne visuelle (image gauche, prose droite).
-            // Le sticky vit sur le GRID ITEM (containing block = piste pleine hauteur) ;
-            // Reveal reste À L'INTÉRIEUR pour que son transform framer-motion n'altère pas
-            // le sticky. Pages longues (≥4 sect.) : sommaire empilé sous la photo, même bloc.
-            <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-14">
-              <div className="lg:sticky lg:top-28">
-                <Reveal>
-                  <PhotoFrame ratio="4/3" src={photoSrc} alt={photo} label={photo} />
-                </Reveal>
-                {useSommaire && <SectionNav sections={sections} sticky={false} className="mt-8" />}
-              </div>
-              <div className="min-w-0">{prose}</div>
+          {visual ? (
+            // Split 2 colonnes image + texte (l'image alterne gauche/droite d'une page à l'autre).
+            <div className={`grid gap-10 lg:items-start lg:gap-14 ${imgLeft ? 'lg:grid-cols-[0.85fr_1.15fr]' : 'lg:grid-cols-[1.15fr_0.85fr]'}`}>
+              {imgLeft ? (
+                <>
+                  {visualCol}
+                  <div className="min-w-0">{prose}</div>
+                </>
+              ) : (
+                <>
+                  <div className="min-w-0">{prose}</div>
+                  {visualCol}
+                </>
+              )}
             </div>
           ) : (
-            // Sinon : prose gauche + rail droite (sommaire si page longue, sinon ECG).
+            // Sinon : prose gauche + rail droite (sommaire si page longue, sinon rail ECG).
             <div className="grid gap-10 lg:grid-cols-[minmax(0,40rem)_1fr] lg:gap-16">
               <div className="min-w-0">{prose}</div>
               {useSommaire ? <SectionNav sections={sections} /> : <EcgRail />}

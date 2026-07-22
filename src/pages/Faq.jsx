@@ -24,12 +24,16 @@ export default function Faq() {
         <Container className="max-w-3xl">
           {groups.map((g, gi) => (
             <Reveal key={g.cat} delay={gi * 0.05}>
-              <div className="mt-16 first:mt-0">
-                {/* Rupture de chapitre : intertitre un cran au-dessus des eyebrows + filet or
-                    pleine largeur + grand espace au-dessus → on sent qu'on change de section. */}
-                <div className="mb-6">
-                  <p className="font-sans text-xs font-semibold uppercase tracking-eyebrow text-or-patine">{g.cat}</p>
-                  <span aria-hidden className="mt-3 block h-px w-full bg-gradient-to-r from-or/70 via-or/35 to-transparent" />
+              {/* mt-20 conditionné à l'INDEX (pas `first:`) : chaque catégorie étant seule
+                  dans son propre <Reveal>, `first:mt-0` s'appliquait à TOUTES (chacune est
+                  first-child de son wrapper) → marge annulée partout. D'où le tassement. */}
+              <div className={gi > 0 ? 'mt-20' : ''}>
+                {/* Rupture de chapitre : titre de catégorie en Fraunces marine, un cran AU-DESSUS
+                    des questions (Inter semibold) → on repère les chapitres en scannant la page.
+                    Grand espace AVANT (mt-20), filet or, puis espace net APRÈS avant la 1ère Q. */}
+                <div className="mb-9">
+                  <h2 className="font-display text-2xl font-semibold text-marine sm:text-[1.75rem]">{g.cat}</h2>
+                  <span aria-hidden className="mt-4 block h-px w-full bg-gradient-to-r from-or/70 via-or/35 to-transparent" />
                 </div>
                 <div className="divide-y divide-ardoise/10 border-b border-ardoise/10">
                   {g.items.map((f, ii) => (

@@ -74,18 +74,27 @@
     @apply font-sans text-2xs font-medium uppercase tracking-eyebrow text-or-patine;
   }
 
-  /* Exergue (citation magazine) — le guillemet ornemental « est un pseudo-élément CSS,
-     donc absent du textContent : la preuve verbatim ne montre que la phrase citée. */
-  .exergue::before {
-    content: "«";
+  /* Exergue (citation magazine) — les guillemets ornementaux « » sont des pseudo-éléments
+     CSS, donc absents du textContent : la preuve verbatim ne montre que la phrase citée.
+     L'ouvrant « en haut à gauche, le fermant » en bas à droite (composition symétrique). */
+  .exergue::before,
+  .exergue::after {
     position: absolute;
-    left: 0;
-    top: -0.5rem;
     font-family: 'Fraunces', Georgia, serif;
     font-size: 3.75rem;
     line-height: 1;
     color: rgba(201, 169, 110, 0.55);
     pointer-events: none;
+  }
+  .exergue::before {
+    content: "«";
+    left: 0;
+    top: -0.5rem;
+  }
+  .exergue::after {
+    content: "»";
+    right: 0;
+    bottom: -1.25rem;
   }
 
   .container-edge {
@@ -167,5 +176,101 @@
     .acc-panel { grid-template-rows: 1fr !important; } /* desktop : toujours déplié */
     .acc-trigger { cursor: default; }
     .acc-chevron { display: none; }
+  }
+
+  /* ═══ Reveal (cartes CCU / steppers / <details> premium) — revue CEO V2.1 ═══
+     Réduction DRASTIQUE du texte visible au premier regard, sur TOUS les breakpoints
+     (contrairement à `.acc-*` qui se déplie en desktop). Le contenu reste TOUJOURS dans
+     le DOM : le repli est purement visuel (grid-rows 0fr↔1fr + overflow), jamais monté au
+     clic → verbatim & GEO intacts (dump-dom prouve le textContent complet, même replié). */
+  .rv-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .rv-panel[data-open="true"] { grid-template-rows: 1fr; }
+  .rv-panel > .rv-inner { overflow: hidden; }
+
+  /* Chevron or fin — aucun triangle disclosure natif ; pivote doucement à l'ouverture. */
+  .rv-chevron {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-right: 2px solid var(--color-or-patine);
+    border-bottom: 2px solid var(--color-or-patine);
+    transform: rotate(45deg);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  [aria-expanded="true"] .rv-chevron { transform: rotate(-135deg); }
+
+  /* Extrait tronqué « façon fiche CCU » — clamp du 1er paragraphe quand la carte est repliée.
+     `-webkit-line-clamp` tronque VISUELLEMENT : le texte intégral reste dans le DOM (GEO). */
+  .rv-clamp {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Révélation au SURVOL (langage fiches équipe cardio-check-up.com) — DESKTOP à pointeur
+     fin UNIQUEMENT. C'est une révélation purement VISUELLE : elle NE touche pas
+     `aria-expanded` (piloté par le clic/clavier = état épinglé) et ne monte/démonte rien
+     (le texte reste dans le DOM). Sur tactile (hover:none / pointer:coarse) → inactif, le
+     tap continue d'ouvrir/fermer. Le clic reste prioritaire : une carte épinglée reste
+     ouverte même sans survol. Mêmes ressorts d'animation que le clic (grid-rows / chevron). */
+  @media (hover: hover) and (pointer: fine) {
+    .rv-hovercard:hover {
+      border-color: rgba(123, 28, 66, 0.28) !important;
+      background-color: var(--color-craie-soft) !important;
+    }
+    .rv-hovercard:hover .rv-clamp {
+      display: block;
+      -webkit-line-clamp: unset;
+      overflow: visible;
+    }
+    .rv-hovercard:hover .rv-panel { grid-template-rows: 1fr; }
+    .rv-hovercard:hover .rv-chevron { transform: rotate(-135deg); }
+  }
+
+  /* ═══ Carte-portrait CCU (lot G) — la PHOTO est la carte ; au SURVOL (desktop pointeur
+     fin) ou au TAP/CLAVIER, le panneau texte monte depuis le bas (la plaque sombre grandit
+     vers le haut, la photo se réduit en bandeau). Révélation purement VISUELLE : le contenu
+     (chapô) reste TOUJOURS dans le DOM (grid-rows 0fr↔1fr + overflow), jamais monté au clic
+     → verbatim & GEO intacts. `aria-expanded` piloté par le clic/clavier (état épinglé) ; le
+     survol ne le touche pas. Sur tactile (hover:none) → survol inactif, le tap toggle. ═══ */
+  /* Plaque sombre (bordeaux-noir) — fond fiable en CSS (le modificateur d'opacité Tailwind
+     sur cette couleur imbriquée ne générait pas). Solide sous le texte + fondu ::before qui
+     mêle son bord haut à la photo, pour que le nom/rôle ET le chapô révélé restent lisibles. */
+  .pc-plaque { background-color: rgba(20, 8, 13, 0.95); }
+  .pc-plaque::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: -2.75rem;
+    height: 2.75rem;
+    background: linear-gradient(to top, rgba(20, 8, 13, 0.95), transparent);
+    pointer-events: none;
+  }
+
+  .pc-reveal {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pc-reveal > .pc-reveal-inner { overflow: hidden; }
+  .pc-card[data-open="true"] .pc-reveal { grid-template-rows: 1fr; }
+
+  /* Chevron or (sur plaque sombre) — pivote à l'ouverture, comme les cartes de la page. */
+  .pc-chevron {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-right: 2px solid var(--color-or);
+    border-bottom: 2px solid var(--color-or);
+    transform: rotate(45deg);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pc-card[data-open="true"] .pc-chevron { transform: rotate(-135deg); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pc-card:hover .pc-reveal { grid-template-rows: 1fr; }
+    .pc-card:hover .pc-chevron { transform: rotate(-135deg); }
   }
 }

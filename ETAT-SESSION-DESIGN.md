@@ -1,7 +1,43 @@
 # État session — Refonte design site Dr Amraoui (rythmologue.fr)
 
 > **Document de reprise autonome.** Une session neuve doit pouvoir continuer à
-> partir de ce seul fichier, sans autre contexte. Dernière mise à jour : 2026-07-22 (V2).
+> partir de ce seul fichier, sans autre contexte. Dernière mise à jour : 2026-07-22 (V2.1).
+>
+> **⚑⚑⚑⚑ Session V2.1 « anti-pavés / premium » 2026-07-22 (revue CEO intermédiaire) — voir §14.**
+> **ÉTAT : FAIT + VÉRIFIÉ, COMMIT LOCAL v2.1, PREVIEW DÉPLOYÉE.** Le verdict CEO « TROP DE
+> TEXTE VISIBLE / des pavés partout » est traité : **réduction drastique du texte visible au
+> premier regard** (langage fiches cardio-check-up.com), le verbatim restant **intégral dans le
+> DOM** (repli visuel, jamais retiré). Livré = **D1** splits image+texte (5 pages PAGE_IMAGE,
+> image alternée G/D — **le run images a livré `/ia/*.png` EN COURS DE SESSION : images BRANCHÉES**
+> (ratio split 3/2), plus de placeholder ; revert = 5× `src:null` si besoin, cf. §14) · **D2**
+> pavés→interactions, **dispositif VARIÉ par page** (cartes CCU repliées+extrait / `<details>`
+> premium plat à chevron or / frise cliquable stepper) · **D3** About corps en révélation
+> progressive (chapô + exergue restent visibles) · **D4** Home #approche replié « Lire la suite »
+> · **D5** `vercel.json` `X-Robots-Tag: noindex, nofollow` (**À RETIRER au go-live prod**).
+> **Verbatim PROUVÉ** : dump `textContent` mobile (390) des **12 pages** avant/après =
+> multisets de caractères **identiques** hors chrome (Lire/Réduire/labels About) → §14. Gelés
+> (`App.jsx`/`site.js`/`content.js`/`Seo.jsx`) **byte-identiques**. `grep font-mono`=0, aplats
+> bleus=0, build OK. Captures 1440+390 : `_captures-v21-antipaves/` (non suivi).
+> **⚠️ Deployment Protection Vercel RÉACTIVÉE** → un **Shareable Link** est requis pour ouvrir
+> la preview (cf. §14 pour l'URL + le lien).
+>
+> **Nouveaux composants** : `RevealList.jsx` (variantes `cards`/`flat`), `Stepper.jsx`. CSS
+> `.rv-*` (globals) = repli grid-rows collapsé sur TOUS les breakpoints (l'`Accordion` legacy
+> se dépliait en desktop = source des pavés desktop ; il n'est plus utilisé). `ReadMore` (local
+> Home). Détail complet en §14.
+>
+> **⚑⚑⚑ Session V2.1 (bugs B1-B4 + pilote About C1) 2026-07-22 — voir §13.** Faits + vérifiés :
+> **B1** navbar nowrap/CTA `xl`, **B2** `»` exergue, **B3** ECGLine ∑dy=0 + fondu, **B4** FAQ
+> `first:mt-0`, **A1** accroche home (écart autorisé, validation cliente en attente), **C1**
+> About langage CCU (portrait N&B, encadrés). Tout repris dans le commit v2.1 ci-dessus.
+> Captures : `_captures-v21-bugs/`, `_captures-v21-about/`, `_captures-ccu-ref/` (non suivis).
+>
+> **⚠️ ÉCART ACCROCHE (A1, validé CEO, itérable avec la cliente).** H1 hero home :
+> « L'électricité du cœur. Maîtrisée. » (rejetée) → **« Redonner au cœur son juste rythme. »**
+> (`Home.jsx`, `HeroHeadline`, tableau `lines` 3 lignes + `accentWords` = {juste, rythme.} en
+> or italique). **Validation CLIENTE en attente** (le CEO a validé, itérable ensuite). Cohérent
+> avec la `taglineEn` GELÉE « Restoring the heart's rhythm » (`site.js`, **NON modifiée**).
+> Écart verbatim AUTORISÉ, à ajouter à la liste des écarts tolérés.
 >
 > **⚑⚑ Session V2 2026-07-22 (feedback Maneesh SEO) — voir §12 pour le détail.**
 > **ÉTAT V2 : COMMITÉ LOCAL (commit V2 en tête de `bens/design-immersif`, msg
@@ -587,3 +623,319 @@ nœud texte** ⇒ `textContent` INCHANGÉ (verbatim/GEO). Pictos : info/ECG/loup
 `Simple.jsx`, `Accordion.jsx`, `About.jsx`, `Faq.jsx`, `Ablation.jsx`, `Article.jsx`,
 `FibrillationAtriale.jsx`, `Hub.jsx`, `Home.jsx`, `Navbar.jsx`, `PhotoFrame.jsx`, `ETAT-SESSION-DESIGN.md`.
 ### Gelés — inchangés (re-vérifiés) : `App.jsx`, `site.js`, `content.js`, `Seo.jsx`.
+
+---
+
+## 13. Session V2.1 (2026-07-22) — revue CEO de la preview V2
+
+Deux volets : **bugs de finition** (B1-B4) + **rapprochement du langage design de
+cardio-check-up.com** (CCU, l'autre site de la Dr, fait par nous — réf imposée par Maneesh).
+Réf CCU screenshotée en 1440 dans `_captures-ccu-ref/` : home (`ccu-home-1440-t*`), **bio Dr
+Amraoui `ccu-amraoui.png`** (l'analogue direct de notre About), `ccu-soins.png`. Langage CCU =
+fonds ivoire alternés, eyebrows small-caps, titres serif, corps **sans-serif ardoise ~16px**,
+**cartes ivoire à filet + fond doux**, et surtout **encadré « Rythmologie interventionnelle » =
+filet latéral or + fond doux + paragraphe proéminent** (le pattern « encadré à filet »).
+
+### FAIT + vérifié (non commité) — bugs
+- **B1 Navbar** (`Navbar.jsx`) : items nav `whitespace-nowrap` + gap `lg:gap-4 xl:gap-7` ; logo
+  `whitespace-nowrap` ; **CTA plein « Prendre rendez-vous » basculé `lg:`→`xl:inline-flex`** et
+  **CTA compact « RDV → » étendu `lg:hidden`→`xl:hidden`** (le CTA plein ne tient pas sous 1280
+  avec 6 items nav). Vérifié par clip `header` en 1024 (RDV compact) / 1280 / 1440 (CTA plein) :
+  zéro wrap, zéro débordement.
+- **B2 Exergue** (`globals.css`) : `.exergue::after { content:"»" }` ajouté (miroir de `::before`,
+  bas-droite `bottom:-1.25rem right:0`). Guillemets ornementaux **hors textContent** (preuve
+  verbatim intacte). Vérifié au clip.
+- **B3 ECGLine** (`ECGLine.jsx`) : (1) `fib` réécrit à **∑dy = 0** (avant : −10/segment ×7 = −70 →
+  sortait par le haut, coupé net par l'`overflow:hidden` du SVG) → reste centré sur BASE=60,
+  amplitude y∈[44,76] dans le viewBox 0-120 ; (2) **fondu de stroke aux 2 extrémités** :
+  `<linearGradient>` (objectBoundingBox, `useId`) stops opacité 0→1→1→0 aux offsets 0/.09/.91/1,
+  `stopColor` via `style` (résout `var()`). Vérifié FA(resolved)/ablation(irregular)/montres(irregular).
+- **B4 FAQ** (`Faq.jsx`) : **root cause = `first:mt-0`** — chaque catégorie seule dans son `<Reveal>`
+  → toutes first-child → `mt-0` gagnait partout (marge annulée, d'où « tassés »). Remplacé par
+  `className={gi>0?'mt-20':''}`. **gapBefore mesuré = 80px.** Titre catégorie → `<h2>` **Fraunces
+  marine** `text-2xl sm:text-[1.75rem]` (un cran au-dessus des questions Inter). textContent inchangé
+  (`<p>`→`<h2>`, même texte).
+- **A1 Accroche** (`Home.jsx`) : voir bannière en tête. Écart verbatim autorisé, validation cliente
+  en attente.
+
+### FAIT + vérifié (non commité) — C1 pilote About (`About.jsx` + une image)
+Refonte du **corps** de About en langage CCU, **texte STRICTEMENT verbatim** (prouvé :
+`verbatim-diff` HEAD vs working = **7 nœuds texte identiques** ; seuls classNames/commentaires
+changent = re-conteneurisation). Heros sombres CONSERVÉS (notre identité).
+- **Portrait en carte soignée** : `<img about-amraoui-v2.png>` détouré → **`dr_photo_2.jpeg`**
+  (photo N&B éditoriale pleine hauteur) dans une `<figure>` cadrée (`rounded-xl2 border
+  border-bordeaux/12 bg-craie-soft shadow-photo max-w-[400px]`) + filet or/bordeaux bas. **Sticky
+  préservé** (mesuré : épinglé top=112px sur y 700-1300, décroche en bas de piste — §7 respecté :
+  sticky sur grid item, Reveal à l'intérieur).
+- **Corps calé CCU** : body `leading-[1.8]`→`leading-[1.7]` (Inter ardoise ~17px).
+- **2 encadrés à filet latéral bordeaux→or** (pattern CCU) : paragraphe **P1 (double expertise/LSE)**
+  et **P3 (Cardio Check-Up)** enveloppés dans `div.rounded-r-xl2 bg-craie-soft` + `<span>` filet
+  gradient `from-bordeaux to-or` à gauche (aria-hidden, sans texte). Les `<p>` internes inchangés.
+- **Exergue conservée** avec son `»` réparé (B2). Timelines conservées. Grille `[0.82fr_1.18fr]`.
+- Captures : `_captures-v21-about/about-1440.png`, `about-bio-390.png`, `exergue-1440.png`.
+
+### Images (I1 / I2) — inventaire au CHECKPOINT
+- **Vraies images non utilisées** (`public/`) : **`dr_photo_2.jpeg`** → désormais utilisée (carte
+  portrait About). **`hero-amraoui-v3.png`** + **`about-amraoui.png`** = détourés couleur du
+  portrait (quasi-doublons de `about-amraoui-v2`) → **alternates** (ex. version couleur du portrait
+  About si le CEO préfère au N&B ; ne rentrent PAS dans les bandes 16/5). 
+- **Remplissage centralisé = 1 ligne/page** : map **`PAGE_IMAGE`** (`Simple.jsx`), champ `src`.
+- **Emplacements VIDES (`src:null`) à remplir par images IA du CEO — tous ratio `16/5`** (bande-lead
+  haute, ~1200×375, via `PhotoFrame`) : `/arythmies/types-tachycardie`, `/arythmies/palpitations`,
+  `/traitements/pacemaker`, `/traitements/defibrillateur`, `/prevention`. (Ablation, montres,
+  cardio-check-up, home = déjà pourvues.)
+
+### RESTANT V2.1 (après GO CEO du checkpoint About)
+- **C2 Dé-centralisation** : sections colonne unique centrée empilant des cartes pleine largeur
+  (ex. FA « Du médicament à la guérison » 01/02/03) → **grille 2 col desktop / split latéral** ;
+  mobile empilé. Inventorier sur toutes les pages.
+- **C3 Sections FAQ par page** (`PageFaq.jsx`) : **split 2 col desktop** — gauche (sticky) eyebrow +
+  « Vos questions, nos réponses » + lien /faq ; droite les `<details>`. Mobile empilé. Schema +
+  contenu inchangés.
+- **I1** : brancher les images (dont bandes 16/5 quand le CEO fournit ses images IA).
+- **FIN** : vérifs (verbatim dump vs base — écarts tolérés : sommaires, exergue, 2 titres unifiés,
+  **nouvelle accroche**), gelés byte-identiques, `grep font-mono`=0 + aplats marine=0, sticky, build ;
+  captures des pages modifiées ; **commit local unique** `design(v2.1): finitions + langage CCU +
+  accroche — revue CEO` ; **deploy preview** `npx vercel --yes` (JAMAIS `--prod`) ; smoke test anonyme.
+
+### Fichiers V2.1
+Modifiés : `Navbar.jsx`, `globals.css`, `ECGLine.jsx`, `Faq.jsx`, `Home.jsx`, `About.jsx`,
+`ETAT-SESSION-DESIGN.md`. Gelés inchangés : `App.jsx`, `site.js`, `content.js`, `Seo.jsx`.
+
+---
+
+## 14. Session V2.1 « anti-pavés / premium » (2026-07-22) — revue CEO intermédiaire
+
+**Verdict CEO sur la preview V2** : « de blog à premium », **TROP DE TEXTE VISIBLE, des pavés
+partout, impossible à lire comme un humain ». Réf = **cardio-check-up.com**, pattern fiches
+équipe : photo + titre visibles, **texte détaillé CACHÉ derrière l'interaction** (extrait
+tronqué + « Lire → », clic qui révèle).
+
+**PRINCIPE DIRECTEUR (remplace C2/C3)** : le verbatim reste **sacré et intégral dans le DOM,
+dans l'ordre** ; mais on **RÉDUIT DRASTIQUEMENT le texte visible au premier regard**. Chaque
+section = un point d'entrée visuel (image / carte / titre) + le texte complet accessible par
+interaction. Un écran = jamais plus d'un tiers de texte.
+
+### Le levier central
+L'`Accordion` legacy se **dépliait de force en desktop** (`.acc-panel{grid-template-rows:1fr
+!important}` ≥1024px) → c'était **la source des pavés desktop**. Nouveau socle CSS `.rv-*`
+(globals, `@layer components`) : repli **grid-rows 0fr↔1fr collapsé sur TOUS les breakpoints**,
+contenu **toujours rendu dans le DOM** (jamais monté au clic) → GEO/verbatim intacts. Chevron
+or (`.rv-chevron`, pas de triangle natif). Extrait tronqué CCU = `.rv-clamp` (`-webkit-line-clamp`,
+tronque VISUELLEMENT, texte complet dans le DOM).
+
+### Nouveaux composants
+- **`components/ui/RevealList.jsx`** — `variant='cards'` (fiches ivoire à filet or, titre +
+  **extrait tronqué du 1er paragraphe** + « Lire → » ; **repliées d'entrée**, l'extrait fait le
+  contenu visible, comme CCU) OU `variant='flat'` (rangées éditoriales à filet, chevron or à
+  droite = `<details>` premium ; **1ʳᵉ ouverte** comme ancre de lecture). Exécute
+  `decorateParagraphs` (picto rows conservés). Pose `id={s.id}` (ancres SectionNav).
+- **`components/ui/Stepper.jsx`** — frise cliquable réutilisant le langage Timeline (fil or→bordeaux
+  + nœuds or) pour les **séquences numérotées** ; 1ʳᵉ étape ouverte. Utilisé sur types-tachycardie.
+- **`ReadMore`** (local `Home.jsx`) — repli « Lire la suite » (même socle `.rv-panel`).
+- `Accordion.jsx` **n'est plus importé** (laissé en place, inoffensif).
+
+### D1 — Splits image + texte (`Simple.jsx`, map `PAGE_IMAGE`)
+Les 5 pages produit passent en **split 2 colonnes** : image (colonne visuelle sticky) + prose.
+**L'image alterne G/D** (`side`) pour casser la répétition. **Le run images séparé a livré les
+6 fichiers `/ia/*.png` en cours de session → images BRANCHÉES** (map `PAGE_IMAGE.src`). Fichiers
+natifs ~2,3:1 (bande paysage, sujet centré) → **cadrage split `3/2`** (object-cover centré ;
+`4/3` conservé pour les vraies photos portrait montres/cardio). Rendu vérifié 1440 (pacemaker,
+défib, types…) = premium, palette respectée (ivoire + bordeaux + or). **Revert placeholder = 5×
+`src:null`** si l'équipe préfère revoir la composition sans image.
+| Page | side | `src` branché |
+|---|---|---|
+| `/arythmies/types-tachycardie` | left | `/ia/types-arythmie.png` |
+| `/arythmies/palpitations` | right | `/ia/palpitations-holter.png` |
+| `/traitements/pacemaker` | left | `/ia/pacemaker.png` |
+| `/traitements/defibrillateur` | right | `/ia/defibrillateur.png` |
+| `/prevention` | left | `/ia/prevention.png` |
+Réserve **NON branchée** : `/ia/consultation-cabinet.png` (home/rendez-vous ; Home garde
+`consultation.jpeg` pour l'instant). NB : légende placeholder simplifiée (« — visuel à venir » retiré).
+
+### D2 — Dispositif VARIÉ par page (jamais 2× le même de suite)
+`Simple.jsx` map `PAGE_PATTERN` : palpitations=`cards`, types-tachycardie=`stepper`,
+holter=`flat`, pacemaker=`cards`, defibrillateur=`flat`, montres=`cards`, prevention=`flat`.
+Pages propres : **FA=`cards`** (9 fiches CCU), **Ablation=`flat`** (chapô visible + 2 `<details>`
+premium). `useReveal = sections≥2 && pCount≥4` (sinon sections visibles — cardio, court). Pages
+courtes/légales inchangées.
+
+### D3 — About (`About.jsx`)
+Corps en **révélation progressive** : `bioSections` (P1→P4, `<p>` **strictement verbatim**) rendus
+en `RevealList variant='cards'` sous 4 intitulés-chrome **Parcours / Vision / Cardio Check-Up /
+Engagement** (fiches à filet qui s'ouvrent). **Chapô visible en entier** ; **exergue reste
+visible** (avec son `»`). Portrait N&B en carte, encadrés/timelines conservés (C1).
+
+### D4 — Home (`Home.jsx`)
+`#approche` : 1er paragraphe (définition) visible ; les 2 suivants repliés derrière **« Lire la
+suite »** (`ReadMore`). Aucun autre pavé > 4 lignes (bio home = paragraphes courts, cards ailleurs).
+
+### D5 — `vercel.json`
+Ajout `headers` `[{ source:"/(.*)", headers:[{ key:"X-Robots-Tag", value:"noindex, nofollow" }] }]`.
+**⚠️ À RETIRER au go-live production.** (Champ `comment` NON ajouté : le schéma Vercel rejette les
+clés inconnues dans un header.)
+
+### Preuve verbatim (méthode §8 « texte rendu avant/après »)
+Scripts scratchpad `batch-dump.mjs` (textContent mobile 390, 1 session Chrome), `verify3.mjs`
+(multiset de caractères après retrait du chrome page-scopé). **Résultat : les 12 pages ont un
+multiset de caractères IDENTIQUE avant/après**, hors chrome ajouté (Lire/Réduire, labels About
+Parcours/Vision/Cardio Check-Up/Engagement, « Lire la suite » home) et le retrait volontaire de
+« — visuel à venir » des légendes placeholder. → aucune chaîne médicale/cliente perdue ni modifiée.
+GEO : dumps faits en 390 (tout replié) → le contenu masqué est bien dans le DOM.
+
+### Écarts verbatim tolérés — cumul V2.1 (à valider groupe)
+Sommaires (H2 réutilisés) · exergue About · **TITRE unifié** (2 heros) · **A1 accroche** home
+(validation cliente en attente) · AJOUTS chrome : Q/R FAQ par page, légendes vidéo/placeholder,
+**affordances « Lire »/« Réduire »/« Lire la suite »**, **4 intitulés de fiche About** (Parcours,
+Vision, Cardio Check-Up, Engagement).
+
+### Fichiers de ce lot
+Nouveaux : `RevealList.jsx`, `Stepper.jsx`. Modifiés : `Simple.jsx`, `FibrillationAtriale.jsx`,
+`Ablation.jsx`, `About.jsx`, `Home.jsx`, `globals.css`, `vercel.json`, `ETAT-SESSION-DESIGN.md`
+(+ V2.1 pré-existants : `Navbar.jsx`, `ECGLine.jsx`, `Faq.jsx`). Gelés inchangés : `App.jsx`,
+`site.js`, `content.js`, `Seo.jsx`. Commit local unique v2.1 (JAMAIS poussé — `origin` public, §10).
+
+### RESTANT / à décider
+- **Brancher les images IA** quand le run séparé livre (`src:null` → chemins `/ia/*` ci-dessus).
+- Retirer le `noindex` (D5) au go-live prod.
+- Décisions groupe en attente (§9) : FAQ navbar, icônes sociales, routage `/contact`, dédup
+  FA/Ablation, variante InfoBar, `/en`, a11y or-patine texte.
+
+---
+
+## 14-bis. RUN 2 (2026-07-22, même session) — finitions premium
+
+Suite immédiate du lot anti-pavés (§14), même commit local v2.1 (AMENDÉ, jamais poussé).
+
+### E1-bis — Poids images
+Les 6 `/ia/*.png` (1,7–2,6 Mo) **converties en JPEG** (`sips -Z 1600 q82`) → **182–382 Ko**
+(−85 à −90 %, toutes < 500 Ko). `PAGE_IMAGE.src` + Home passés en `.jpg`. Qualité vérifiée sur
+capture (bande ECG fine = pire cas JPEG : nette, zéro ringing). **PNG d'origine `git rm`.**
+Pas de WebP → JPEG = support universel, aucun `<picture>`/fallback nécessaire.
+
+### E1-ter — consultation-cabinet BRANCHÉE (Home)
+`/ia/consultation-cabinet.jpg` (superbe cabinet éditorial : fauteuil bordeaux + toile bordeaux
++ chêne + fenêtre parisienne, palette parfaite) branchée sur la **bande « Cardio Check-Up »** de
+la Home : bande passée en **split image + carte sombre** (`grid lg:grid-cols-2`, image `3/2`
+`h-full` gauche + bande encre CTA droite). Élève une bande plate en « vraie composition »,
+sans surcharge (vérifié capture 1280). Home garde `consultation.jpeg` dans sa section bio.
+
+### E2 — Navbar : FAQ retirée
+Item `FAQ` retiré de `primaryNav` (⇒ desktop **et** drawer). **5 items.** `/faq` intacte
+(App.jsx gelé), toujours accessible via les `PageFaq` de chaque page **et le footer** (`nav`
+slice contient FAQ). **B1 re-mesuré** : le CTA complet « Prendre rendez-vous » **déborde encore
+le viewport à 1024** (ctaRight 1037 > 1024) même à 5 items → **cutover `xl` conservé** (« RDV → »
+compact 640-1279, CTA complet ≥1280). Gap nav `gap-5 xl:gap-7`. Vérifié 1024 (compact, 0
+débordement, `scrollWidth==vw`) / 1280 / 1440 (CTA complet).
+
+### E3 — Footer : réseaux sociaux réels en icônes
+Libellés texte LinkedIn/YouTube/Instagram → **icônes SVG inline monochromes** (paths canoniques,
+`currentColor`, teinte `text-paper/55` → hover `signal-glow`, `aria-label`, `_blank`+`noopener`).
+**Profils CONFIRMÉS via rythmologue.fr** (site de la Dr) — YouTube aussi confirmé dans
+`contenu-wix/`. ⚠️ **Le LinkedIn de `site.social` est un slug OBSOLÈTE** (`…-rythmologue`) ;
+URL réelle publiée = `…-0414b1211`. URLs **hard-codées** dans `Footer.jsx` (`SOCIALS`) avec
+commentaire « à migrer dans site.js au dégel ». CCU/equipe = aucun profil ; Google Business =
+non retenu (QR avis déjà présent) ; Doctolib exclu (déjà CTA).
+
+### Vérifs RUN 2
+Verbatim `textContent` 12 pages avant/après = **multisets identiques** hors chrome (+ le remplacement
+placeholder-légende → `<img>` sur les 5 pages produit, chrome). Gelés byte-identiques (vs base
+`d96e9c8`/`07d4d68`). `font-mono`=0, aplats bleus=0, build OK. Fichiers RUN 2 modifiés :
+`Simple.jsx`, `Home.jsx`, `Navbar.jsx`, `Footer.jsx` + `public/ia/*.jpg` (6). Captures :
+`_captures-v21-antipaves/`, `caps2/` (header 1024/1280/1440, footer, home-CC).
+
+### Restant après RUN 2
+- Retirer le `noindex` (D5) au go-live prod. Migrer socials + LinkedIn corrigé dans `site.js` au dégel.
+- Décisions groupe (§9) : icônes sociales = **faites** ; routage `/contact`, dédup FA/Ablation,
+  variante InfoBar, `/en`, a11y or-patine texte = en attente.
+
+---
+
+## 14-ter. RUN 3 (2026-07-22) — hover CCU sur About (mini-lot F)
+
+Langage fiches équipe cardio-check-up.com : révélation AU SURVOL (desktop). Même commit v2.1 amendé.
+
+### F1 — Hover reveal sur les 4 fiches About
+`RevealList` : prop **`hover`** → classe `.rv-hovercard`. CSS (globals, `@media (hover:hover)
+and (pointer:fine)`) : au survol desktop, la fiche **révèle son contenu** (un-clamp du 1er §
++ `.rv-panel` ouvert + chevron or tourné + fond craie-soft), **mêmes ressorts que le clic**.
+**Purement VISUEL** : `aria-expanded` reste piloté par le clic/clavier (= état ÉPINGLÉ) — le
+survol ne le change pas. Clavier (focus + Enter/Espace sur le `<button>`) = pin, inchangé.
+Tactile (`hover:none`/`pointer:coarse`) = média non matché → **tap** inchangé. Rien monté/démonté
+→ verbatim & GEO intacts. Vérifié : capture 1440 avec `:hover` forcé (CDP `setEmulatedMedia`
+hover/pointer + `CSS.forcePseudoState`) → fiche Vision révélée, 3 autres repliées ; About 390 =
+inchangée (h=6819, média hover inactif).
+
+### F2 — NON appliqué aux pages produit (décision motivée)
+Le hover est **limité à About**. Sur une **liste verticale dense (FA = 9 fiches, pacemaker = 6)**,
+le survol ouvrirait chaque carte au passage du curseur → **lecture nerveuse** (layout shift
+permanent au scan), exactement le risque signalé par le CEO. Sur About (4 fiches, élément bio
+secondaire à côté du portrait) le survol délibéré est élégant. Les cartes produit restent
+**clic/tap**. Les listes courtes (montres 4, palpitations 3) pourraient l'obtenir en RUN 4 si souhaité.
+
+### Vérifs RUN 3
+Verbatim 12 pages inchangé (hover = CSS/prop, aucun texte). Gelés byte-identiques. `font-mono`=0,
+aplats=0, build OK. Fichiers : `RevealList.jsx`, `About.jsx`, `globals.css`.
+
+## 14-quater. RUN 4 (2026-07-22) — About : carte-portrait CCU (lot G)
+
+Le VRAI pattern CCU (réf carte Pr. Fabien Doguet sur cardio-check-up.com/equipe) : **la PHOTO
+EST la carte**, nom/rôle en surimpression bas ; **au survol/tap le panneau texte MONTE depuis
+le bas** (la photo se réduit en bandeau haut). Même commit v2.1 amendé. **0 push. SSO intacte.**
+
+### Nouveau composant — `src/components/ui/PortraitCard.jsx`
+Carte-portrait `aspect-[2/3]` (= ratio natif de `dr_photo_2.jpeg` 721×1080 → **aucun crop**),
+`max-w-[380px]`, `overflow-hidden`. Structure : `<img>` plein cadre (z-auto) · plaque
+`figcaption` ancrée `bottom-0` (`.pc-plaque`, grandit vers le HAUT = hauteur du contenu) avec
+**nom + rôle toujours visibles** + chevron or · panneau `.pc-reveal` (grid-rows 0fr↔1fr) portant
+le **chapô** (`children`) · `<button>` overlay transparent `inset-0 z-30` = bascule tap/clic/clavier.
+- **Révélation = purement VISUELLE** : `.pc-reveal` grid-rows + la plaque qui monte, **rien monté/
+  démonté** → chapô **INTÉGRALEMENT dans le DOM** en permanence (verbatim & GEO intacts).
+- **A11y** : `<button>` natif focusable → **Enter/Espace** toggle · `aria-expanded`/`aria-controls`
+  cohérents (= état ÉPINGLÉ, piloté par clic/clavier). Le **survol** (`@media (hover:hover) and
+  (pointer:fine)`) ouvre visuellement mais **NE touche PAS `aria-expanded`** — carte cliquée reste
+  ouverte sans survol. Tactile (`hover:none`) → survol inactif, le **tap** toggle.
+
+### G1 — Chapô dans la carte
+Le chapô (`<p>` STRICTEMENT verbatim, aucune chaîne modifiée) **quitte la colonne droite** et
+vit dans `PortraitCard` (révélé au survol/tap). Plaque nom/rôle = **chrome neuf** : `Dr Sana
+Amraoui` + `Cardiologue · Rythmologue` (1 instance chacun ; tracés en §écarts).
+
+### G2 — Réagencement
+Colonne droite libérée du chapô → les **4 fiches (Parcours/Vision/Cardio Check-Up/Engagement)
+remontent** au niveau de la carte (`lg:items-start`, alignées en haut ; carte à gauche `0.82fr`,
+fiches à droite `1.18fr`). **Hover des fiches (lot F) conservé.** Exergue + timelines + CTA + reste
+**inchangés**. Mobile : carte-portrait pleine largeur d'abord, fiches ensuite ; tap-reveal
+n'entrave pas le scroll (tap vs drag natif).
+
+### G3 — Teaser tronqué : NON retenu (jugement)
+Au repos la carte montre **photo + nom + rôle + chevron** = lit comme une carte-portrait, **pas
+vide** → pas besoin d'afficher une 1ʳᵉ phrase tronquée. Bonus : évite de dupliquer des lettres du
+chapô (preuve verbatim reste nette). Captures repos à l'appui.
+
+### CSS ajouté (`globals.css`, layer components)
+`.pc-plaque` (fond `rgba(20,8,13,0.95)` = bordeaux-noir, **PAS** Tailwind : le modificateur
+d'opacité sur la couleur imbriquée `encre.nuit` **ne générait pas** `bg-encre-nuit/92` — cf. bug
+ci-dessous) + `.pc-plaque::before` (fondu haut plaque→photo). `.pc-reveal` (grid-rows), `.pc-chevron`
+(or, pivote à l'ouverture) + bloc `@media (hover:hover) and (pointer:fine)`.
+> **Piège Tailwind noté** : `bg-encre-nuit/92`, `from-encre-nuit/92`, `to-encre-nuit/70` **non
+> générés** par le JIT (couleur imbriquée + opacité) → plaque transparente au 1er rendu (chapô
+> illisible sur photo claire). Corrigé en **fond CSS explicite**. Au dégel, préférer une couleur à
+> plat ou un fond CSS pour toute plaque sombre à opacité.
+
+### F2 → G : hover produit toujours About-only
+Le hover des cartes produit (FA/pacemaker/montres/palpitations) reste **non appliqué** (lecture
+nerveuse sur listes denses, cf. §14-ter). Rien changé côté pages produit ce lot.
+
+### Vérifs RUN 4
+- **Verbatim 12 pages** (`verify3.mjs`, dump #contenu mobile 390, multisets lettres+chiffres) :
+  🎯 **INTACT** — About équilibre exactement après strip du chrome carte (`Dr Sana Amraoui`×1,
+  `Cardiologue`×1, `Rythmologue`×1) → chapô médical préservé, seule la plaque est neuve.
+- **Gelés** `App.jsx`/`site.js`/`content.js`/`Seo.jsx` **byte-identiques** (git diff `d96e9c8` vide).
+- `font-mono`=0 · aplats bleus=0 (plaque = bordeaux-noir) · **build OK**.
+- **Captures** (CDP, `run4cap.mjs`) : 1440 **repos** (plaque nom/rôle, fiches alignées haut) +
+  1440 **survol forcé** (`forcePseudoState hover` → chapô monté, photo en bandeau, `aria-expanded`
+  **reste false**) ; 390 **replié** (carte 1ʳᵉ, fiches ensuite) + 390 **tap** (clic bouton →
+  `aria-expanded` **= true**, chapô entier lisible, tient dans la carte). Pleine page 1440 :
+  timelines/exergue/CTA/footer sans régression.
+- **Fichiers** : `PortraitCard.jsx` (neuf), `About.jsx`, `globals.css`.

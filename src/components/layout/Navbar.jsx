@@ -25,10 +25,11 @@ export const primaryNav = [
     ],
   },
   { label: 'Montres connectées', href: '/montres-connectees-telesuivi' },
-  { label: 'FAQ', href: '/faq' },
   { label: 'Blog', href: '/blog' },
   { label: 'À propos', href: '/dr-sana-amraoui' },
 ]
+// FAQ retirée de la nav (revue CEO V2.1) — App.jsx gelé, route /faq intacte, accessible
+// via les liens FAQ des pages (PageFaq) et le footer.
 
 function LogoMark({ className = '' }) {
   // Gold ECG glyph reads on both the dark hero and the white scrolled state.
@@ -90,14 +91,16 @@ export default function Navbar() {
         <Link to="/" className={`flex items-center gap-3 ${textCls}`} aria-label="Accueil, Dr Sana Amraoui">
           <LogoMark />
           <span className="hidden sm:block leading-none">
-            <span className="block font-display text-xl font-semibold tracking-tightish">Dr Sana Amraoui</span>
+            <span className="block whitespace-nowrap font-display text-xl font-semibold tracking-tightish">Dr Sana Amraoui</span>
             <span className="mt-0.5 block font-sans text-[11px] font-medium uppercase tracking-[0.14em] opacity-70">
               Cardiologue · Rythmologue
             </span>
           </span>
         </Link>
 
-        {/* Desktop nav (≥1024px). gap resserré à 1024-1280 (6 items dont FAQ) puis élargi en xl. */}
+        {/* Desktop nav (≥1024px). 5 items (FAQ retirée) : gap resserré à 1024-1280 puis élargi
+            en xl. Chaque item est `whitespace-nowrap` : « À propos » / « Montres connectées » ne
+            doivent jamais casser sur deux lignes — on préfère resserrer le gap. */}
         <nav className="hidden items-center gap-5 xl:gap-7 lg:flex" aria-label="Navigation principale">
           {primaryNav.map((item) => (
             <div
@@ -108,7 +111,7 @@ export default function Navbar() {
             >
               <Link
                 to={item.href}
-                className={`group flex items-center gap-1.5 py-2 text-sm font-medium transition-colors ${textCls} ${
+                className={`group flex items-center gap-1.5 whitespace-nowrap py-2 text-sm font-medium transition-colors ${textCls} ${
                   isActive(item.href) ? '' : 'opacity-85 hover:opacity-100'
                 }`}
                 aria-haspopup={item.children ? 'true' : undefined}
@@ -156,17 +159,18 @@ export default function Navbar() {
             href={DOCTOLIB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden rounded-card bg-prune px-5 py-2.5 text-sm font-semibold text-craie shadow-accent transition-all duration-300 hover:bg-prune-deep hover:-translate-y-0.5 lg:inline-flex"
+            className="hidden whitespace-nowrap rounded-card bg-prune px-5 py-2.5 text-sm font-semibold text-craie shadow-accent transition-all duration-300 hover:bg-prune-deep hover:-translate-y-0.5 xl:inline-flex"
           >
             Prendre rendez-vous&nbsp;→
           </a>
 
-          {/* Tablet abbreviated CTA */}
+          {/* CTA abrégé — 640-1279 : même avec 5 items (FAQ retirée), le CTA complet déborde
+              encore le viewport à 1024 (mesuré : ctaRight 1037 > 1024) → « RDV → » jusqu'à xl. */}
           <a
             href={DOCTOLIB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden rounded-card bg-prune px-4 py-2 text-sm font-semibold text-craie sm:inline-flex lg:hidden"
+            className="hidden whitespace-nowrap rounded-card bg-prune px-4 py-2 text-sm font-semibold text-craie sm:inline-flex xl:hidden"
           >
             RDV&nbsp;→
           </a>

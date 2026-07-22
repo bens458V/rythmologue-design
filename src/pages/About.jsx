@@ -3,6 +3,39 @@ import PageHero from '../components/ui/PageHero'
 import { Container, Section, Reveal } from '../components/ui/primitives'
 import InlineCTA from '../components/ui/InlineCTA'
 import Timeline from '../components/ui/Timeline'
+import RevealList from '../components/ui/RevealList'
+import PortraitCard from '../components/ui/PortraitCard'
+
+// Corps de la bio en révélation progressive (revue CEO V2.1) : chapô + exergue restent
+// visibles ; les paragraphes du corps deviennent des fiches à filet latéral qui s'ouvrent
+// (langage cardio-check-up.com). Les <p> sont STRICTEMENT verbatim — seuls les intitulés de
+// fiche (Parcours / Vision / Cardio Check-Up / Engagement) sont du chrome ajouté (toléré).
+const bioSections = [
+  {
+    h: 'Parcours',
+    body: (
+      <p>Son parcours se distingue par une double expertise rare, alliant la médecine de pointe de l’arythmie à une vision plus globale des enjeux de santé. Diplômée en économie de la santé de la prestigieuse London School of Economics, elle intègre les enjeux de santé publique, d’efficience des soins et d’innovation à sa pratique clinique comme à son activité entrepreneuriale, portant ainsi un regard résolument international sur la médecine et l’organisation des soins cardiovasculaires.</p>
+    ),
+  },
+  {
+    h: 'Vision',
+    body: (
+      <p>Au-delà de son expertise technique, le Dr Amraoui place l’humain et l’écoute au cœur de sa pratique. Convaincue qu’une prise en charge rythmologique de pointe ne saurait se passer d’empathie et de pédagogie envers le patient, elle attache une attention particulière à accompagner chacun dans la compréhension de sa pathologie et de son parcours de soin.</p>
+    ),
+  },
+  {
+    h: 'Cardio Check-Up',
+    body: (
+      <p>En parallèle de son activité hospitalière, elle est la fondatrice et CEO de Cardio Check-Up, un centre dédié à la prévention cardiovasculaire et aux bilans personnalisés, illustrant son engagement pour une médecine proactive et accessible.</p>
+    ),
+  },
+  {
+    h: 'Engagement',
+    body: (
+      <p>Femme leader dans une sur-spécialité encore peu féminine, le Dr Amraoui s’engage activement pour la place des femmes en cardiologie interventionnelle, à travers la formation et l’inclusion des plus jeunes praticiens et des femmes dans cette discipline. Elle est également engagée sur le plan associatif, portant des valeurs de transmission et d’ouverture au sein de la communauté médicale.</p>
+    ),
+  },
+]
 
 const experiences = [
   { year: '2020 – Présent', name: 'Cardiologue et Rythmologue | Cheffe d’unité', institution: 'département de cardiologie et d’arythmie, Hôpital Américain de Paris' },
@@ -35,55 +68,44 @@ export default function About() {
         answer="Le Dr Sana Amraoui est rythmologue interventionnelle et cheffe d’unité au département de cardiologie et d’arythmie à l’Hôpital Américain de Paris. Elle est aussi fondatrice et CEO de Cardio Check-Up."
       />
 
-      {/* Bio — portrait détouré (colonne visuelle latérale, sticky) + prose */}
+      {/* Bio — carte-portrait CCU (lot G) : la photo EST la carte ; nom/rôle en surimpression,
+          et AU SURVOL/TAP le chapô monte depuis le bas (photo réduite en bandeau). Libéré du
+          chapô, la colonne droite (4 fiches) remonte au niveau de la carte (alignées en haut). */}
       <Section className="bg-craie py-20 lg:py-24">
-        <Container className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:items-start">
+        <Container className="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:items-start lg:gap-16">
           {/* Sticky sur le GRID ITEM (containing block = piste pleine hauteur) ; Reveal à
               l'intérieur, sinon son transform framer-motion casserait le position:sticky. */}
           <div className="lg:sticky lg:top-28">
             <Reveal>
-              <img
-                src="/about-amraoui-v2.png"
+              {/* Le chapô vit DANS la carte (révélation visuelle) mais reste INTÉGRALEMENT
+                  dans le DOM — <p> STRICTEMENT verbatim, aucune chaîne modifiée. */}
+              <PortraitCard
+                src="/dr_photo_2.jpeg"
                 alt="Dr Sana Amraoui, cardiologue rythmologue"
-                className="mx-auto w-full max-w-sm"
-              />
+                name="Dr Sana Amraoui"
+                role="Cardiologue · Rythmologue"
+              >
+                <p>
+                  Le Dr Sana Amraoui est une cardiologue rythmologue reconnue, spécialisée dans la prise en charge des troubles du rythme cardiaque, et notamment de la fibrillation atriale et des ablations complexes. Elle occupe un rôle de premier plan en tant que cheffe d’unité au département de cardiologie et d’arythmie à l’Hôpital Américain de Paris, où elle développe des approches innovantes en rythmologie et en cardiologie interventionnelle, dont l’électroporation, technique de dernière génération dans le traitement de la fibrillation atriale.
+                </p>
+              </PortraitCard>
             </Reveal>
           </div>
           <Reveal delay={0.1}>
             <div className="text-ardoise">
-              {/* Chapô — 1er paragraphe traité en standfirst : Inter propre, corps plus grand,
-                  interlignage généreux (aucune chaîne modifiée). Fraunces réservé aux titres. */}
-              <p className="font-sans text-[1.2rem] font-normal leading-[1.65] text-marine sm:text-[1.35rem]">
-                Le Dr Sana Amraoui est une cardiologue rythmologue reconnue, spécialisée dans la prise en charge des troubles du rythme cardiaque, et notamment de la fibrillation atriale et des ablations complexes. Elle occupe un rôle de premier plan en tant que cheffe d’unité au département de cardiologie et d’arythmie à l’Hôpital Américain de Paris, où elle développe des approches innovantes en rythmologie et en cardiologie interventionnelle, dont l’électroporation, technique de dernière génération dans le traitement de la fibrillation atriale.
-              </p>
-
-              {/* Corps — Inter propre, interligne généreux, couleur ardoise lisible,
-                  espacement de paragraphes marqué. Le chapô reste plus grand. Verbatim inchangé.
-                  (Fraunces réservé aux titres + exergue — feedback Maneesh v2.) */}
-              <div className="mt-8 space-y-6 font-sans text-[1.0625rem] leading-[1.8] text-ardoise">
-              <p>
-                Son parcours se distingue par une double expertise rare, alliant la médecine de pointe de l’arythmie à une vision plus globale des enjeux de santé. Diplômée en économie de la santé de la prestigieuse London School of Economics, elle intègre les enjeux de santé publique, d’efficience des soins et d’innovation à sa pratique clinique comme à son activité entrepreneuriale, portant ainsi un regard résolument international sur la médecine et l’organisation des soins cardiovasculaires.
-              </p>
-              <p>
-                Au-delà de son expertise technique, le Dr Amraoui place l’humain et l’écoute au cœur de sa pratique. Convaincue qu’une prise en charge rythmologique de pointe ne saurait se passer d’empathie et de pédagogie envers le patient, elle attache une attention particulière à accompagner chacun dans la compréhension de sa pathologie et de son parcours de soin.
-              </p>
-              <p>
-                En parallèle de son activité hospitalière, elle est la fondatrice et CEO de Cardio Check-Up, un centre dédié à la prévention cardiovasculaire et aux bilans personnalisés, illustrant son engagement pour une médecine proactive et accessible.
-              </p>
+              {/* Corps en révélation progressive : fiches à filet latéral qui s'ouvrent (langage
+                  CCU), survol desktop conservé (lot F). Remontées en tête de colonne (chapô parti
+                  dans la carte). Les <p> internes sont STRICTEMENT verbatim ; toujours dans le DOM. */}
+              <RevealList sections={bioSections} idPrefix="about-bio" serif variant="cards" hover />
 
               {/* Exergue — reprise magazine d'une phrase forte DÉJÀ présente (paragraphe « Au-delà… »).
-                  Seule duplication de texte tolérée sur About (contrainte verbatim). */}
+                  Reste VISIBLE (revue CEO V2.1). Seule duplication de texte tolérée sur About. */}
               <figure className="exergue relative my-9 pl-9">
                 <blockquote className="font-display text-[1.5rem] font-normal italic leading-[1.35] text-bordeaux sm:text-[1.7rem]">
                   Au-delà de son expertise technique, le Dr Amraoui place l’humain et l’écoute au cœur de sa pratique.
                 </blockquote>
                 <span aria-hidden className="mt-4 block h-px w-14 bg-gradient-to-r from-or to-transparent" />
               </figure>
-
-              <p>
-                Femme leader dans une sur-spécialité encore peu féminine, le Dr Amraoui s’engage activement pour la place des femmes en cardiologie interventionnelle, à travers la formation et l’inclusion des plus jeunes praticiens et des femmes dans cette discipline. Elle est également engagée sur le plan associatif, portant des valeurs de transmission et d’ouverture au sein de la communauté médicale.
-              </p>
-              </div>
             </div>
           </Reveal>
         </Container>

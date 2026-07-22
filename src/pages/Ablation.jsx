@@ -4,7 +4,7 @@ import { Container, Section, Eyebrow, Reveal } from '../components/ui/primitives
 import InlineCTA from '../components/ui/InlineCTA'
 import PhotoFrame from '../components/ui/PhotoFrame'
 import PulseMarker from '../components/brand/PulseMarker'
-import Accordion from '../components/ui/Accordion'
+import RevealList from '../components/ui/RevealList'
 import EcgRail from '../components/ui/EcgRail'
 import PageFaq from '../components/ui/PageFaq'
 import YouTubeEmbed from '../components/ui/YouTubeEmbed'
@@ -65,8 +65,9 @@ export default function Ablation() {
         answer="L’ablation par cathéter est une intervention mini-invasive qui neutralise les zones du muscle cardiaque où se produisent les courts-circuits électriques. Proposée en première intention pour de nombreuses arythmies, elle se pratique dans des structures accréditées comme l’Hôpital Américain de Paris, par le Dr Amraoui."
       />
 
-      {/* Corps clinique — chapô + 2 sections verbatim (ABL_SECTIONS). Desktop : split
-          prose ↔ rail ECG sticky. Mobile : accordéon (1ʳᵉ ouverte, contenu dans le DOM). */}
+      {/* Corps clinique — chapô visible + 2 sections verbatim (ABL_SECTIONS) en <details>
+          premium (rangées à filet, chevron or, repliées sur tous les breakpoints — revue CEO
+          V2.1). Contenu TOUJOURS dans le DOM. Split prose ↔ rail ECG sticky en desktop. */}
       <Section className="bg-craie py-16 lg:py-20">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,40rem)_1fr] lg:gap-16">
@@ -75,7 +76,7 @@ export default function Ablation() {
                 <p className="font-sans text-[1.125rem] leading-[1.75] text-ardoise">L’ablation par cathéter constitue aujourd’hui le traitement de référence de la grande majorité des arythmies cardiaques. Cette intervention mini-invasive, réalisée par voie endovasculaire, peut être proposée en première intention pour de nombreux troubles du rythme, offrant une alternative curative plus durable aux traitements médicamenteux, et permettant notamment de s’affranchir des effets indésirables sur le long terme des traitements anti-arythmiques.</p>
               </Reveal>
               <div className="mt-8">
-                <Accordion sections={ABL_SECTIONS} idPrefix="abl-acc" serif />
+                <RevealList sections={ABL_SECTIONS} idPrefix="abl" serif variant="flat" />
               </div>
             </div>
             <EcgRail />

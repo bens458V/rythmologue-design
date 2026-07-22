@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import Seo, { physicianSchema } from '../components/ui/Seo'
@@ -24,7 +25,11 @@ const INFOBAR_VARIANT = 'bordeaux'
 /* Hero headline animée mot à mot (stagger) sur le voile sombre — garde reduced-motion. */
 function HeroHeadline() {
   const reduce = useReducedMotion()
-  const lines = [['L’électricité'], ['du', 'cœur.'], ['Maîtrisée.']]
+  // Accroche validée CEO (itérable ensuite avec la cliente) — remplace « L'électricité du
+  // cœur. Maîtrisée. » (rejetée). Cohérente avec la taglineEn gelée « Restoring the heart's
+  // rhythm » (site.js). Accent italique or sur « juste rythme. ». Structure 3 lignes conservée.
+  const lines = [['Redonner'], ['au', 'cœur'], ['son', 'juste', 'rythme.']]
+  const accentWords = new Set(['juste', 'rythme.'])
   let wordIndex = 0
   return (
     <h1
@@ -35,7 +40,7 @@ function HeroHeadline() {
         <span key={li} className="block">
           {line.map((word) => {
             const i = wordIndex++
-            const accent = word === 'Maîtrisée.'
+            const accent = accentWords.has(word)
             if (reduce) return <span key={i} className={accent ? 'italic text-or-clair' : ''}>{word} </span>
             return (
               <motion.span
@@ -52,6 +57,30 @@ function HeroHeadline() {
         </span>
       ))}
     </h1>
+  )
+}
+
+/* Révélation « Lire la suite » — réduit le texte visible d'un bloc sans rien retirer du DOM
+   (repli visuel `.rv-panel` grid-rows). Le contenu replié reste crawlable (GEO). */
+function ReadMore({ children, label = 'Lire la suite' }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div>
+      <div className="rv-panel" data-open={open}>
+        <div className="rv-inner">
+          <div className="space-y-6 pt-6">{children}</div>
+        </div>
+      </div>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-bordeaux"
+      >
+        <span>{open ? 'Réduire' : label}</span>
+        <span className="rv-chevron" aria-hidden />
+      </button>
+    </div>
   )
 }
 
@@ -277,12 +306,16 @@ export default function Home() {
                 <p className="mt-6 text-lg text-brume">
                   La rythmologie est la branche de la cardiologie dédiée à l’étude et à la prise en charge des troubles du rythme cardiaque. Elle comporte deux volets complémentaires : un volet <strong className="font-semibold text-ardoise">diagnostique</strong>, qui permet d’identifier et de caractériser les troubles du rythme cardiaque lorsque celui-ci est trop lent (bradycardie), trop rapide (tachycardie) ou irrégulier (arythmie) ; et un volet <strong className="font-semibold text-ardoise">thérapeutique</strong>, qui vise le traitement des arythmies lorsque cela est nécessaire.
                 </p>
-                <p className="mt-6 text-lg text-brume">
-                  Le <strong className="font-semibold text-ardoise">Dr Amraoui est rythmologue interventionnelle</strong>, une spécialisation qui l’engage non seulement dans le diagnostic fin des troubles du rythme, mais également dans leur prise en charge interventionnelle, grâce à des interventions mini-invasives faisant appel aux techniques les plus innovantes.
-                </p>
-                <p className="mt-6 text-lg text-brume">
-                  <strong className="font-semibold text-ardoise">Le saviez-vous ?</strong> Une personne sur quatre de plus de 40 ans développera une arythmie de type fibrillation atriale au cours de sa vie, faisant de cette arythmie la plus fréquente des troubles du rythme cardiaque. Ce risque augmente nettement avec l’âge, touchant près de 8 personnes sur 10 après 65 ans. Longtemps silencieuse, un patient sur trois ne ressent aucun symptôme, ce qui justifie un dépistage régulier.
-                </p>
+                {/* Réduction du texte visible (revue CEO V2.1) : les 2 paragraphes suivants sont
+                    repliés derrière « Lire la suite » — texte inchangé, toujours dans le DOM. */}
+                <ReadMore>
+                  <p className="text-lg text-brume">
+                    Le <strong className="font-semibold text-ardoise">Dr Amraoui est rythmologue interventionnelle</strong>, une spécialisation qui l’engage non seulement dans le diagnostic fin des troubles du rythme, mais également dans leur prise en charge interventionnelle, grâce à des interventions mini-invasives faisant appel aux techniques les plus innovantes.
+                  </p>
+                  <p className="text-lg text-brume">
+                    <strong className="font-semibold text-ardoise">Le saviez-vous ?</strong> Une personne sur quatre de plus de 40 ans développera une arythmie de type fibrillation atriale au cours de sa vie, faisant de cette arythmie la plus fréquente des troubles du rythme cardiaque. Ce risque augmente nettement avec l’âge, touchant près de 8 personnes sur 10 après 65 ans. Longtemps silencieuse, un patient sur trois ne ressent aucun symptôme, ce qui justifie un dépistage régulier.
+                  </p>
+                </ReadMore>
                 <Link to="/faq" className="link-underline mt-6 inline-block text-sm font-semibold text-ardoise">
                   Les questions fréquentes
                 </Link>
@@ -427,13 +460,16 @@ export default function Home() {
         </Container>
       </Section>
 
-      {/* ── Cardio Check-Up ── */}
+      {/* ── Cardio Check-Up (bande + photo cabinet : une vraie composition) ── */}
       <Section className="bg-craie py-8">
         <Container>
-          <Reveal>
-            <div className="grain grain-dark relative overflow-hidden rounded-xl2 bg-gradient-to-br from-encre to-encre-nuit p-8 text-craie sm:p-12">
-              <div className="relative z-10 grid items-center gap-8 lg:grid-cols-[1.5fr_1fr]">
-                <div>
+          <div className="grid items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
+            <Reveal>
+              <PhotoFrame ratio="3/2" src="/ia/consultation-cabinet.jpg" alt="Cabinet de consultation Cardio Check-Up" label="Cabinet de consultation" className="h-full" />
+            </Reveal>
+            <Reveal delay={0.1}>
+              <div className="grain grain-dark relative flex h-full flex-col justify-center overflow-hidden rounded-xl2 bg-gradient-to-br from-encre to-encre-nuit p-8 text-craie sm:p-10">
+                <div className="relative z-10">
                   <p className="flex items-center gap-3 font-sans text-2xs font-medium uppercase tracking-eyebrow text-or-clair">
                     <span className="h-px w-6 bg-or/50" aria-hidden />Avant la maladie
                   </p>
@@ -441,19 +477,17 @@ export default function Home() {
                   <p className="mt-4 max-w-reading text-craie/70">
                     Mon centre dédié au bilan cardiovasculaire personnalisé et à la prévention proactive.
                   </p>
-                </div>
-                <div className="lg:text-right">
                   <Link
                     to="/cardio-check-up"
-                    className="group inline-flex items-center justify-center gap-2 rounded-card border border-or/40 px-6 py-3.5 text-sm font-semibold text-craie transition-colors hover:border-or-clair hover:text-or-clair"
+                    className="group mt-6 inline-flex items-center justify-center gap-2 rounded-card border border-or/40 px-6 py-3.5 text-sm font-semibold text-craie transition-colors hover:border-or-clair hover:text-or-clair"
                   >
                     Découvrir Cardio Check-Up
                     <span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden>→</span>
                   </Link>
                 </div>
               </div>
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
         </Container>
       </Section>
 

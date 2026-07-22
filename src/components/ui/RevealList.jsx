@@ -1,0 +1,134 @@
+import { useState, Children, isValidElement, Fragment } from 'react'
+import { Reveal } from './primitives'
+import { decorateParagraphs } from './LabeledProse'
+
+/**
+ * Liste de sections « repliées au premier regard » (revue CEO V2.1) — réduit
+ * DRASTIQUEMENT le texte visible : chaque section = un point d'entrée (titre) + le
+ * texte complet révélé au clic. Le contenu reste TOUJOURS dans le DOM (repli visuel
+ * `.rv-panel` grid-rows + `.rv-clamp` line-clamp) → verbatim & GEO intacts.
+ *
+ *  variant = 'cards' : cartes ivoire à filet or (langage cardio-check-up.com) — titre +
+ *            extrait tronqué (1er paragraphe clampé) + « Lire → ». Repliées sur TOUS les
+ *            breakpoints (contrairement à l'Accordion legacy, déplié en desktop).
+ *  variant = 'flat'  : rangées éditoriales à filet, chevron or à droite (façon <details>
+ *            premium) — titre seul, corps révélé au clic. Pour les longs paragraphes.
+ *
+ * @param sections [{ h, body, id? }]
+ * @param serif  corps éditorial Inter 17px (pages narratives) ; false = Inter compact (légal).
+ */
+
+const toNodes = (body) => {
+  if (body == null) return []
+  if (Array.isArray(body)) return body
+  if (isValidElement(body) && body.type === Fragment) return Children.toArray(body.props.children)
+  return [body]
+}
+
+export default function RevealList({ sections, idPrefix = 'rv', serif = true, variant = 'cards', hover = false }) {
+  // Cartes CCU : repliées d'entrée (l'extrait tronqué fait office de contenu visible, comme
+  // les fiches équipe de cardio-check-up.com) → texte minimal au premier regard. Rangées
+  // plates (titre seul) : 1ʳᵉ ouverte pour offrir une ancre de lecture.
+  const [openSet, setOpenSet] = useState(() => new Set(variant === 'cards' ? [] : [0]))
+  const toggle = (i) =>
+    setOpenSet((prev) => {
+      const next = new Set(prev)
+      next.has(i) ? next.delete(i) : next.add(i)
+      return next
+    })
+
+  const proseCls = `${
+    serif
+      ? '[&_p]:font-sans [&_p]:text-[1.0625rem] [&_p]:leading-[1.75] [&_p]:text-ardoise'
+      : '[&_p]:leading-relaxed [&_p]:text-ardoise'
+  } [&_strong]:font-semibold [&_strong]:text-bordeaux [&_a]:font-semibold [&_a]:text-bordeaux [&_a]:underline [&_a]:decoration-or/60 [&_a]:underline-offset-2`
+
+  const cards = variant === 'cards'
+
+  return (
+    <div className={cards ? 'space-y-4' : 'divide-y divide-ardoise/10 border-y border-ardoise/10'}>
+      {sections.map((s, i) => {
+        const open = openSet.has(i)
+        const panelId = `${idPrefix}-panel-${i}`
+        // Décore les <p> menés par un <strong> (picto + filet) ; no-op sur les composants (Simple).
+        const nodes = toNodes(decorateParagraphs(<>{toNodes(s.body)}</>))
+        const lead = nodes[0]
+        const rest = nodes.slice(1)
+
+        if (cards) {
+          return (
+            <Reveal key={s.h} delay={i * 0.03}>
+              <div
+                id={s.id}
+                className={`scroll-mt-28 overflow-hidden rounded-xl2 border shadow-card transition-colors duration-300 ${
+                  hover ? 'rv-hovercard' : ''
+                } ${open ? 'border-bordeaux/25 bg-craie-soft' : 'border-bordeaux/12 bg-craie-pure'}`}
+              >
+                <div className="relative">
+                  <span
+                    aria-hidden
+                    className={`absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-bordeaux to-or transition-opacity duration-300 ${
+                      open ? 'opacity-100' : 'opacity-40'
+                    }`}
+                  />
+                  <h2 className="m-0">
+                    <button
+                      type="button"
+                      onClick={() => toggle(i)}
+                      aria-expanded={open}
+                      aria-controls={panelId}
+                      className="flex w-full items-start justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5"
+                    >
+                      <span className="block min-w-0 font-display text-lg leading-snug text-marine sm:text-xl">{s.h}</span>
+                      <span className="mt-1 flex shrink-0 items-center gap-2 font-sans text-2xs font-medium uppercase tracking-eyebrow text-or-patine">
+                        <span className="hidden sm:inline">{open ? 'Réduire' : 'Lire'}</span>
+                        <span className="rv-chevron" aria-hidden />
+                      </span>
+                    </button>
+                  </h2>
+                  <div id={panelId} className={`px-5 pb-5 sm:px-6 sm:pb-6 ${proseCls}`}>
+                    <div className={open ? '' : 'rv-clamp text-brume'}>{lead}</div>
+                    {rest.length > 0 && (
+                      <div className="rv-panel" data-open={open}>
+                        <div className="rv-inner">
+                          <div className="space-y-4 pt-4">{rest}</div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          )
+        }
+
+        // variant 'flat' — rangée éditoriale, titre seul + chevron or à droite.
+        return (
+          <Reveal key={s.h} delay={i * 0.03}>
+            <div id={s.id} className="scroll-mt-28">
+              <h2 className="m-0">
+                <button
+                  type="button"
+                  onClick={() => toggle(i)}
+                  aria-expanded={open}
+                  aria-controls={panelId}
+                  className="flex w-full items-center justify-between gap-4 py-5 text-left"
+                >
+                  <span className="block font-display text-xl text-marine before:mb-3 before:block before:h-px before:w-8 before:bg-or/60 before:content-[''] sm:text-2xl">
+                    {s.h}
+                  </span>
+                  <span className="rv-chevron shrink-0" aria-hidden />
+                </button>
+              </h2>
+              <div id={panelId} className="rv-panel" data-open={open}>
+                <div className="rv-inner">
+                  <div className={`space-y-4 pb-6 ${proseCls}`}>{nodes}</div>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        )
+      })}
+    </div>
+  )
+}

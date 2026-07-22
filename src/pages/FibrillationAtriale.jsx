@@ -4,7 +4,7 @@ import PageHero from '../components/ui/PageHero'
 import { Container, Section, Eyebrow, Reveal, Button } from '../components/ui/primitives'
 import AnimatedStat from '../components/ui/AnimatedStat'
 import InlineCTA from '../components/ui/InlineCTA'
-import Accordion from '../components/ui/Accordion'
+import RevealList from '../components/ui/RevealList'
 import SectionNav from '../components/ui/SectionNav'
 import PageFaq from '../components/ui/PageFaq'
 import { stats } from '../data/content'
@@ -125,13 +125,14 @@ export default function FibrillationAtriale() {
       />
 
       {/* Corps clinique — 9 sections, texte du Dr Amraoui verbatim (voir FA_SECTIONS).
-          Desktop : split latéral prose ↔ rail ECG sticky. Mobile : accordéons <details>
-          (contenu TOUJOURS dans le DOM, 1ʳᵉ section ouverte ; forcés ouverts ≥1024px via .acc). */}
+          Fiches CCU repliées (titre + extrait tronqué + « Lire → »), collapsées sur TOUS les
+          breakpoints (réduction du texte visible — revue CEO V2.1) ; contenu TOUJOURS dans le
+          DOM (repli visuel). Split latéral prose ↔ sommaire sticky en desktop. */}
       <Section className="bg-craie py-16 lg:py-20">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,40rem)_1fr] lg:gap-16">
             <div className="min-w-0">
-              <Accordion sections={faSecs} idPrefix="fa-acc" serif />
+              <RevealList sections={faSecs} idPrefix="fa" serif variant="cards" />
             </div>
             <SectionNav sections={faSecs} />
           </div>
