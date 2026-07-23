@@ -97,7 +97,7 @@ export default function MobileDrawer({ open, onClose, nav }) {
               href={DOCTOLIB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="block w-full rounded-card bg-action py-4 text-center font-semibold text-craie"
+              className="block w-full rounded-card border border-craie/45 py-4 text-center font-semibold text-craie transition-colors duration-300 hover:border-craie hover:bg-craie hover:text-bordeaux"
             >
               Prendre rendez-vous&nbsp;→
             </a>

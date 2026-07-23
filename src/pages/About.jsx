@@ -158,9 +158,12 @@ export default function About() {
           avant. Ordre exact conservé. */}
       <Section className="bg-sable py-16 lg:py-20">
         <Container>
+          {/* v2.5.1 (J2) : plus de Reveal englobant — les panneaux sont statiques et ce
+              sont leurs RANGÉES qui cascadent (Timeline anime en interne) ; un double
+              fade+translate parent/enfant brouillerait le mouvement. */}
           <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
-            <Reveal className="h-full"><Timeline title="Diplômes" items={diplomas} /></Reveal>
-            <Reveal delay={0.1} className="h-full"><Timeline title="Expériences" items={experiences} /></Reveal>
+            <div className="h-full"><Timeline title="Diplômes" items={diplomas} /></div>
+            <div className="h-full"><Timeline title="Expériences" items={experiences} /></div>
           </div>
           {/* v2.4 (H6) : la mention du jury (verbatim cliente INTOUCHABLE) n'est plus une
               note de bas de page grise — encadré fin filet or, nœud or en losange (écho des

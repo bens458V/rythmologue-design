@@ -64,6 +64,17 @@ export default function Navbar() {
   const onHero = !scrolled
   const textCls = onHero ? 'text-craie' : 'text-marine'
 
+  // v2.5.1 (J1) — CTA nav en langage OUTLINE (décision Bens, aligné sur le bouton
+  // « Découvrir mon approche » aimé par Maneesh) : outline fin, fond transparent,
+  // hover REMPLI. La navbar vivant sur fonds VARIABLES, la couleur bascule avec
+  // l'état déjà existant `onHero` : hero sombre → outline/texte craie (hover rempli
+  // craie, texte bordeaux) · barre claire scrollée → outline/texte `action` (hover
+  // rempli action, texte craie) — un outline blanc sur ivoire serait invisible.
+  // Même géométrie/graisse dans les deux états : l'œil perçoit UN bouton qui s'adapte.
+  const ctaCls = onHero
+    ? 'border-craie/45 text-craie hover:border-craie hover:bg-craie hover:text-bordeaux'
+    : 'border-action/50 text-action hover:border-action hover:bg-action hover:text-craie'
+
   const hoverOpen = (label) => { clearTimeout(closeTimer.current); setOpenMenu(label) }
   const hoverClose = () => { closeTimer.current = setTimeout(() => setOpenMenu(null), 120) }
 
@@ -183,7 +194,7 @@ export default function Navbar() {
             href={DOCTOLIB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden whitespace-nowrap rounded-card bg-action px-5 py-2.5 text-sm font-semibold text-craie shadow-accent transition-all duration-300 hover:bg-action-hover hover:-translate-y-0.5 xl:inline-flex"
+            className={`hidden whitespace-nowrap rounded-card border px-5 py-2.5 text-sm font-semibold transition-all duration-300 ease-calm hover:-translate-y-0.5 xl:inline-flex ${ctaCls}`}
           >
             Prendre rendez-vous&nbsp;→
           </a>
@@ -194,7 +205,7 @@ export default function Navbar() {
             href={DOCTOLIB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden whitespace-nowrap rounded-card bg-action px-4 py-2 text-sm font-semibold text-craie transition-colors duration-300 hover:bg-action-hover sm:inline-flex xl:hidden"
+            className={`hidden whitespace-nowrap rounded-card border px-4 py-2 text-sm font-semibold transition-all duration-300 ease-calm sm:inline-flex xl:hidden ${ctaCls}`}
           >
             RDV&nbsp;→
           </a>

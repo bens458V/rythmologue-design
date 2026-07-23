@@ -1,7 +1,17 @@
 # État session — Refonte design site Dr Amraoui (rythmologue.fr)
 
 > **Document de reprise autonome.** Une session neuve doit pouvoir continuer à
-> partir de ce seul fichier, sans autre contexte. Dernière mise à jour : 2026-07-23 (V2.5).
+> partir de ce seul fichier, sans autre contexte. Dernière mise à jour : 2026-07-23 (V2.5.1).
+>
+> **⚑ FIX V2.5.1 (2026-07-23, même jour) — voir fin de §18.** CTA nav « cassé » sur les
+> captures Bens = FAUSSE RÉGRESSION : deux serveurs dev PÉRIMÉS (01:19 ::1 et 03:55
+> 127.0.0.1, antérieurs à v2.5) servaient un CSS Tailwind SANS les classes v2.5
+> (config figée au démarrage du serveur) — le build était correct. Serveurs tués +
+> décision produit : **CTA nav en OUTLINE ADAPTATIF** (hero sombre → outline craie ·
+> barre claire scrollée → outline `action`, hover rempli) + **Parcours densifié/animé**
+> (rangées staggerées, hairlines dessinées, reduced-motion statique). UN commit
+> au-dessus de `2f89ecf`. ⚠️ Règle : après tout changement de `tailwind.config.js`,
+> REDÉMARRER `npm run dev`.
 >
 > **⚑⚑⚑⚑⚑⚑⚑⚑ Session V2.5 « feedback Maneesh + Palette B » 2026-07-23 — voir §18.**
 > **ÉTAT : FAIT + VÉRIFIÉ, COMMIT LOCAL UNIQUE sur la branche NEUVE `bens/polish-v2.5`
@@ -1577,3 +1587,55 @@ script palette), `primitives.jsx` (Button action + outline/ghost), `Navbar.jsx`,
 - Dette or-patine texte (§6/§9) inchangée, valable pour A et B (un seul canal à corriger
   par palette désormais : `--c-or-patine`).
 - Points groupe §9 inchangés.
+
+### Correctif V2.5.1 (2026-07-23) — CTA nav outline adaptatif + Parcours densifié/animé
+
+**J1 — « CTA nav cassé » : CAUSE RACINE (diagnostiquée avant tout fix).** Sur les
+captures Bens, le bouton nav était pâle/translucide, texte illisible sur barre claire.
+Diagnostic CDP : en **preview build (5180)**, le CTA calculait un fond OPAQUE correct
+dans TOUS les états (repos/scrollé/après nav SPA, A/B, 1024/1440) → pas un bug CSS.
+En **dev (5173)** : `bg: rgba(0,0,0,0)` alors que la variable `--c-action` résolvait.
+Explication : **DEUX serveurs `vite dev` PÉRIMÉS tournaient sur le port 5173** —
+PID 93022 lancé à 01:19 sur `[::1]` (celui auquel l'onglet Chrome de Bens était
+connecté via `localhost`) et PID 1942 lancé à 03:55 sur `127.0.0.1` — **tous deux
+antérieurs au run v2.5**. Vite sert les JSX à la demande (donc les classes v2.5
+`bg-action` étaient dans le DOM) mais `tailwind.config.js` est chargé AU DÉMARRAGE du
+serveur : les utilitaires nouveaux de la v2.5 (`bg-action`…) n'existaient pas dans le
+CSS servi (prouvé : `curl …/globals.css | grep bg-action` = 0 sur le serveur périmé)
+→ bouton sans fond + texte craie ≈ blanc = le « fantôme » des captures. **Remède :
+les deux serveurs tués, port libéré. Règle : redémarrer `npm run dev` après tout
+changement de `tailwind.config.js`** (globals.css, lui, est bien relu à chaud).
+
+**J1 — décision produit (Bens, aligne le point Maneesh « white rdv button »).** Le CTA
+nav (complet xl + compact sm-xl) passe au **langage outline** avec bascule pilotée par
+l'état existant `onHero` (`const ctaCls`, Navbar.jsx) :
+- hero sombre (haut de page) → `border-craie/45 text-craie`, hover **rempli craie**
+  texte bordeaux (9,9:1 A · 10,7:1 B) ;
+- barre claire scrollée → `border-action/50 text-action` (7,0:1 A · 6,9:1 B sur
+  craie/ivoire), hover **rempli action** texte craie — un outline blanc sur ivoire
+  serait invisible, c'est la bascule qui rend le langage viable ;
+- même géométrie/graisse/rayon dans les deux états, `transition-all 300ms ease-calm`
+  (l'œil perçoit UN bouton qui s'adapte) ; `shadow-accent` retiré (une ombre sous un
+  bouton transparent ferait une plaque fantôme). **Drawer mobile** (fond `encre-nuit`
+  sombre) : même outline craie, hover rempli.
+- Vérifié (CDP, événements réels) : 12/12 états desktop (haut/scrollé × home/FA/About
+  × A/B) + hover rempli dans chaque état + drawer A/B. Captures :
+  `_captures-v25/v251-{a,b}-nav-{home,fa,about}-{haut,scrolle}.png` (12).
+
+**J2 — Parcours densifié + animé (texte INTACT — typo/densité seulement).**
+`Timeline.jsx` : intitulés `text-base` (était 17px), institutions en caption 11px
+(`text-[0.6875rem]`), années compactes 13px (colonne `6rem` ≥sm), paddings/interlignes
+resserrés (`py-2.5`, panel `px-4/6 pt-5/6`) — densité CV, les intitulés longs passent
+de 3 à 2 lignes à 1440. Animations (pattern Reveal : `whileInView` + `once` + marge
+-40px) : **rangées en cascade** (stagger 70 ms, fade + translate-y 12px), **hairlines
+or qui se dessinent** (`scaleX` 0→1 origin-left, spans aria-hidden — plus de
+`divide-y`), **hover crème chaud** par rangée (`hover:bg-or/[0.07]`, rounded).
+`useReducedMotion` → tout STATIQUE (vérifié : opacité 1 et hairlines pleines dès le
+chargement sous `--force-prefers-reduced-motion`). Le `Reveal` englobant d'About est
+RETIRÉ sur ces deux panneaux (un double fade+translate parent/enfant brouillerait la
+cascade). Mention jury inchangée. Captures `v251-{a,b}-parcours-{1440,390}.png`.
+
+**Vérifs v2.5.1 (toutes vertes)** : dumps 17 routes avant/après → **diff VIDE** ·
+smoke **51/51** (0 erreur console) · gelés byte-identiques · aucune commande
+vercel/push · A ET B vérifiées sur chaque changement.
+**Fichiers** : `Navbar.jsx`, `MobileDrawer.jsx`, `Timeline.jsx`, `About.jsx` (+ ce doc).
