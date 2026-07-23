@@ -12,6 +12,8 @@
     --color-or-patine: #9a7526;
     --color-craie: #fffdf9;
     --color-craie-soft: #faf7f2;
+    --color-ivoire: #faf4e9;  /* crème claire — fond de section (polish v2.2) */
+    --color-sable: #f2e9d8;   /* crème soutenue — fond de section alterné */
     --color-encre: #2b0f1d;
     --color-nuit: #1e0a14;
     --color-navy: #0e2f47;   /* marine — TEXTE seul (titres) */
@@ -46,7 +48,7 @@
   }
 
   body {
-    @apply bg-craie text-ardoise font-sans antialiased;
+    @apply bg-ivoire text-ardoise font-sans antialiased;
     text-rendering: optimizeLegibility;
     /* prevent unintended horizontal scroll on mobile */
     overflow-x: hidden;
@@ -114,12 +116,13 @@
     background-size: 64px 64px;
   }
 
-  /* Fond ivoire chaud à 2 halos (or + bordeaux) — tue l'aplat « slide », zéro bleu (réf hero-cisele). */
+  /* Fond ivoire chaud à 2 halos (or + bordeaux) — tue l'aplat « slide », zéro bleu (réf hero-cisele).
+     Base réchauffée v2.2 pour se fondre dans les fonds de section ivoire/sable. */
   .bg-ivoire-halo {
     background:
       radial-gradient(88% 68% at 80% -6%, rgba(201, 169, 110, 0.1), transparent 60%),
       radial-gradient(72% 82% at 8% 106%, rgba(123, 28, 66, 0.05), transparent 62%),
-      linear-gradient(180deg, #fffdf9 0%, #faf7f2 100%);
+      linear-gradient(180deg, #fcf8f0 0%, #f5eddd 100%);
   }
 
   /* Grain fin anti-aplat (feTurbulence), non interactif. Poser sur un parent position:relative. */
@@ -152,9 +155,9 @@
   }
   .link-underline:hover { background-size: 100% 1.5px; }
 
-  /* Accordéon prose — contenu TOUJOURS rendu dans le DOM (crawlable / GEO), jamais monté
-     au clic : le repli est purement visuel (grid-rows 0fr↔1fr + overflow). Mobile = repliable
-     (1ʳᵉ section ouverte) ; desktop (≥1024px) = tout déplié, sans affordance de toggle. */
+  /* Accordéon prose legacy (plus importé) — contenu TOUJOURS rendu dans le DOM (GEO),
+     repli purement visuel. Règle v2.2 : plus AUCUN force-open desktop (le bloc
+     @media ≥1024px qui dépliait tout a été retiré — source des pavés desktop). */
   .acc-panel {
     display: grid;
     grid-template-rows: 0fr;
@@ -172,11 +175,6 @@
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .acc-trigger[aria-expanded="true"] .acc-chevron { transform: rotate(-135deg); }
-  @media (min-width: 1024px) {
-    .acc-panel { grid-template-rows: 1fr !important; } /* desktop : toujours déplié */
-    .acc-trigger { cursor: default; }
-    .acc-chevron { display: none; }
-  }
 
   /* ═══ Reveal (cartes CCU / steppers / <details> premium) — revue CEO V2.1 ═══
      Réduction DRASTIQUE du texte visible au premier regard, sur TOUS les breakpoints

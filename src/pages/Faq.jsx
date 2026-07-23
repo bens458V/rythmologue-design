@@ -20,7 +20,7 @@ export default function Faq() {
         answer="En avoir le cœur net : les réponses aux questions que les patients posent le plus souvent."
       />
 
-      <Section className="bg-craie py-16 lg:py-20">
+      <Section className="bg-ivoire py-16 lg:py-20">
         <Container className="max-w-3xl">
           {groups.map((g, gi) => (
             <Reveal key={g.cat} delay={gi * 0.05}>
@@ -37,7 +37,7 @@ export default function Faq() {
                 </div>
                 <div className="divide-y divide-ardoise/10 border-b border-ardoise/10">
                   {g.items.map((f, ii) => (
-                    <details key={f.q} open={gi === 0 && ii === 0} className="group [&::-webkit-details-marker]:hidden">
+                    <details key={f.q} className="group [&::-webkit-details-marker]:hidden">
                       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-sans text-lg font-semibold text-marine transition-colors hover:text-bordeaux sm:text-xl [&::-webkit-details-marker]:hidden">
                         {f.q}
                         <span className="mt-1 shrink-0 text-xl leading-none text-bordeaux transition-transform duration-300 group-open:rotate-45" aria-hidden>+</span>

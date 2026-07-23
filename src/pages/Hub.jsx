@@ -12,7 +12,7 @@ export default function Hub({ path, eyebrow, title, answer, crumbs, items, video
     <>
       <Seo path={path} title={title} description={answer} />
       <PageHero crumbs={crumbs} eyebrow={eyebrow} title={title} answer={answer} />
-      <Section className="py-16">
+      <Section className="bg-ivoire py-16">
         <Container>
           <div className="grid gap-4 sm:grid-cols-2">
             {items.map((it, i) => (
@@ -31,7 +31,7 @@ export default function Hub({ path, eyebrow, title, answer, crumbs, items, video
       </Section>
 
       {videos && videos.length > 0 && (
-        <Section className="pb-4 pt-4">
+        <Section className="bg-ivoire pb-4 pt-4">
           <Container>
             <Reveal>
               <div className="mx-auto mb-10 max-w-2xl text-center">

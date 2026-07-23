@@ -1,7 +1,24 @@
 # État session — Refonte design site Dr Amraoui (rythmologue.fr)
 
 > **Document de reprise autonome.** Une session neuve doit pouvoir continuer à
-> partir de ce seul fichier, sans autre contexte. Dernière mise à jour : 2026-07-22 (V2.1).
+> partir de ce seul fichier, sans autre contexte. Dernière mise à jour : 2026-07-23 (V2.2).
+>
+> **⚑⚑⚑⚑⚑ Session V2.2 « polish » 2026-07-23 (feedback visuel Bens sur la preview v2.1) — voir §15.**
+> **ÉTAT : FAIT + VÉRIFIÉ, COMMIT LOCAL UNIQUE sur la branche `bens/polish-v2.2`
+> (créée depuis le commit v2.1 `597cf3d` — la v2.1 reste récupérable à l'identique sur
+> `bens/design-immersif`). AUCUN deploy, AUCUN push : run 100 % LOCAL, validation Bens sur
+> localhost.** Livré = **F1** fonds beiges (tokens `ivoire`/`sable` alternés, plus de blanc pur
+> en fond de section) · **F2** sommaires `SectionNav` encadrés en carte · **F3** About : panneau
+> englobant + filet bordeaux→or traversant reliant portrait et fiches · **F4** TOUT replié par
+> défaut sur TOUS les breakpoints (RevealList cards ET flat, Stepper, FAQ/PageFaq `<details>`,
+> home `#approche` clampé ; force-open desktop `.acc-*` retiré) · **F5** chapô Ablation encadré
+> + replié (`LeadCard`, généralisé au chemin `lead` de Simple) · **F6** défibrillateur en cartes
+> + motif ECG · **F7** vidéos DE LA DR avec façade « lecture au clic » (zéro iframe au load) —
+> ⚠️ l'ancienne vidéo holter `XusqaX3z1U8` était une **vidéo TIERCE sans rapport** (vlog
+> anglophone), remplacée par `c28UM-JdyQc` (elle-même à l'écran) ; FA reçoit `Np_L3jJuDiE`
+> (sa chaîne) · **F8** dérive latérale au scroll (`ScrollDrift`, 2 moments sobres).
+> **Verbatim RE-PROUVÉ** (multiset 17 routes, delta = chrome déclaré), gelés byte-identiques,
+> smoke 51/51 (3 breakpoints × 17 routes, zéro erreur console en DEV, tout replié au load).
 >
 > **⚑⚑⚑⚑ Session V2.1 « anti-pavés / premium » 2026-07-22 (revue CEO intermédiaire) — voir §14.**
 > **ÉTAT : FAIT + VÉRIFIÉ, COMMIT LOCAL v2.1, PREVIEW DÉPLOYÉE.** Le verdict CEO « TROP DE
@@ -939,3 +956,131 @@ nerveuse sur listes denses, cf. §14-ter). Rien changé côté pages produit ce 
   `aria-expanded` **= true**, chapô entier lisible, tient dans la carte). Pleine page 1440 :
   timelines/exergue/CTA/footer sans régression.
 - **Fichiers** : `PortraitCard.jsx` (neuf), `About.jsx`, `globals.css`.
+
+---
+
+## 15. Session V2.2 « polish » (2026-07-23) — feedback visuel Bens sur la preview v2.1
+
+**Run 100 % LOCAL** (garde-fou absolu : zéro `vercel`, zéro `git push`). Branche neuve
+**`bens/polish-v2.2`** créée depuis le HEAD v2.1 (`597cf3d`) → la v2.1 reste récupérable à
+l'identique sur `bens/design-immersif`. **Commit local unique.** Validation = Bens sur
+localhost (`npm run dev` puis http://localhost:5173).
+
+### F1 — Fonds beiges (fin du blanc pur)
+Deux nouveaux tokens de FOND DE SECTION (tailwind + variables CSS) : **`ivoire` `#FAF4E9`**
+(crème claire) et **`sable` `#F2E9D8`** (crème soutenue), **alternés verticalement** sur toutes
+les pages (Home, FA, Ablation, About, Simple, Faq, Hub, Contact ; `PageFaq`=sable). `body` passe
+en `bg-ivoire`. Les cartes restent `craie-pure`/`craie` → elles se détachent sur fond chaud (fin
+du blanc-sur-blanc). `bg-ivoire-halo` réchauffé (base `#fcf8f0→#f5eddd`) ; fondu bas de
+`PageHero` passe `to-craie`→`to-ivoire`. ⚠️ Les tokens `craie*` sont INCHANGÉS (utilisés en
+texte-sur-sombre et en fonds de carte) — ne pas les remapper.
+
+### F2 — Sommaires encadrés
+`SectionNav.jsx` : le sommaire est enveloppé dans une carte `rounded-xl2 border-bordeaux/12
+bg-craie px-6 py-6 shadow-card` (fond plus clair que la section beige, bord fin, padding
+généreux). S'applique partout (FA, types, pacemaker, défib, holter + montres via
+`sticky={false}` dans le bloc photo). Le sticky reste sur le wrapper interne — inchangé.
+
+### F3 — About : panneau englobant (solution retenue)
+Parmi les options du brief (fond commun / rappel de filet / chevauchement / bande traversante),
+retenu : **fond commun + filet traversant combinés** — un panneau `rounded-xl2 border-bordeaux/10
+bg-craie-soft/70 shadow-card` englobe les DEUX colonnes (carte-portrait + fiches), avec un
+`<span>` filet dégradé bordeaux→or sur son bord haut qui répond au filet de la carte photo et
+aux filets latéraux des fiches. **⚠️ PAS d'`overflow-hidden` sur ce panneau** (ancêtre clippé =
+sticky du portrait mort, §7) ; le filet porte son propre `rounded-t-xl2`. Sticky portrait
+re-mesuré : épinglé top=112. Parcours passe sur `sable`.
+
+### F4 — TOUT replié par défaut (nouvelle règle générale)
+Plus AUCUN bloc long déplié d'office, sur AUCUN breakpoint :
+- `RevealList` : `openSet` initial **vide** pour `cards` ET `flat` (avant : flat ouvrait la 1ʳᵉ).
+- `Stepper` : idem (avant : 1ʳᵉ étape ouverte).
+- `PageFaq` + `Faq.jsx` : `<details>` **tous fermés** (avant : 1ʳᵉ Q ouverte).
+- Home `#approche` : le 1er paragraphe (définition) est désormais **clampé à 2 lignes**
+  (`ReadMore` accepte un nœud `lead` + `.rv-clamp`) — titre + accroche + « Lire la suite ».
+- CSS : le bloc `@media ≥1024px` qui **forçait `.acc-panel` déplié en desktop est SUPPRIMÉ**
+  (l'`Accordion` legacy n'est plus importé ; la règle vaut pour tout réemploi futur).
+DOM toujours intégral (repli visuel uniquement) — vérifié : 0 `aria-expanded="true"`,
+0 `details[open]` au chargement sur 390/768/1440 × 17 routes.
+
+### F5 — Chapô encadré + replié (`LeadCard.jsx`, NOUVEAU)
+Pour les intros « jetées nues sur le fond » : carte au même langage que RevealList (filet
+latéral bordeaux→or, extrait clampé 2 lignes, affordance « Lire »/« Réduire » à chevron or,
+`aria-expanded`/`aria-controls`). Branché : **Ablation** (le paragraphe « L'ablation par
+cathéter constitue… ») et **généralisé au chemin `lead` de `Simple.jsx`** (si `useReveal`) —
+dormant aujourd'hui (aucune page Simple n'a de bloc sans titre avant la 1ʳᵉ section, vérifié
+dans App.jsx), actif dès qu'un contenu en aura un.
+
+### F6 — Défibrillateur
+`PAGE_PATTERN` : `flat` → **`cards`** (sections encadrées, extraits visibles). Nouvelle map
+**`PAGE_DECOR`** (`Simple.jsx`) : `'ecg'` → tracé `ECGLine variant="irregular"` discret
+(op. 0.08) dessiné à l'entrée dans le **padding haut** de la section (ne croise jamais le
+texte). Fonds beiges + reveals déjà couverts par F1/RevealList.
+
+### F7 — Vidéos de la Dr + façade « lecture au clic »
+**`YouTubeEmbed.jsx` RÉÉCRIT en façade** : au repos = vignette `i.ytimg.com/vi/<id>/hqdefault.jpg`
+(lazy) + bouton lecture bordeaux/or + « Lire la vidéo » ; le clic remplace la façade par
+l'iframe `youtube-nocookie` en `autoplay=1`. **AUCUNE iframe chargée au load** (perf). Prop
+`ratio` pour les formats non-16:9. Le placeholder sans `url` est conservé.
+**Audit oEmbed + vignettes des IDs** (fait ce run, preuves scratchpad `yt/`) :
+- Chaîne de la Dr (`@drsanaamraoui`) : `AL7txVLVVX8` (montres 2023 — **elle face caméra**),
+  `IBlYw1HpJcA` (facteurs FA, animation), `g9TSvoYX-j0` (palpitations, animation),
+  `f6KyLmnrcmU` (cas clinique montre), `Np_L3jJuDiE` (« FA Evolutive », infographie carrée).
+  `c28UM-JdyQc` = chaîne Medical Talent : **la Dr à l'écran ET à l'oral** (holter implantable,
+  Hôpital Américain). `g7MSRphy-Fw` = anglophone tierce, EXCLUE.
+- **⚠️ ERREUR HÉRITÉE v2 CORRIGÉE** : la vidéo holter branchée (`XusqaX3z1U8`) était un vlog
+  perso anglophone « 24 HRS HOLTER MONITORING » (chaîne Debbie Santos) — remplacée par
+  **`c28UM-JdyQc`** (légende chrome mise à jour : Medical Talent · HAP).
+- **FA** : `Np_L3jJuDiE` intégrée dans la section « Les 3 formes » (comme l'ancien site,
+  ratio 1/1, façade clic). Elle n'y apparaît pas à l'écran (infographie de SA chaîne) — la
+  seule vidéo d'elle en personne étant celle du holter, déjà placée au bon endroit.
+- **⚠️ À ARBITRER (groupe)** : les vidéos de `content.js` `treatmentVideos` (GELÉ) sont
+  TIERCES : `VKK9bjPBDpg` (Hôpital de Bâle), `BjDfsH-kozo` (Boston Scientific FARAPULSE),
+  `tzG7RqOk1IU` (St Joseph) — affichées sur Ablation (×2) et le hub Traitements (×4) avec des
+  titres gelés. Pertinentes médicalement mais pas d'elle. `AL7txVLVVX8` (elle face caméra)
+  reste disponible pour la page montres si le groupe veut une 3ᵉ intégration.
+
+### F8 — Animations scroll (`ScrollDrift.jsx`, NOUVEAU)
+Dérive latérale liée au scroll (réf rythmopole.paris), **2 moments** : rangée symptômes Home
+(x −28→+28) et rangée « 3 énergies » Ablation (sens inverse +28→−28). Implémentation **rAF +
+listener scroll PASSIF + getBoundingClientRect** (PAS `useScroll` de framer : rendait un
+transform figé en test CDP) → zéro scroll-jacking par construction, transform only,
+`prefers-reduced-motion` ET <1024px = rendu statique sans listener. Vérifié en CDP : x évolue
+(−28 → +5.9) avec le scroll.
+
+### Correctif bonus (préexistant v2/v2.1, dev-only)
+Warning React « unique key prop » sur FA/About en `npm run dev` : `toNodes()` retournait
+`[body]` SANS clé pour les sections à `<p>` unique → `Children.toArray` généralisé
+(`RevealList`, `Stepper`, `LeadCard` via `Children.toArray(rest)`). 51/51 smoke dev sans
+warning.
+
+### Vérifications V2.2 (toutes vertes, 2026-07-23)
+- **Verbatim** : dump `textContent` **17 routes** (390) AVANT (build v2.1) / APRÈS →
+  **delta de multiset = EXACTEMENT le chrome déclaré** (script `verify-v22.mjs`) : façades
+  « Lire la vidéo », légendes vidéo FA/holter (holter : ancienne légende remplacée), 1 « Lire »
+  LeadCard Ablation, 6 « Lire » defib (flat→cards). Tout le reste : delta zéro.
+- **Gelés** `App.jsx`/`site.js`/`content.js`/`Seo.jsx` byte-identiques (diff vs `d96e9c8` vide) ;
+  `vercel.json` (noindex) non touché.
+- **Smoke 51/51** (17 routes × 390/768/1440, serveur DEV) : zéro erreur console, zéro
+  `aria-expanded="true"`, zéro `details[open]` au chargement.
+- **Interactions CDP** : sticky FA sommaire=112 · About portrait=112 (panneau F3 sans
+  overflow-hidden) · montres épinglé à 112 dans sa course (course raccourcie car tout replié
+  — normal) ; toggle carte FA (aria true/false + rows) ; façade holter 0 iframe → 1 au clic
+  (`autoplay=1`) ; LeadCard clamp=2 lignes → ouvert au clic ; drift x progressif.
+- `grep font-mono`=0 · aplats bleus=0 · build OK (CSS 48,5 kB · JS 479 kB).
+- **Captures 390/768/1440** de toutes les pages modifiées : `_captures-v22/` (non suivi).
+  Home 1440 = clips de section (`#approche`, symptômes) — hang blur hero connu (§7).
+- NB captures pleine page : les vignettes YouTube `loading="lazy"` sous la ligne de flottaison
+  n'apparaissent pas dans les captures (fallback sombre propre) — elles chargent en usage réel.
+
+### Fichiers V2.2
+Nouveaux : `LeadCard.jsx`, `ScrollDrift.jsx`. Modifiés : `tailwind.config.js`, `globals.css`,
+`RevealList.jsx`, `Stepper.jsx`, `SectionNav.jsx`, `PageFaq.jsx`, `PageHero.jsx`,
+`YouTubeEmbed.jsx`, `Simple.jsx`, `Ablation.jsx`, `FibrillationAtriale.jsx`, `About.jsx`,
+`Home.jsx`, `Faq.jsx`, `Hub.jsx`, `Contact.jsx`, `ETAT-SESSION-DESIGN.md`.
+Gelés inchangés : `App.jsx`, `site.js`, `content.js`, `Seo.jsx`, `vercel.json`.
+
+### Restant après V2.2
+- Validation visuelle Bens sur localhost, puis décision deploy (rien n'est parti en preview).
+- Décisions groupe §9 toujours ouvertes + **nouveau point** : vidéos tierces de
+  `treatmentVideos` (cf. F7) et éventuelle intégration de `AL7txVLVVX8` sur montres.
+- A11y or-patine texte (§6) toujours à faire d'un coup.

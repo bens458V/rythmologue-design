@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import Seo, { physicianSchema } from '../components/ui/Seo'
 import { Container, Section, Eyebrow, Reveal } from '../components/ui/primitives'
 import PhotoFrame from '../components/ui/PhotoFrame'
+import ScrollDrift from '../components/ui/ScrollDrift'
 import ECGLine from '../components/brand/ECGLine'
 import { DOCTOLIB_URL, site } from '../data/site'
 import { articles } from '../data/content'
@@ -61,11 +62,15 @@ function HeroHeadline() {
 }
 
 /* Révélation « Lire la suite » — réduit le texte visible d'un bloc sans rien retirer du DOM
-   (repli visuel `.rv-panel` grid-rows). Le contenu replié reste crawlable (GEO). */
-function ReadMore({ children, label = 'Lire la suite' }) {
+   (repli visuel `.rv-panel` grid-rows). Le contenu replié reste crawlable (GEO).
+   v2.2 (F4) : accepte un nœud `lead` CLAMPÉ à 2 lignes tant que le bloc est fermé
+   (`.rv-clamp`, tronque visuellement — texte intégral dans le DOM) → plus aucun long
+   paragraphe déplié d'office, l'accroche fait le teaser. */
+function ReadMore({ lead, children, label = 'Lire la suite' }) {
   const [open, setOpen] = useState(false)
   return (
     <div>
+      {lead && <div className={open ? '' : 'rv-clamp'}>{lead}</div>}
       <div className="rv-panel" data-open={open}>
         <div className="rv-inner">
           <div className="space-y-6 pt-6">{children}</div>
@@ -286,7 +291,7 @@ export default function Home() {
       <InfoBar />
 
       {/* ── B · TRUST BAR ── */}
-      <Section className="border-b border-ardoise/8 bg-craie-soft">
+      <Section className="border-b border-ardoise/8 bg-sable">
         <Container className="py-6">
           <div className="scroll-strip flex snap-x snap-mandatory gap-x-8 gap-y-2 overflow-x-auto sm:flex-wrap sm:justify-center sm:overflow-visible">
             {institutions.map((n) => (
@@ -297,18 +302,22 @@ export default function Home() {
       </Section>
 
       {/* ── COMPRENDRE — Qu'est-ce que la rythmologie (split latéral : prose ↔ ECG animé) ── */}
-      <Section id="approche" className="bg-craie py-20 lg:py-28">
+      <Section id="approche" className="bg-ivoire py-20 lg:py-28">
         <Container>
           <div className="grid items-stretch gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <Reveal>
               <div className="max-w-xl">
                 <h2 className="text-3xl sm:text-4xl">Qu’est-ce que la rythmologie ?</h2>
-                <p className="mt-6 text-lg text-brume">
-                  La rythmologie est la branche de la cardiologie dédiée à l’étude et à la prise en charge des troubles du rythme cardiaque. Elle comporte deux volets complémentaires : un volet <strong className="font-semibold text-ardoise">diagnostique</strong>, qui permet d’identifier et de caractériser les troubles du rythme cardiaque lorsque celui-ci est trop lent (bradycardie), trop rapide (tachycardie) ou irrégulier (arythmie) ; et un volet <strong className="font-semibold text-ardoise">thérapeutique</strong>, qui vise le traitement des arythmies lorsque cela est nécessaire.
-                </p>
-                {/* Réduction du texte visible (revue CEO V2.1) : les 2 paragraphes suivants sont
-                    repliés derrière « Lire la suite » — texte inchangé, toujours dans le DOM. */}
-                <ReadMore>
+                {/* v2.2 (F4) : TOUT le bloc est replié — le 1er paragraphe (définition) est
+                    clampé à 2 lignes d'accroche (lead), les 2 suivants restent dans le panneau.
+                    Texte inchangé, toujours intégralement dans le DOM. */}
+                <ReadMore
+                  lead={
+                    <p className="mt-6 text-lg text-brume">
+                      La rythmologie est la branche de la cardiologie dédiée à l’étude et à la prise en charge des troubles du rythme cardiaque. Elle comporte deux volets complémentaires : un volet <strong className="font-semibold text-ardoise">diagnostique</strong>, qui permet d’identifier et de caractériser les troubles du rythme cardiaque lorsque celui-ci est trop lent (bradycardie), trop rapide (tachycardie) ou irrégulier (arythmie) ; et un volet <strong className="font-semibold text-ardoise">thérapeutique</strong>, qui vise le traitement des arythmies lorsque cela est nécessaire.
+                    </p>
+                  }
+                >
                   <p className="text-lg text-brume">
                     Le <strong className="font-semibold text-ardoise">Dr Amraoui est rythmologue interventionnelle</strong>, une spécialisation qui l’engage non seulement dans le diagnostic fin des troubles du rythme, mais également dans leur prise en charge interventionnelle, grâce à des interventions mini-invasives faisant appel aux techniques les plus innovantes.
                   </p>
@@ -333,7 +342,7 @@ export default function Home() {
       </Section>
 
       {/* ── [02] IDENTIFIER — vos symptômes ── */}
-      <Section className="bg-craie-soft py-16 lg:py-24">
+      <Section className="bg-sable py-16 lg:py-24">
         <Container>
           <Reveal>
             <div className="mx-auto mb-12 max-w-2xl text-center">
@@ -343,7 +352,9 @@ export default function Home() {
               <h2 className="mt-3 text-3xl sm:text-4xl">Mettre un nom sur ce que ressent votre cœur</h2>
             </div>
           </Reveal>
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {/* v2.2 (F8) : la rangée de cartes dérive doucement en X pendant le scroll
+              (desktop only, reduced-motion respecté, transform only — réf rythmopole). */}
+          <ScrollDrift from={-28} to={28} className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {conditionCards.map((c, i) => (
               <Reveal key={c.slug} delay={i * 0.08} className={i === 0 ? 'md:col-span-2 lg:col-span-1' : ''}>
                 <Link
@@ -358,7 +369,7 @@ export default function Home() {
                 </Link>
               </Reveal>
             ))}
-          </div>
+          </ScrollDrift>
         </Container>
       </Section>
 
@@ -394,7 +405,7 @@ export default function Home() {
       </Section>
 
       {/* ── À propos (bio) ── */}
-      <Section className="bg-craie py-20 lg:py-28">
+      <Section className="bg-ivoire py-20 lg:py-28">
         <Container className="grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <PhotoFrame ratio="3/4" src="/consultation.jpeg" alt="Dr Amraoui en consultation" label="Salle d’électrophysiologie · Hôpital Américain de Paris" />
@@ -434,7 +445,7 @@ export default function Home() {
       </Section>
 
       {/* ── Blog ── */}
-      <Section className="bg-craie-soft py-16 lg:py-20">
+      <Section className="bg-sable py-16 lg:py-20">
         <Container>
           <Reveal>
             <div className="mx-auto max-w-2xl text-center">
@@ -461,7 +472,7 @@ export default function Home() {
       </Section>
 
       {/* ── Cardio Check-Up (bande + photo cabinet : une vraie composition) ── */}
-      <Section className="bg-craie py-8">
+      <Section className="bg-ivoire py-8">
         <Container>
           <div className="grid items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
             <Reveal>
@@ -492,7 +503,7 @@ export default function Home() {
       </Section>
 
       {/* ── Reconnaissance ── */}
-      <Section className="bg-craie py-16 lg:py-20">
+      <Section className="bg-sable py-16 lg:py-20">
         <Container>
           <Reveal>
             <div className="mx-auto mb-12 max-w-2xl text-center">

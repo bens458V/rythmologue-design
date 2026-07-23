@@ -22,14 +22,16 @@ const toNodes = (body) => {
   if (body == null) return []
   if (Array.isArray(body)) return body
   if (isValidElement(body) && body.type === Fragment) return Children.toArray(body.props.children)
-  return [body]
+  // toArray même pour un nœud unique : clé stable → pas de warning « key » en dev
+  // quand ce tableau repasse dans un fragment (préexistant v2.1, corrigé v2.2).
+  return Children.toArray([body])
 }
 
 export default function RevealList({ sections, idPrefix = 'rv', serif = true, variant = 'cards', hover = false }) {
-  // Cartes CCU : repliées d'entrée (l'extrait tronqué fait office de contenu visible, comme
-  // les fiches équipe de cardio-check-up.com) → texte minimal au premier regard. Rangées
-  // plates (titre seul) : 1ʳᵉ ouverte pour offrir une ancre de lecture.
-  const [openSet, setOpenSet] = useState(() => new Set(variant === 'cards' ? [] : [0]))
+  // Règle v2.2 : TOUT replié par défaut, sur tous les breakpoints et pour toutes les
+  // variantes — chaque section = un point d'entrée (titre + extrait clampé pour les cartes),
+  // l'utilisateur choisit ce qu'il ouvre. Plus aucune section ouverte d'office.
+  const [openSet, setOpenSet] = useState(() => new Set())
   const toggle = (i) =>
     setOpenSet((prev) => {
       const next = new Set(prev)
@@ -91,7 +93,8 @@ export default function RevealList({ sections, idPrefix = 'rv', serif = true, va
                     {rest.length > 0 && (
                       <div className="rv-panel" data-open={open}>
                         <div className="rv-inner">
-                          <div className="space-y-4 pt-4">{rest}</div>
+                          {/* Children.toArray = clés stables (decorateParagraphs clone sans clé) */}
+                          <div className="space-y-4 pt-4">{Children.toArray(rest)}</div>
                         </div>
                       </div>
                     )}
@@ -122,7 +125,7 @@ export default function RevealList({ sections, idPrefix = 'rv', serif = true, va
               </h2>
               <div id={panelId} className="rv-panel" data-open={open}>
                 <div className="rv-inner">
-                  <div className={`space-y-4 pb-6 ${proseCls}`}>{nodes}</div>
+                  <div className={`space-y-4 pb-6 ${proseCls}`}>{Children.toArray(nodes)}</div>
                 </div>
               </div>
             </div>

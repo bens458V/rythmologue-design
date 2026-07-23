@@ -21,7 +21,7 @@ export default function Contact() {
         answer="La prise de rendez-vous se fait en ligne via Doctolib, ou par téléphone auprès du secrétariat. Une lettre de votre médecin traitant est recommandée pour respecter le parcours de soins."
       />
 
-      <Section className="bg-craie py-16">
+      <Section className="bg-ivoire py-16">
         <Container className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
           {/* Primary path: Doctolib + phone */}
           <Reveal>

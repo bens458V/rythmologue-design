@@ -8,6 +8,8 @@ import RevealList from '../components/ui/RevealList'
 import EcgRail from '../components/ui/EcgRail'
 import PageFaq from '../components/ui/PageFaq'
 import YouTubeEmbed from '../components/ui/YouTubeEmbed'
+import LeadCard from '../components/ui/LeadCard'
+import ScrollDrift from '../components/ui/ScrollDrift'
 import { energies, treatmentVideos } from '../data/content'
 
 // 2 vidéos existantes de la Dr, pertinentes pour l'ablation (comprendre l'ablation + électroporation).
@@ -65,15 +67,18 @@ export default function Ablation() {
         answer="L’ablation par cathéter est une intervention mini-invasive qui neutralise les zones du muscle cardiaque où se produisent les courts-circuits électriques. Proposée en première intention pour de nombreuses arythmies, elle se pratique dans des structures accréditées comme l’Hôpital Américain de Paris, par le Dr Amraoui."
       />
 
-      {/* Corps clinique — chapô visible + 2 sections verbatim (ABL_SECTIONS) en <details>
-          premium (rangées à filet, chevron or, repliées sur tous les breakpoints — revue CEO
-          V2.1). Contenu TOUJOURS dans le DOM. Split prose ↔ rail ECG sticky en desktop. */}
-      <Section className="bg-craie py-16 lg:py-20">
+      {/* Corps clinique — v2.2 (F5) : le chapô n'est plus « jeté nu sur le fond », il est
+          ENCADRÉ (LeadCard, même langage que les cartes) et REPLIÉ par défaut (extrait
+          clampé + « Lire »). Texte STRICTEMENT verbatim, toujours dans le DOM. Puis les
+          2 sections ABL_SECTIONS en rangées repliées. Split prose ↔ rail ECG sticky. */}
+      <Section className="bg-ivoire py-16 lg:py-20">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,40rem)_1fr] lg:gap-16">
             <div className="min-w-0">
               <Reveal>
-                <p className="font-sans text-[1.125rem] leading-[1.75] text-ardoise">L’ablation par cathéter constitue aujourd’hui le traitement de référence de la grande majorité des arythmies cardiaques. Cette intervention mini-invasive, réalisée par voie endovasculaire, peut être proposée en première intention pour de nombreux troubles du rythme, offrant une alternative curative plus durable aux traitements médicamenteux, et permettant notamment de s’affranchir des effets indésirables sur le long terme des traitements anti-arythmiques.</p>
+                <LeadCard>
+                  <p className="font-sans text-[1.125rem] leading-[1.75] text-ardoise">L’ablation par cathéter constitue aujourd’hui le traitement de référence de la grande majorité des arythmies cardiaques. Cette intervention mini-invasive, réalisée par voie endovasculaire, peut être proposée en première intention pour de nombreux troubles du rythme, offrant une alternative curative plus durable aux traitements médicamenteux, et permettant notamment de s’affranchir des effets indésirables sur le long terme des traitements anti-arythmiques.</p>
+                </LeadCard>
               </Reveal>
               <div className="mt-8">
                 <RevealList sections={ABL_SECTIONS} idPrefix="abl" serif variant="flat" />
@@ -84,7 +89,7 @@ export default function Ablation() {
         </Container>
       </Section>
 
-      <Section className="bg-craie-soft py-16">
+      <Section className="bg-sable py-16">
         <Container className="grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:items-center">
           <Reveal>
             <div className="space-y-5 text-ardoise">
@@ -117,7 +122,7 @@ export default function Ablation() {
         </Container>
       </Section>
 
-      <Section className="bg-craie py-12 lg:py-16">
+      <Section className="bg-ivoire py-12 lg:py-16">
         <Container>
           <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
             <Reveal>
@@ -142,7 +147,7 @@ export default function Ablation() {
         </Container>
       </Section>
 
-      <Section className="bg-craie-soft py-16 lg:py-20">
+      <Section className="bg-sable py-16 lg:py-20">
         <Container>
           <Reveal>
             <div className="mx-auto mb-10 max-w-2xl text-center">
@@ -150,7 +155,9 @@ export default function Ablation() {
               <h2 className="mt-5 text-3xl font-semibold text-marine">Chaleur, froid ou champ électrique</h2>
             </div>
           </Reveal>
-          <div className="grid gap-4 md:grid-cols-3">
+          {/* v2.2 (F8) : la rangée des 3 énergies dérive doucement en X pendant le scroll
+              (desktop uniquement, reduced-motion respecté, transform only, zéro jacking). */}
+          <ScrollDrift from={28} to={-28} className="grid gap-4 md:grid-cols-3">
             {energies.map((e, i) => (
               <Reveal key={e.name} delay={i * 0.1}>
                 <div className={`flex h-full flex-col rounded-xl2 border p-7 transition-all duration-200 ${e.badge ? 'border-bordeaux/40 bg-bordeaux/[0.05] shadow-card' : 'border-ardoise/8 bg-craie-pure shadow-card hover:-translate-y-1 hover:shadow-lift'}`}>
@@ -164,7 +171,7 @@ export default function Ablation() {
                 </div>
               </Reveal>
             ))}
-          </div>
+          </ScrollDrift>
           <Reveal delay={0.1}>
             <p className="mt-8 max-w-reading text-sm text-brume">
               Réf. : <a className="link-underline font-semibold text-bordeaux" href="https://www.sfcardio.fr/publication/tachycardie-ou-une-anomalie-electrique-par-ablation-endocavitaire" target="_blank" rel="noopener noreferrer">Consentements SFC sur l’ablation</a>.
@@ -173,7 +180,7 @@ export default function Ablation() {
         </Container>
       </Section>
 
-      <Section className="bg-craie py-16 lg:py-20">
+      <Section className="bg-ivoire py-16 lg:py-20">
         <Container>
           <Reveal>
             <div className="mx-auto mb-10 max-w-2xl text-center">

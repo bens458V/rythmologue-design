@@ -12,12 +12,17 @@ import Stepper from '../components/ui/Stepper'
 import LabeledProse from '../components/ui/LabeledProse'
 import PageFaq from '../components/ui/PageFaq'
 import YouTubeEmbed from '../components/ui/YouTubeEmbed'
+import LeadCard from '../components/ui/LeadCard'
+import ECGLine from '../components/brand/ECGLine'
 
-// Vidéos YouTube existantes de la Dr, par page (feedback Maneesh v2). URL réelle, embed lazy.
+// Vidéos YouTube de la Dr, par page — façade « lecture au clic » (aucune iframe au load).
+// v2.2 : holter = c28UM-JdyQc (programme Medical Talent, la Dr elle-même à l'écran, vérifié
+// oEmbed + vignettes). Remplace XusqaX3z1U8 qui était une vidéo TIERCE sans rapport
+// (« 24 HRS HOLTER MONITORING », chaîne perso anglophone — erreur héritée de v2).
 const PAGE_VIDEO = {
   '/arythmies/holter-implantable': {
-    url: 'XusqaX3z1U8',
-    caption: 'En vidéo : le déroulement d’un Holter ECG, expliqué pas à pas.',
+    url: 'c28UM-JdyQc',
+    caption: 'En vidéo : la Dr Amraoui explique le Holter implantable — programme Medical Talent, Hôpital Américain de Paris.',
   },
 }
 
@@ -41,9 +46,15 @@ const PAGE_PATTERN = {
   '/arythmies/types-tachycardie': 'stepper',
   '/arythmies/holter-implantable': 'flat',
   '/traitements/pacemaker': 'cards',
-  '/traitements/defibrillateur': 'flat',
+  '/traitements/defibrillateur': 'cards', // v2.2 (F6) : flat → cards (sections encadrées, page moins vide)
   '/montres-connectees-telesuivi': 'cards',
   '/prevention': 'flat',
+}
+
+// Touche artistique par page (v2.2, F6) : motif ECG discret dessiné à l'entrée de la
+// section de contenu (dans le padding haut, ne croise jamais le texte).
+const PAGE_DECOR = {
+  '/traitements/defibrillateur': 'ecg',
 }
 
 // Liens/emphase communs (strong bordeaux, liens bordeaux souligné or — jamais bleu).
@@ -138,12 +149,26 @@ export default function Simple({ path, eyebrow, title, answer, crumbs, blocks = 
         </p>
       )}
 
-      {/* Chapô (blocs sans titre, avant la 1ʳᵉ section) — toujours visible en entier */}
-      {lead.map((b, j) => (
-        <Reveal key={`lead-${j}`} delay={j * 0.04} className={j ? 'mt-5' : ''}>
-          <BlockContent b={b} pCls={pCls} liCls={liCls} />
-        </Reveal>
-      ))}
+      {/* Chapô (blocs sans titre, avant la 1ʳᵉ section). v2.2 (F4/F5) : sur les pages à
+          dispositif replié, le chapô est ENCADRÉ et REPLIÉ lui aussi (LeadCard : extrait
+          clampé + « Lire ») — plus aucun bloc long déplié d'office. Texte intégral dans le
+          DOM (repli visuel). Pages courtes : chapô visible, inchangé. */}
+      {lead.length > 0 &&
+        (useReveal ? (
+          <Reveal>
+            <LeadCard className={`${pCls}`}>
+              {lead.map((b, j) => (
+                <BlockContent key={j} b={b} pCls={pCls} liCls={liCls} />
+              ))}
+            </LeadCard>
+          </Reveal>
+        ) : (
+          lead.map((b, j) => (
+            <Reveal key={`lead-${j}`} delay={j * 0.04} className={j ? 'mt-5' : ''}>
+              <BlockContent b={b} pCls={pCls} liCls={liCls} />
+            </Reveal>
+          ))
+        ))}
 
       {sectionsBlock && <div className={lead.length ? 'mt-8' : ''}>{sectionsBlock}</div>}
 
@@ -172,7 +197,16 @@ export default function Simple({ path, eyebrow, title, answer, crumbs, blocks = 
       <Seo path={path} title={title} description={answer} />
       <PageHero crumbs={crumbs} eyebrow={eyebrow} title={title} answer={answer} variant={variant} />
 
-      <Section className="bg-craie py-16 lg:py-20">
+      <Section className="bg-ivoire py-16 lg:py-20">
+        {/* Motif ECG discret (F6) — dessiné dans le padding haut de la section, jamais sous le texte. */}
+        {PAGE_DECOR[path] === 'ecg' && (
+          <ECGLine
+            variant="irregular"
+            height={56}
+            strokeWidth={1.5}
+            className="pointer-events-none absolute inset-x-0 top-2 opacity-[0.08]"
+          />
+        )}
         <Container>
           {visual ? (
             // Split 2 colonnes image + texte (l'image alterne gauche/droite d'une page à l'autre).
@@ -200,7 +234,7 @@ export default function Simple({ path, eyebrow, title, answer, crumbs, blocks = 
       </Section>
 
       {PAGE_VIDEO[path] && (
-        <Section className="bg-craie py-8 lg:py-12">
+        <Section className="bg-ivoire py-8 lg:py-12">
           <Container className="max-w-3xl">
             <Reveal>
               <figure>

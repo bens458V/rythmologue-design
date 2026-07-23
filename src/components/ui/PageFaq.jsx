@@ -14,7 +14,7 @@ export default function PageFaq({ path, items }) {
   if (!faqs || faqs.length === 0) return null
 
   return (
-    <Section className="bg-craie-soft py-16 lg:py-20">
+    <Section className="bg-sable py-16 lg:py-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaFor(faqs)) }}
@@ -28,7 +28,7 @@ export default function PageFaq({ path, items }) {
         <Reveal delay={0.05}>
           <div className="mt-8 divide-y divide-ardoise/10 border-y border-ardoise/10">
             {faqs.map((f, i) => (
-              <details key={f.q} open={i === 0} className="group [&::-webkit-details-marker]:hidden">
+              <details key={f.q} className="group [&::-webkit-details-marker]:hidden">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-sans text-lg font-semibold text-marine transition-colors hover:text-bordeaux sm:text-xl [&::-webkit-details-marker]:hidden">
                   {f.q}
                   <span className="mt-1 shrink-0 text-xl leading-none text-bordeaux transition-transform duration-300 group-open:rotate-45" aria-hidden>+</span>

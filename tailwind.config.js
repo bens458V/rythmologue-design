@@ -9,7 +9,11 @@ export default {
         // Marine / navy = TEXTE UNIQUEMENT (titres, bouton fantôme). AUCUN aplat bleu (décision CEO).
         bordeaux: { DEFAULT: '#7B1C42', deep: '#5C1030', soft: '#A85875', glow: '#9E3358' }, // dominant + action
         or: { DEFAULT: '#C9A96E', patine: '#9A7526', clair: '#E4C88E', soft: '#E2D2B0' }, // patine (#9A7526)=AA texte sur ivoire · clair (#E4C88E)=texte or sur fond sombre
-        craie: { DEFAULT: '#FFFDF9', soft: '#FAF7F2', pure: '#FFFFFF' },   // ivoire — fonds
+        craie: { DEFAULT: '#FFFDF9', soft: '#FAF7F2', pure: '#FFFFFF' },   // ivoire — cartes & texte sur sombre
+        // Fonds de SECTION chauds (polish v2.2) : 2 nuances de crème alternées pour rythmer
+        // la lecture verticale — les cartes claires (craie-pure) se détachent sur fond chaud.
+        ivoire: { DEFAULT: '#FAF4E9' },                                    // crème claire — fond de section
+        sable: { DEFAULT: '#F2E9D8' },                                     // crème soutenue — fond de section alterné
         encre: { DEFAULT: '#2B0F1D', nuit: '#1E0A14' },                    // bandes sombres = bordeaux-noir (JAMAIS navy)
         marine: { DEFAULT: '#0E2F47', soft: '#2B5672', deep: '#0E2F47' },  // navy — TEXTE seul (titres, ghost)
         ardoise: { DEFAULT: '#1D272F', soft: '#3A444E' },                  // corps de texte (foncé)

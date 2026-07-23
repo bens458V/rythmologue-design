@@ -14,11 +14,13 @@ const toNodes = (body) => {
   if (body == null) return []
   if (Array.isArray(body)) return body
   if (isValidElement(body) && body.type === Fragment) return Children.toArray(body.props.children)
-  return [body]
+  // toArray même pour un nœud unique : clé stable → pas de warning « key » en dev.
+  return Children.toArray([body])
 }
 
 export default function Stepper({ sections, idPrefix = 'step', serif = true }) {
-  const [openSet, setOpenSet] = useState(() => new Set([0]))
+  // Règle v2.2 : tout replié par défaut (aucune étape ouverte d'office).
+  const [openSet, setOpenSet] = useState(() => new Set())
   const toggle = (i) =>
     setOpenSet((prev) => {
       const next = new Set(prev)
@@ -62,7 +64,7 @@ export default function Stepper({ sections, idPrefix = 'step', serif = true }) {
               </h2>
               <div id={panelId} className="rv-panel ml-8" data-open={open}>
                 <div className="rv-inner">
-                  <div className={`space-y-4 pb-5 ${proseCls}`}>{nodes}</div>
+                  <div className={`space-y-4 pb-5 ${proseCls}`}>{Children.toArray(nodes)}</div>
                 </div>
               </div>
             </Reveal>

@@ -7,6 +7,7 @@ import InlineCTA from '../components/ui/InlineCTA'
 import RevealList from '../components/ui/RevealList'
 import SectionNav from '../components/ui/SectionNav'
 import PageFaq from '../components/ui/PageFaq'
+import YouTubeEmbed from '../components/ui/YouTubeEmbed'
 import { stats } from '../data/content'
 
 const forms = [
@@ -128,7 +129,7 @@ export default function FibrillationAtriale() {
           Fiches CCU repliées (titre + extrait tronqué + « Lire → »), collapsées sur TOUS les
           breakpoints (réduction du texte visible — revue CEO V2.1) ; contenu TOUJOURS dans le
           DOM (repli visuel). Split latéral prose ↔ sommaire sticky en desktop. */}
-      <Section className="bg-craie py-16 lg:py-20">
+      <Section className="bg-ivoire py-16 lg:py-20">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,40rem)_1fr] lg:gap-16">
             <div className="min-w-0">
@@ -140,7 +141,7 @@ export default function FibrillationAtriale() {
       </Section>
 
       {/* Stats — cartes signature restylées (valeurs & libellés inchangés) */}
-      <Section className="bg-craie-soft py-16">
+      <Section className="bg-sable py-16">
         <Container>
           {/* 2×2 on mobile, single row on desktop — each stat in its own card */}
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
@@ -157,7 +158,7 @@ export default function FibrillationAtriale() {
       </Section>
 
       {/* Mechanism */}
-      <Section className="bg-craie py-12 lg:py-16">
+      <Section className="bg-ivoire py-12 lg:py-16">
         <Container className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
           <Reveal>
             <div>
@@ -189,7 +190,7 @@ export default function FibrillationAtriale() {
       </Section>
 
       {/* 3 forms */}
-      <Section className="bg-craie-soft py-16 lg:py-20">
+      <Section className="bg-sable py-16 lg:py-20">
         <Container>
           <Reveal><div className="mb-10 flex justify-center"><Eyebrow center>Les 3 formes</Eyebrow></div></Reveal>
           <div className="grid gap-4 md:grid-cols-3">
@@ -202,11 +203,22 @@ export default function FibrillationAtriale() {
               </Reveal>
             ))}
           </div>
+          {/* v2.2 (F7) : vidéo FA de la chaîne du Dr Amraoui (« FA Evolutive », vérifiée
+              oEmbed — c'est celle que l'ancien site affichait sous « Les différentes formes
+              de FA »). Façade cliquable : AUCUNE iframe chargée avant le clic. Format carré natif. */}
+          <Reveal delay={0.1}>
+            <figure className="mx-auto mt-12 max-w-[420px]">
+              <YouTubeEmbed url="Np_L3jJuDiE" ratio="1/1" title="La fibrillation atriale, une maladie évolutive — chaîne du Dr Amraoui" />
+              <figcaption className="mt-3 text-center text-sm text-brume">
+                En vidéo : la FA, une maladie évolutive — chaîne YouTube du Dr Amraoui.
+              </figcaption>
+            </figure>
+          </Reveal>
         </Container>
       </Section>
 
       {/* Treatments */}
-      <Section className="bg-craie py-16 lg:py-20">
+      <Section className="bg-ivoire py-16 lg:py-20">
         <Container>
           <Reveal>
             <div className="mx-auto mb-10 max-w-2xl text-center">
@@ -239,7 +251,7 @@ export default function FibrillationAtriale() {
 
       <InlineCTA title="Un bilan pour votre fibrillation atriale" sub="Consultation rapide · examens complets · prise en charge personnalisée" />
 
-      <Section className="bg-craie pb-20">
+      <Section className="bg-ivoire pb-20">
         <Container>
           <p className="text-sm text-brume">
             À lire aussi :{' '}

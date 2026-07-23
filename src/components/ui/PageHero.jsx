@@ -33,10 +33,10 @@ export default function PageHero({ crumbs = [], eyebrow, title, answer, variant 
         stroke="#E4C88E"
         className="pointer-events-none absolute inset-x-0 bottom-6 -z-10 opacity-[0.6] sm:bottom-8"
       />
-      {/* Fondu bas vers l'ivoire — soude le hero à la page ET dissout le bas du tracé. */}
+      {/* Fondu bas vers l'ivoire chaud (v2.2) — soude le hero aux nouvelles sections beiges. */}
       <div
         aria-hidden
-        className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent via-[#431325]/40 to-craie sm:h-28"
+        className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent via-[#431325]/40 to-ivoire sm:h-28"
       />
 
       <Container>
