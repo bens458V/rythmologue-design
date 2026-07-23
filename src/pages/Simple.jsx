@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import Seo from '../components/ui/Seo'
 import PageHero from '../components/ui/PageHero'
-import { Container, Section, Reveal } from '../components/ui/primitives'
+import { Container, Section, Eyebrow, Reveal } from '../components/ui/primitives'
 import InlineCTA from '../components/ui/InlineCTA'
 import PulseMarker from '../components/brand/PulseMarker'
 import PhotoFrame from '../components/ui/PhotoFrame'
@@ -19,9 +19,13 @@ import ECGLine from '../components/brand/ECGLine'
 // v2.2 : holter = c28UM-JdyQc (programme Medical Talent, la Dr elle-même à l'écran, vérifié
 // oEmbed + vignettes). Remplace XusqaX3z1U8 qui était une vidéo TIERCE sans rapport
 // (« 24 HRS HOLTER MONITORING », chaîne perso anglophone — erreur héritée de v2).
+// v2.3 (G4) : c'est LA vidéo où la Dr apparaît en personne → bloc VEDETTE split
+// média + texte juste après le hero (plus perdue en micro-légende en bas de page).
+// L'ordre verbatim des sections ne bouge pas — seule la position du bloc média (chrome).
 const PAGE_VIDEO = {
   '/arythmies/holter-implantable': {
     url: 'c28UM-JdyQc',
+    heading: 'Le holter implantable, expliqué par le Dr Amraoui',
     caption: 'En vidéo : la Dr Amraoui explique le Holter implantable — programme Medical Talent, Hôpital Américain de Paris.',
   },
 }
@@ -197,6 +201,35 @@ export default function Simple({ path, eyebrow, title, answer, crumbs, blocks = 
       <Seo path={path} title={title} description={answer} />
       <PageHero crumbs={crumbs} eyebrow={eyebrow} title={title} answer={answer} variant={variant} />
 
+      {/* Bloc média VEDETTE (v2.3, G4) — la vidéo où la Dr apparaît en personne ouvre le
+          corps de page : carte lecteur à gauche, présentation à droite. Chrome uniquement,
+          le contenu verbatim (sections ci-dessous) reste intact et dans son ordre. */}
+      {PAGE_VIDEO[path] && (
+        <Section className="bg-ivoire pt-14 lg:pt-16">
+          <Container>
+            {/* grid-cols-1 explicite = minmax(0,1fr) : évite le débordement mobile dû au
+                min-content du titre nowrap de la barre lecteur. */}
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
+              <Reveal>
+                <YouTubeEmbed url={PAGE_VIDEO[path].url} title={PAGE_VIDEO[path].heading} />
+              </Reveal>
+              <Reveal delay={0.08}>
+                <div>
+                  <Eyebrow>En vidéo</Eyebrow>
+                  <h2 className="mt-4 text-2xl sm:text-3xl">{PAGE_VIDEO[path].heading}</h2>
+                  <p className="mt-4 font-sans text-[1.0625rem] leading-[1.7] text-ardoise">
+                    {PAGE_VIDEO[path].caption}
+                  </p>
+                  <p className="mt-3 font-sans text-2xs font-medium uppercase tracking-eyebrow text-or-patine">
+                    Programme Medical Talent · Hôpital Américain de Paris
+                  </p>
+                </div>
+              </Reveal>
+            </div>
+          </Container>
+        </Section>
+      )}
+
       <Section className="bg-ivoire py-16 lg:py-20">
         {/* Motif ECG discret (F6) — dessiné dans le padding haut de la section, jamais sous le texte. */}
         {PAGE_DECOR[path] === 'ecg' && (
@@ -232,19 +265,6 @@ export default function Simple({ path, eyebrow, title, answer, crumbs, blocks = 
           )}
         </Container>
       </Section>
-
-      {PAGE_VIDEO[path] && (
-        <Section className="bg-ivoire py-8 lg:py-12">
-          <Container className="max-w-3xl">
-            <Reveal>
-              <figure>
-                <YouTubeEmbed url={PAGE_VIDEO[path].url} title={PAGE_VIDEO[path].caption} />
-                <figcaption className="mt-3 text-center text-sm text-brume">{PAGE_VIDEO[path].caption}</figcaption>
-              </figure>
-            </Reveal>
-          </Container>
-        </Section>
-      )}
 
       <PageFaq path={path} />
 

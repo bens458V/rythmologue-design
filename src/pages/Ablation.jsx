@@ -188,16 +188,14 @@ export default function Ablation() {
               <h2 className="mt-5 text-3xl font-semibold text-marine">L’ablation & l’électroporation, en images</h2>
             </div>
           </Reveal>
-          <div className="grid gap-6 md:grid-cols-2">
+          {/* grid-cols-1 explicite = minmax(0,1fr) : évite le débordement mobile dû au
+              min-content des titres nowrap de la barre lecteur. */}
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {/* v2.3 (G2) : carte lecteur encadrée — barre de titre (métadonnées réelles
+                oEmbed) + légende intégrée à la carte. */}
             {ablationVideos.map((v, i) => (
               <Reveal key={v.title} delay={i * 0.08}>
-                <figure>
-                  <YouTubeEmbed url={v.url} title={v.title} />
-                  <figcaption className="mt-3">
-                    <p className="font-display text-lg text-marine">{v.title}</p>
-                    <p className="mt-1 text-sm text-brume">{v.desc}</p>
-                  </figcaption>
-                </figure>
+                <YouTubeEmbed url={v.url} title={v.title} captionTitle={v.title} caption={v.desc} />
               </Reveal>
             ))}
           </div>

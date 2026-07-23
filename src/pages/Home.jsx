@@ -6,6 +6,7 @@ import { Container, Section, Eyebrow, Reveal } from '../components/ui/primitives
 import PhotoFrame from '../components/ui/PhotoFrame'
 import ScrollDrift from '../components/ui/ScrollDrift'
 import ECGLine from '../components/brand/ECGLine'
+import EcgSignature from '../components/brand/EcgSignature'
 import { DOCTOLIB_URL, site } from '../data/site'
 import { articles } from '../data/content'
 
@@ -373,10 +374,13 @@ export default function Home() {
         </Container>
       </Section>
 
-      {/* ── [03] TRAITER — mes traitements (bande sombre, signature ECG) ── */}
+      {/* ── [03] TRAITER — mes traitements (bande sombre, signature ECG) ──
+          v2.3 (G1) : le tracé signature passe EN FLUX au-dessus du titre (plus jamais
+          derrière le texte), en 3 phases fidèles à la légende (sinusal → FA → sinusal
+          retrouvé), dessiné au scroll avec montée d'intensité or (EcgSignature). */}
       <Section className="grain grain-dark relative overflow-hidden bg-gradient-to-b from-encre to-encre-nuit py-20 text-craie lg:py-28">
-        <ECGLine variant="resolved" height={120} className="absolute inset-x-0 top-14 z-0 opacity-20" stroke="#E4C88E" strokeWidth={1.5} loop />
         <Container className="relative z-10">
+          <EcgSignature height={118} strokeWidth={2.25} className="mb-10 w-full lg:mb-14" />
           <Reveal>
             <div className="mx-auto max-w-2xl text-center">
               <p className="flex items-center justify-center gap-3 font-sans text-2xs font-medium uppercase tracking-eyebrow text-or-clair">

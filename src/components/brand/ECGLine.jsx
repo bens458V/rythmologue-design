@@ -6,12 +6,12 @@ import { motion, useReducedMotion } from 'framer-motion'
  * A single teal hairline that draws one rhythm sweep on entry.
  *   variant="calm"      regular sinus rhythm (reassurance sections)
  *   variant="irregular" fibrillation-like chaos (when introducing a condition)
- *   variant="resolved"  chaos that settles back into rhythm (final CTA)
+ *   variant="resolved"  sinus → fibrillation → sinus retrouvé (3 phases, cf. légende home)
  * Honours prefers-reduced-motion by rendering the trace static.
  */
 
-const BASE = 60
-const W = 1200
+export const BASE = 60
+export const W = 1200
 
 // one regular PQRST beat, relative commands, ~200px wide
 const beat = 'h44 l9,-5 9,5 h8 l5,15 l7,-40 l7,34 l6,-10 h10 q9,-13 18,0 h26'
@@ -21,13 +21,22 @@ const beat = 'h44 l9,-5 9,5 h8 l5,15 l7,-40 l7,34 l6,-10 h10 q9,-13 18,0 h26'
 const fib =
   'l10,-8 8,14 9,-16 7,18 10,-20 8,16 9,-6 7,10 10,-18 8,8 9,-12 7,16 10,-10 8,6 9,-14 7,16'
 
-function buildPath(variant) {
+// Bornes des 3 phases du path `resolved` en fraction de sa largeur (2 beats ≈ 298px,
+// 4 fib ≈ 544px, 2 beats ≈ 298px sur 1140px) — utilisées par EcgSignature pour caler
+// le dégradé d'intensité or phase par phase.
+export const RESOLVED_PHASES = { fibStart: 298 / 1140, fibEnd: 842 / 1140 }
+
+export function buildPath(variant) {
   let d = `M0,${BASE} `
   if (variant === 'irregular') {
     for (let i = 0; i < 7; i++) d += fib + ' '
   } else if (variant === 'resolved') {
+    // v2.3 (G1) : le tracé raconte VRAIMENT les 3 phases promises par la légende home —
+    // rythme sinusal propre → fibrillation chaotique → rythme sinusal retrouvé.
+    // (Avant : 4×fib + 4×beat = il COMMENÇAIT en pleine FA et n'avait que 2 phases.)
+    for (let i = 0; i < 2; i++) d += beat + ' '
     for (let i = 0; i < 4; i++) d += fib + ' '
-    for (let i = 0; i < 4; i++) d += beat + ' '
+    for (let i = 0; i < 2; i++) d += beat + ' '
   } else {
     for (let i = 0; i < 6; i++) d += beat + ' '
   }

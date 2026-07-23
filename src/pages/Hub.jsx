@@ -39,20 +39,16 @@ export default function Hub({ path, eyebrow, title, answer, crumbs, items, video
                 <h2 className="mt-5 text-3xl sm:text-4xl">Comprendre les traitements en quelques minutes</h2>
               </div>
             </Reveal>
-            <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {/* v2.3 (G2/G5) : carte lecteur encadrée, titre + description intégrés À la
+                carte. Les chips durée/audience de content.js ne sont PLUS AFFICHÉES
+                (données jamais vérifiées — never invent data) ; la barre de titre du
+                lecteur porte les métadonnées RÉELLES (oEmbed) à la place. */}
+            {/* grid-cols-1 explicite = minmax(0,1fr) : sans lui, la colonne mobile prend
+                le min-content du titre nowrap de la barre lecteur → débordement 390. */}
+            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
               {videos.map((v, i) => (
                 <Reveal key={v.title} delay={(i % 2) * 0.08}>
-                  <figure>
-                    <YouTubeEmbed url={v.url} title={v.title} />
-                    <figcaption className="mt-3">
-                      <div className="flex items-center gap-2">
-                        <span className="rounded-full bg-bordeaux/10 px-2.5 py-0.5 text-2xs font-semibold text-bordeaux">{v.audience}</span>
-                        <span className="font-sans font-medium text-[10px] uppercase tracking-eyebrow text-brume">{v.duration}</span>
-                      </div>
-                      <p className="mt-2 font-display text-xl text-marine">{v.title}</p>
-                      <p className="mt-1 text-sm text-brume">{v.desc}</p>
-                    </figcaption>
-                  </figure>
+                  <YouTubeEmbed url={v.url} title={v.title} captionTitle={v.title} caption={v.desc} />
                 </Reveal>
               ))}
             </div>

@@ -45,11 +45,12 @@ function Block({ b }) {
       )
     }
     case 'video':
+      // v2.3 (G2) : légende intégrée à la carte lecteur. L'id vient du gelé content.js ;
+      // s'il n'est pas dans YT_META (vidéo héritée non vérifiée), pas de barre de titre.
       return (
-        <figure className="my-8">
-          <YouTubeEmbed url={b.videoId} title={b.caption || ''} />
-          {b.caption && <figcaption className="mt-3 text-center text-sm text-brume">{b.caption}</figcaption>}
-        </figure>
+        <div className="my-8">
+          <YouTubeEmbed url={b.videoId} title={b.caption || ''} caption={b.caption} />
+        </div>
       )
     case 'p':
     default:

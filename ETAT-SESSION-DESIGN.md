@@ -1,7 +1,27 @@
 # État session — Refonte design site Dr Amraoui (rythmologue.fr)
 
 > **Document de reprise autonome.** Une session neuve doit pouvoir continuer à
-> partir de ce seul fichier, sans autre contexte. Dernière mise à jour : 2026-07-23 (V2.2).
+> partir de ce seul fichier, sans autre contexte. Dernière mise à jour : 2026-07-23 (V2.3).
+>
+> **⚑⚑⚑⚑⚑⚑ Session V2.3 « finition » 2026-07-23 (retour visuel Bens après validation v2.2
+> sur localhost) — voir §16.** **ÉTAT : FAIT + VÉRIFIÉ, COMMIT LOCAL UNIQUE au-dessus de
+> `74a0aea` (v2.2, jamais amendée) sur `bens/polish-v2.2`. AUCUN deploy, AUCUN push.**
+> Livré = **G1** tracé ECG home réécrit en 3 VRAIES phases (sinusal→FA→sinusal ; l'ancien
+> `resolved` COMMENÇAIT en FA et n'avait que 2 phases — la légende mentait) + mise en
+> valeur signature (`EcgSignature.jsx` : dessin au scroll par stroke-dashoffset, dégradé
+> d'intensité or par phase, EN FLUX au-dessus du titre, statique sous reduced-motion) ·
+> **G2** `YouTubeEmbed` devient CARTE LECTEUR (barre de titre = titre/chaîne RÉELS oEmbed
+> + durée vérifiée `lengthSeconds`, table `YT_META` en dur ; légende intégrée À la carte ;
+> même façade zéro-iframe) — partout · **G3** vidéo carrée FA letterboxée sur SA vignette
+> floutée dans la carte 16:9 · **G4** holter : la vidéo de la Dr passe en BLOC VEDETTE
+> split média+texte juste après le hero · **G5** hub Traitements : chips durée/audience
+> de `content.js` (inventées) PLUS AFFICHÉES · **G6** About « âme » : chips institutions
+> sous le portrait, filigrane ECG or 0.09, coin or bas-droit, gaps resserrés, exergue
+> ancrée filet or vertical · **G7** dropdowns nav redessinés (carte craie bord bordeaux,
+> caret losange, eyebrow or, items filet bordeaux→or au hover, chevron SVG à la place du
+> « ▼ » texte) — comportement identique, MobileDrawer filet or.
+> **Verbatim RE-PROUVÉ** (17 routes, delta = chrome déclaré §16), gelés byte-identiques,
+> smoke 51/51, dropdowns souris+clavier 1024/1280/1440, stickies 112, façades 0→1 iframe.
 >
 > **⚑⚑⚑⚑⚑ Session V2.2 « polish » 2026-07-23 (feedback visuel Bens sur la preview v2.1) — voir §15.**
 > **ÉTAT : FAIT + VÉRIFIÉ, COMMIT LOCAL UNIQUE sur la branche `bens/polish-v2.2`
@@ -1084,3 +1104,139 @@ Gelés inchangés : `App.jsx`, `site.js`, `content.js`, `Seo.jsx`, `vercel.json`
 - Décisions groupe §9 toujours ouvertes + **nouveau point** : vidéos tierces de
   `treatmentVideos` (cf. F7) et éventuelle intégration de `AL7txVLVVX8` sur montres.
 - A11y or-patine texte (§6) toujours à faire d'un coup.
+
+---
+
+## 16. Session V2.3 « finition » (2026-07-23) — retour visuel Bens sur la v2.2 localhost
+
+**Run 100 % LOCAL** (zéro `vercel`, zéro `git push`). UN commit au-dessus de `74a0aea`
+(v2.2, jamais amendée) sur `bens/polish-v2.2`. Validation = Bens sur localhost.
+
+### G1 — Tracé ECG home : le path mentait, il raconte maintenant les 3 phases
+**Verdict : la légende mentait bien.** `resolved` = `4×fib + 4×beat` → commençait en pleine
+FA, 2 phases seulement, alors que la légende promet « part d'un rythme normal, traverse la
+fibrillation, puis retrouve son ordre ». Corrigé dans `ECGLine.jsx` : `2×beat + 4×fib +
+2×beat` (∑dy≈0 conservé). `buildPath`/`W`/`BASE` exportés + `RESOLVED_PHASES` (bornes des
+phases en fraction de largeur, 0.261/0.739) pour caler le dégradé.
+**Mise en valeur** : nouveau **`components/brand/EcgSignature.jsx`** — le tracé du bandeau
+« Du diagnostic à la correction du rythme » est désormais EN FLUX au-dessus du titre
+(plus jamais derrière le texte), height 118, stroke 2.25, **dessiné progressivement au
+scroll** (stroke-dashoffset piloté par rAF + listener scroll passif + getBoundingClientRect,
+même mécanique que ScrollDrift — PAS framer useScroll, cf. piège v2.2) avec **dégradé
+d'intensité or par phase** (or posé → or voilé pendant la FA → or-clair éclatant au retour
+du rythme) + fondu d'extrémités. `prefers-reduced-motion` → statique complet, aucun
+listener (prouvé : toutes les captures shot.mjs forcent reduced-motion et montrent le tracé
+entier). Interdits respectés : pas de puce bpm, pas de label. NB : tous les usages de
+`variant="resolved"` (hero home, panneau #approche, EcgRail, FA, Article) héritent des 3
+phases — cohérent partout.
+
+### G2 — `YouTubeEmbed` réécrit en CARTE LECTEUR (partout)
+Carte `rounded-xl2 border-bordeaux/15 bg-craie-pure shadow-card` : **barre de titre**
+(pastille lecture bordeaux + titre réel + chaîne en small-caps + durée tabulaire), zone
+média 16:9, **légende éditoriale intégrée** (`captionTitle`/`caption` — plus AUCUNE
+figcaption orpheline sous les cartes). Façade v2.2 conservée (0 iframe au load, clic →
+youtube-nocookie autoplay, « Lire la vidéo »).
+**`YT_META`** (en dur dans le composant) = titres + chaînes récupérés par **oEmbed** et
+durées lues sur la page watch (`lengthSeconds`) PENDANT le run — jamais inventés :
+`VKK9bjPBDpg` Bâle 3:45 · `BjDfsH-kozo` Boston Scientific 3:31 · `tzG7RqOk1IU` St Joseph
+3:12 · `fw8CV0Hq2Lo` Rythmo_fr 6:52 · `c28UM-JdyQc` Medical Talent 1:59 · `Np_L3jJuDiE`
+Dr Sana Amraoui 0:20. **Une vidéo absente de YT_META n'affiche NI barre NI durée** —
+volontaire pour `XusqaX3z1U8` (vidéo tierce héritée encore référencée par le GELÉ
+content.js dans l'article blog Holter — seule intégration vidéo restante non « de la
+Dr », à traiter au dégel de content.js). Seul écart au verbatim oEmbed : emoji ⌚️ du
+titre montres retiré à l'affichage. Appliqué : Hub, Ablation, FA, Article, Simple.
+
+### G3 — Vidéo carrée FA : letterbox composé (choix retenu)
+La zone média reste 16:9 ; le carré est centré (`aspect-square h-full`, ring craie/15) sur
+un fond fait de **sa propre vignette en cover + blur-xl + voile encre/45**. Le carré
+devient un objet composé, plus un pavé nu. Alternative « format réduit + description en
+split » écartée : le letterbox garde la carte pleine largeur (max-w-2xl centré) et la
+légende intégrée suffit — prouvé en capture (`fa-video-card-loaded-1440.png`).
+NB : `object-cover` du carré sur la vignette 4:3 crope naturellement les bandes noires
+YouTube — le carré affiché est net et plein.
+
+### G4 — Holter : la vidéo de la Dr en VEDETTE
+Le bloc quitte le bas de page → **split média+texte juste après le hero** (`Section`
+ivoire pt-14 : carte lecteur 1.05fr à gauche, à droite Eyebrow « En vidéo » + h2 chrome
+« Le holter implantable, expliqué par le Dr Amraoui » + légende v2.2 conservée + byline
+small-caps or « Programme Medical Talent · Hôpital Américain de Paris »). Sommaire et
+ordre verbatim des sections INTACTS (seul le chrome média bouge). `PAGE_VIDEO` porte
+désormais `heading`/`caption`.
+
+### G5 — Hub Traitements : métadonnées inventées retirées
+Les chips durée (« 2–4 min »…) et audience (« Patients »…) de `content.js` (gelé, données
+jamais vérifiées) ne sont PLUS RENDUES — on affiche titre + desc (légende intégrée carte)
++ les métadonnées RÉELLES de la barre G2. content.js non modifié (on choisit ce qu'on
+affiche).
+
+### G6 — About « âme » (une itération, cumul sobre)
+Dans le panneau englobant : **chips institutions** (LSE · Hôpital Américain · Columbia ·
+Bordeaux, mêmes libellés/style que la home) sous la carte-portrait · **filigrane ECG or**
+(calm, stroke or-patine, opacité 0.09) en pied de panneau · **coin or bas-droit** (écho
+PhotoFrame) · **gaps resserrés** (grid 12→9, lg 16→12 ; exergue my-9→my-8) · **exergue
+ancrée** (filet or vertical `left-[3px] top-14` prenant le relais du « ornemental, sous
+le glyphe pour ne pas le croiser). Captures avant/après : `BEFORE-about-*` vs `about-*`.
+
+### G7 — Dropdowns nav premium (Navbar.jsx)
+Popover redessiné : carte `rounded-xl2 border-bordeaux/15 bg-craie shadow-lift`, **caret
+losange** (carré 45° borduré) sous le trigger, **eyebrow de section** (label du parent en
+small-caps or-patine + filet or), items `rounded-lg` avec **filet latéral dégradé
+bordeaux→or apparaissant au hover** + fond craie-soft + texte bordeaux + micro
+translate-x. Trigger : « ▼ » texte remplacé par **chevron SVG** qui pivote selon l'état
+OUVERT (openMenu), plus au simple hover. **Comportement 100 % conservé** (hover+timer
+120 ms, focus ouvre, Escape ferme, aria-haspopup/expanded, fermeture au changement de
+route). MobileDrawer : filet des sous-items `craie/15` → `or/30` (écho). Vérifié aux 3
+largeurs avec ÉVÉNEMENTS RÉELS (cf. piège ci-dessous) : hover ouvre (aria true, 4 items,
+eyebrow), clic navigue, sortie ferme, focus ouvre, Escape ferme, nav 40px de haut (1
+ligne), zéro débordement horizontal.
+
+### 🐛 Bug attrapé pendant le run (introduit par G2, corrigé avant commit)
+**Débordement horizontal mobile** : les grilles `grid gap-6 md:grid-cols-2` SANS template
+de base ont une colonne `auto` en <768 → elle prend le **min-content du titre `truncate`
+(nowrap !)** de la barre lecteur → page large de 715px à 390 (hub/ablation ; holter 545
+via le split `lg:`). Symptôme initial : les captures 390 dsf2 HANGAIENT. Fix :
+**`grid-cols-1` explicite** (= `repeat(1, minmax(0,1fr))`) sur les 3 grilles concernées
+(Hub, Ablation, bloc vedette Simple). **Règle à retenir : toute grille contenant un
+élément `truncate`/nowrap doit déclarer `grid-cols-1` en base.**
+
+### Pièges nouveaux (à ajouter au réflexe §7)
+- **`ECGLine` porte `width="100%"`** : le poser en `absolute inset-x-*` est SUR-CONTRAINT
+  (left+width gagnent, right ignoré) → déborde à droite. L'envelopper dans un div
+  positionné (About filigrane corrigé ainsi). Le legacy `inset-x-8` du panneau #approche
+  home survit grâce à l'overflow-hidden parent.
+- **Tester les dropdowns React au CDP** : `dispatchEvent(new MouseEvent('mouseenter'))` et
+  `FocusEvent('focus')` ne déclenchent PAS les handlers React (délégation mouseover/
+  focusin) → utiliser `Input.dispatchMouseEvent` (souris réelle) et `el.focus()` ;
+  `KeyboardEvent('keydown')` dispatché fonctionne, lui (scripts `dropdown-v23.mjs`).
+
+### Vérifications V2.3 (toutes vertes, 2026-07-23)
+- **Verbatim** : dumps 17 routes AVANT (v2.2) / APRÈS, multiset — delta = EXACTEMENT le
+  chrome déclaré (`verify-v23.mjs`) : barres YT_META (FA, ablation ×2, hub ×4, holter),
+  bloc vedette holter (« En vidéo », h2, byline), chips About, MOINS chips hub retirées
+  (« Patients » ×3, « Patients & confrères », « 2–4 min », « 3–5 min », « 2–4 min »,
+  « 2–3 min »). Nav hors `#contenu` → hors dump (▼→SVG et eyebrows dropdown sans effet).
+- **Gelés** byte-identiques (diff HEAD vide : App.jsx, site.js, content.js, Seo.jsx,
+  vercel.json). Aucune commande vercel/push.
+- **Smoke 51/51** (17 routes × 390/768/1440, dev) : 0 erreur console, tout replié au load.
+- **Interactions** : façades 0 iframe → 1 au clic (holter vedette, FA letterbox, hub) ·
+  EcgSignature : dasharray 1948, offset 1948→508 au scroll (SANS reduced-motion) ;
+  statique complet AVEC · dropdowns 3 largeurs souris+clavier · sticky FA 112 / About 112.
+- **Débordement horizontal** : scrollWidth == 390 sur les 6 routes touchées (après fix).
+- **Captures** : `_captures-v23/` (non suivi) — BEFORE-* (about 390/1440, hub, fa,
+  holter), after 390/768/1440 (holter, hub, fa, about), home-traitements 390/768/1440
+  (clips section), `fa-video-card-loaded-1440.png` (letterbox vignette chargée),
+  `dropdown-ouvert-1440.png`.
+
+### Fichiers V2.3
+Nouveau : `EcgSignature.jsx`. Modifiés : `ECGLine.jsx`, `YouTubeEmbed.jsx`, `Navbar.jsx`,
+`MobileDrawer.jsx`, `Home.jsx`, `Hub.jsx`, `Ablation.jsx`, `FibrillationAtriale.jsx`,
+`Article.jsx`, `Simple.jsx`, `About.jsx`, `ETAT-SESSION-DESIGN.md`.
+Gelés inchangés : `App.jsx`, `site.js`, `content.js`, `Seo.jsx`, `vercel.json`.
+
+### Restant après V2.3
+- Validation visuelle Bens sur localhost (`npm run dev` → http://localhost:5173), puis
+  décision deploy.
+- **Vidéo tierce `XusqaX3z1U8`** toujours référencée par le GELÉ content.js (article blog
+  Holter) — sans barre de titre volontairement ; à remplacer au dégel.
+- Décisions groupe §9 inchangées + vidéos tierces `treatmentVideos` (cf. §15 F7) ;
+  a11y or-patine texte (§6) toujours à faire d'un coup.

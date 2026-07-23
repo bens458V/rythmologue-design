@@ -5,6 +5,11 @@ import InlineCTA from '../components/ui/InlineCTA'
 import Timeline from '../components/ui/Timeline'
 import RevealList from '../components/ui/RevealList'
 import PortraitCard from '../components/ui/PortraitCard'
+import ECGLine from '../components/brand/ECGLine'
+
+// Chips institutions (v2.3, G6) — mêmes libellés et même langage que les badges de la
+// home (cohérence) ; habitent l'espace sous la carte-portrait. Chrome, pas du contenu.
+const institutions = ['LSE', 'Hôpital Américain', 'Columbia', 'Bordeaux']
 
 // Corps de la bio en révélation progressive (revue CEO V2.1) : chapô + exergue restent
 // visibles ; les paragraphes du corps deviennent des fiches à filet latéral qui s'ouvrent
@@ -82,7 +87,17 @@ export default function About() {
               aria-hidden
               className="absolute inset-x-0 top-0 h-[3px] rounded-t-xl2 bg-gradient-to-r from-bordeaux via-or to-or/20"
             />
-            <div className="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:items-start lg:gap-16">
+            {/* v2.3 (G6) « âme » : filigrane ECG or très discret en pied de panneau (motif
+                signature, jamais sous le texte des fiches ouvertes grâce à l'opacité) +
+                coin or bas-droit (écho des coins PhotoFrame). Panneau toujours SANS
+                overflow-hidden (sticky portrait, §7) — le filigrane reste inset. */}
+            {/* Div positionné (left+right) : ECGLine porte width="100%" — le poser
+                directement en inset-x-8 serait sur-contraint et déborderait à droite. */}
+            <div className="pointer-events-none absolute inset-x-8 bottom-4 text-or-patine opacity-[0.09]">
+              <ECGLine variant="calm" height={72} strokeWidth={1} stroke="#9A7526" />
+            </div>
+            <span aria-hidden className="pointer-events-none absolute bottom-4 right-4 h-7 w-7 border-b border-r border-or/45" />
+            <div className="grid gap-9 lg:grid-cols-[0.82fr_1.18fr] lg:items-start lg:gap-12">
               {/* Sticky sur le GRID ITEM (containing block = piste pleine hauteur) ; Reveal à
                   l'intérieur, sinon son transform framer-motion casserait le position:sticky. */}
               <div className="lg:sticky lg:top-28">
@@ -99,6 +114,15 @@ export default function About() {
                       Le Dr Sana Amraoui est une cardiologue rythmologue reconnue, spécialisée dans la prise en charge des troubles du rythme cardiaque, et notamment de la fibrillation atriale et des ablations complexes. Elle occupe un rôle de premier plan en tant que cheffe d’unité au département de cardiologie et d’arythmie à l’Hôpital Américain de Paris, où elle développe des approches innovantes en rythmologie et en cardiologie interventionnelle, dont l’électroporation, technique de dernière génération dans le traitement de la fibrillation atriale.
                     </p>
                   </PortraitCard>
+                  {/* Chips institutions (G6) — habitent l'ivoire sous le portrait, même
+                      langage que la home. */}
+                  <div className="mt-5 flex max-w-[380px] flex-wrap gap-2">
+                    {institutions.map((b) => (
+                      <span key={b} className="rounded-full border border-or/40 bg-or/10 px-3 py-1 font-sans font-medium text-2xs uppercase tracking-eyebrow text-or-patine">
+                        {b}
+                      </span>
+                    ))}
+                  </div>
                 </Reveal>
               </div>
               <Reveal delay={0.1}>
@@ -110,7 +134,9 @@ export default function About() {
 
                   {/* Exergue — reprise magazine d'une phrase forte DÉJÀ présente (paragraphe « Au-delà… »).
                       Reste VISIBLE (revue CEO V2.1). Seule duplication de texte tolérée sur About. */}
-                  <figure className="exergue relative my-9 pl-9">
+                  <figure className="exergue relative my-8 pl-9">
+                    {/* Ancrage or (G6) : filet vertical qui prend le relais du « ornemental. */}
+                    <span aria-hidden className="absolute bottom-1 left-[3px] top-14 w-px bg-gradient-to-b from-or/60 via-or/25 to-transparent" />
                     <blockquote className="font-display text-[1.5rem] font-normal italic leading-[1.35] text-bordeaux sm:text-[1.7rem]">
                       Au-delà de son expertise technique, le Dr Amraoui place l’humain et l’écoute au cœur de sa pratique.
                     </blockquote>

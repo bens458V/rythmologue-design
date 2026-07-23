@@ -205,14 +205,18 @@ export default function FibrillationAtriale() {
           </div>
           {/* v2.2 (F7) : vidéo FA de la chaîne du Dr Amraoui (« FA Evolutive », vérifiée
               oEmbed — c'est celle que l'ancien site affichait sous « Les différentes formes
-              de FA »). Façade cliquable : AUCUNE iframe chargée avant le clic. Format carré natif. */}
+              de FA »). Façade cliquable : AUCUNE iframe chargée avant le clic.
+              v2.3 (G3) : le carré natif n'est plus posé nu — carte lecteur 16:9 avec la
+              vidéo letterboxée au centre sur sa propre vignette floutée, légende intégrée. */}
           <Reveal delay={0.1}>
-            <figure className="mx-auto mt-12 max-w-[420px]">
-              <YouTubeEmbed url="Np_L3jJuDiE" ratio="1/1" title="La fibrillation atriale, une maladie évolutive — chaîne du Dr Amraoui" />
-              <figcaption className="mt-3 text-center text-sm text-brume">
-                En vidéo : la FA, une maladie évolutive — chaîne YouTube du Dr Amraoui.
-              </figcaption>
-            </figure>
+            <div className="mx-auto mt-12 max-w-2xl">
+              <YouTubeEmbed
+                url="Np_L3jJuDiE"
+                ratio="1/1"
+                title="La fibrillation atriale, une maladie évolutive — chaîne du Dr Amraoui"
+                caption="En vidéo : la FA, une maladie évolutive — chaîne YouTube du Dr Amraoui."
+              />
+            </div>
           </Reveal>
         </Container>
       </Section>

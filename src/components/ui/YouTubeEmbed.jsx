@@ -1,21 +1,67 @@
 import { useState } from 'react'
 
 /**
- * Façade YouTube « lecture au clic » (polish v2.2, tâche F7) — AUCUNE iframe chargée au
- * load : au repos on n'affiche que la vignette officielle (i.ytimg.com) + un bouton
- * lecture bordeaux/or ; le clic remplace la façade par l'iframe youtube-nocookie en
- * autoplay. Perf (zéro JS YouTube avant interaction) et sobriété RGPD.
+ * Carte LECTEUR vidéo (v2.3, G2) — plus une vignette « posée au milieu » mais un vrai
+ * lecteur encadré dans le langage du site : carte craie à bord fin, barre de titre
+ * intégrée (titre RÉEL de la vidéo + chaîne + durée, cf. YT_META), zone média 16:9,
+ * légende éditoriale intégrée À la carte (plus de légende orpheline flottant dessous).
  *
- * Accepte une URL complète ou un id de 11 caractères. `ratio` pour les formats non 16:9
- * (ex. '1/1' pour les vidéos carrées de la chaîne de la Dr). Sans `url`, placeholder
- * on-brand (aucune fausse URL n'est publiée).
+ * Même mécanique façade « lecture au clic » qu'en v2.2 : AUCUNE iframe chargée au load ;
+ * au repos on n'affiche que la vignette officielle (i.ytimg.com) + un bouton lecture
+ * bordeaux/or ; le clic remplace la façade par l'iframe youtube-nocookie en autoplay.
+ *
+ * Vidéos non 16:9 (G3, ex. la vidéo carrée FA) : la zone média RESTE 16:9 — la vidéo
+ * est letterboxée au centre sur un fond composé de sa propre vignette floutée (cover +
+ * blur) : le carré devient un objet composé, plus un pavé brut au milieu de la page.
+ *
+ * Accepte une URL complète ou un id de 11 caractères. Sans `url`, placeholder on-brand.
  */
+
+// Métadonnées RÉELLES des vidéos intégrées — récupérées pendant le run v2.3 via l'API
+// oEmbed YouTube (titre + chaîne) et la page watch (lengthSeconds → durée), puis écrites
+// en dur. JAMAIS inventées : une vidéo absente de cette table n'affiche NI barre de
+// titre NI durée (ex. l'id hérité du gelé content.js sur l'article blog Holter).
+// NB : seul écart au verbatim oEmbed = l'emoji ⌚️ en tête du titre « Montres connectées »
+// retiré à l'affichage (typographie), aucune donnée ajoutée.
+const YT_META = {
+  VKK9bjPBDpg: {
+    title: 'Ablation de la fibrillation auriculaire au Centre de cardiologie de l’Hôpital universitaire de Bâle',
+    author: 'unispitalbasel',
+    duration: '3:45',
+  },
+  'BjDfsH-kozo': {
+    title: 'Deep Dive into FARAPULSE™: PFA System Workflow Animation',
+    author: 'Boston Scientific Cardiology',
+    duration: '3:31',
+  },
+  tzG7RqOk1IU: {
+    title: 'Comment vivre avec un pace maker ?',
+    author: 'unité de cardiologie interventionelle Saint Joseph',
+    duration: '3:12',
+  },
+  fw8CV0Hq2Lo: {
+    title: 'Montres connectées et ECG: dépister la Fibrillation atriale',
+    author: 'Rythmo_fr',
+    duration: '6:52',
+  },
+  'c28UM-JdyQc': {
+    title: 'Cardiologie : le holter implantable expliqué par le Dr Sana Amraoui',
+    author: 'Medical Talent',
+    duration: '1:59',
+  },
+  Np_L3jJuDiE: {
+    title: 'FA Evolutive',
+    author: 'Dr Sana Amraoui',
+    duration: '0:20',
+  },
+}
+
 function extractId(url = '') {
   const m = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/)
   return m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(url) ? url : null)
 }
 
-export default function YouTubeEmbed({ url = '', title = '', ratio = '16/9' }) {
+export default function YouTubeEmbed({ url = '', title = '', ratio = '16/9', captionTitle, caption, bar = true }) {
   const id = extractId(url)
   const [playing, setPlaying] = useState(false)
 
@@ -29,31 +75,28 @@ export default function YouTubeEmbed({ url = '', title = '', ratio = '16/9' }) {
     )
   }
 
-  if (playing) {
-    return (
-      <div className="overflow-hidden rounded-xl2 border border-marine/10 bg-encre" style={{ aspectRatio: ratio }}>
-        <iframe
-          className="h-full w-full"
-          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`}
-          title={title}
-          referrerPolicy="strict-origin-when-cross-origin"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-        />
-      </div>
-    )
-  }
+  const meta = YT_META[id]
+  const square = ratio !== '16/9'
+  const thumb = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
 
-  return (
+  const media = playing ? (
+    <iframe
+      className="absolute inset-0 h-full w-full"
+      src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`}
+      title={title}
+      referrerPolicy="strict-origin-when-cross-origin"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowFullScreen
+    />
+  ) : (
     <button
       type="button"
       onClick={() => setPlaying(true)}
       aria-label={`Lire la vidéo : ${title}`}
-      className="group relative block w-full overflow-hidden rounded-xl2 border border-marine/10 bg-encre text-left"
-      style={{ aspectRatio: ratio }}
+      className="group absolute inset-0 block h-full w-full text-left"
     >
       <img
-        src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+        src={thumb}
         alt=""
         loading="lazy"
         className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-calm group-hover:scale-[1.03]"
@@ -71,5 +114,54 @@ export default function YouTubeEmbed({ url = '', title = '', ratio = '16/9' }) {
         Lire la vidéo
       </span>
     </button>
+  )
+
+  return (
+    <figure className="overflow-hidden rounded-xl2 border border-bordeaux/15 bg-craie-pure shadow-card">
+      {/* Barre de titre du lecteur — métadonnées RÉELLES uniquement (YT_META). */}
+      {bar && meta && (
+        <div className="flex items-center gap-3 border-b border-bordeaux/8 bg-craie px-4 py-2.5 sm:px-5">
+          <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-bordeaux/10 ring-1 ring-bordeaux/20">
+            <svg viewBox="0 0 24 24" width="9" height="9" fill="#7B1C42" aria-hidden>
+              <path d="M8 5.5v13l11-6.5z" />
+            </svg>
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="truncate font-sans text-[13px] font-semibold leading-snug text-marine">{meta.title}</p>
+            <p className="mt-0.5 truncate font-sans text-2xs font-medium uppercase tracking-eyebrow text-brume">{meta.author}</p>
+          </div>
+          <span className="shrink-0 font-sans text-xs tabular-nums text-brume">{meta.duration}</span>
+        </div>
+      )}
+
+      <div className="relative aspect-video bg-encre">
+        {square ? (
+          <>
+            {/* Letterbox chaud (G3) : la vignette elle-même, cover + blur, sous le carré. */}
+            <img
+              src={thumb}
+              alt=""
+              aria-hidden
+              loading="lazy"
+              className="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-xl saturate-[0.85]"
+            />
+            <span aria-hidden className="absolute inset-0 bg-encre/45" />
+            <div className="absolute inset-y-0 left-1/2 aspect-square h-full -translate-x-1/2 overflow-hidden ring-1 ring-craie/15">
+              {media}
+            </div>
+          </>
+        ) : (
+          media
+        )}
+      </div>
+
+      {/* Légende éditoriale intégrée À la carte (plus de légende orpheline dessous). */}
+      {(captionTitle || caption) && (
+        <figcaption className="border-t border-bordeaux/8 px-5 py-4">
+          {captionTitle && <p className="font-display text-lg leading-snug text-marine">{captionTitle}</p>}
+          {caption && <p className={`text-sm leading-relaxed text-brume ${captionTitle ? 'mt-1.5' : ''}`}>{caption}</p>}
+        </figcaption>
+      )}
+    </figure>
   )
 }

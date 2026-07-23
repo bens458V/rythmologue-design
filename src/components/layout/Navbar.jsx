@@ -119,7 +119,13 @@ export default function Navbar() {
                 onFocus={() => item.children && hoverOpen(item.label)}
               >
                 {item.label}
-                {item.children && <span className="text-[9px] opacity-70 transition-transform group-hover:rotate-180">▼</span>}
+                {/* v2.3 (G7) : caret SVG raffiné (le « ▼ » texte faisait générique). */}
+                {item.children && (
+                  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden
+                    className={`opacity-70 transition-transform duration-200 ease-calm ${openMenu === item.label ? 'rotate-180' : ''}`}>
+                    <path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                )}
                 {/* active underline in accent — or clair sur le hero sombre, bordeaux sur la barre ivoire */}
                 <span
                   className={`absolute -bottom-0.5 left-0 h-0.5 transition-all duration-300 ${onHero ? 'bg-or-clair' : 'bg-prune'} ${
@@ -129,23 +135,41 @@ export default function Navbar() {
                 />
               </Link>
 
+              {/* v2.3 (G7) : popover dans le langage du site — carte craie à bord fin
+                  bordeaux, caret losange, eyebrow de section à filet or, items à filet
+                  latéral bordeaux→or au survol. Comportement INCHANGÉ (hover + timer,
+                  focus, Escape, aria-haspopup/expanded, fermeture au changement de route). */}
               {item.children && (
                 <div
-                  className={`absolute left-0 top-full w-60 pt-3 transition-all duration-200 ${
+                  className={`absolute left-0 top-full w-64 pt-3 transition-all duration-200 ease-calm ${
                     openMenu === item.label ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1 opacity-0'
                   }`}
                   onKeyDown={(e) => e.key === 'Escape' && setOpenMenu(null)}
                 >
-                  <div className="overflow-hidden rounded-card border border-ardoise/8 bg-craie-pure shadow-card">
-                    {item.children.map((c) => (
-                      <Link
-                        key={c.href}
-                        to={c.href}
-                        className="block border-l-2 border-transparent px-4 py-2.5 font-sans text-sm text-ardoise/80 transition-colors hover:border-prune hover:bg-craie hover:text-ardoise"
-                      >
-                        {c.label}
-                      </Link>
-                    ))}
+                  <div className="relative rounded-xl2 border border-bordeaux/15 bg-craie shadow-lift">
+                    <span
+                      aria-hidden
+                      className="absolute -top-[6px] left-7 h-2.5 w-2.5 rotate-45 rounded-[2px] border-l border-t border-bordeaux/15 bg-craie"
+                    />
+                    <p className="flex items-center gap-2 px-5 pb-1.5 pt-4 font-sans text-2xs font-medium uppercase tracking-eyebrow text-or-patine">
+                      <span aria-hidden className="h-px w-4 bg-or/60" />
+                      {item.label}
+                    </p>
+                    <div className="p-2 pt-0.5">
+                      {item.children.map((c) => (
+                        <Link
+                          key={c.href}
+                          to={c.href}
+                          className="group/item flex items-center gap-2.5 rounded-lg px-3 py-2.5 font-sans text-sm text-ardoise transition-colors duration-200 hover:bg-craie-soft hover:text-bordeaux"
+                        >
+                          <span
+                            aria-hidden
+                            className="h-4 w-[3px] shrink-0 rounded-full bg-gradient-to-b from-bordeaux to-or opacity-0 transition-opacity duration-200 group-hover/item:opacity-100"
+                          />
+                          <span className="transition-transform duration-200 ease-calm group-hover/item:translate-x-0.5">{c.label}</span>
+                        </Link>
+                      ))}
+                    </div>
                   </div>
                 </div>
               )}
