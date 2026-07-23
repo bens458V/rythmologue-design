@@ -1639,3 +1639,110 @@ cascade). Mention jury inchangée. Captures `v251-{a,b}-parcours-{1440,390}.png`
 smoke **51/51** (0 erreur console) · gelés byte-identiques · aucune commande
 vercel/push · A ET B vérifiées sur chaque changement.
 **Fichiers** : `Navbar.jsx`, `MobileDrawer.jsx`, `Timeline.jsx`, `About.jsx` (+ ce doc).
+
+## 19. Session V2.6 « Autorité & Révélation » (2026-07-23)
+
+**Run 100 % LOCAL** (zéro `vercel`, zéro `git push`), branche `bens/polish-v2.5`, UN
+commit au-dessus de v2.5.1 (`d79adc1`). `bens/polish-v2.2` intouchée. Entrées : trois
+retours Bens sur la v2.5.1 (diplômes/expériences « présentation » + mention jury qui
+fait tache · trop de texte visible, à réduire par RÉVÉLATION sans rien retirer du DOM ·
+corps des cartes About trop générique pour un site « authoritative »). Note assumée :
+le point Maneesh « visible content » reste GELÉ côté contenu — K2 ne retire RIEN du
+DOM (pattern de révélation pur), donc compatible avec un retour ultérieur de la Dr.
+
+### K1 — Diplômes & Expériences : composition éditoriale (fin des « panneaux slide »)
+`Timeline.jsx` réécrit (nouvelle API `flows`/`closing`, seul About l'utilise) : les
+2 panneaux CV symétriques (v2.5 I4) deviennent **UNE composition asymétrique** façon
+CV de presse — **années en manchette de marge** (display semibold, alignées à droite
+contre une **colonne vertébrale or** qui se dessine au scroll), **rangées une-ligne**
+(intitulé display marine + institution en caption or DANS la ligne), hairlines or
+entre rangées, labels Diplômes/Expériences en **notes de marge** (petites capitales
+dans la colonne des années + filet filant) — plus d'eyebrows de panneau, plus de
+frame-premium, plus d'ombres : la section respire sur le sable, bornée `max-w-[52rem]`
+avec la droite laissée blanche (asymétrie assumée). Pistes écartées : entrelacement
+chronologique des 2 flux (lisible mais fragile pour la preuve d'ordre verbatim, gain
+faible) · détail au survol des institutions (cacherait de l'info clé d'un CV, et le
+langage hover est déjà porté par K2). Mobile <sm : année au-dessus de l'intitulé,
+labels à filet court, spine masquée. **Animation** : cascade v2.5.1 adaptée — stagger
+CONTINU sur les deux flux (compteur global, plafonné 0,5 s), hairlines scaleX, spine
+scaleY 1,4 s ; reduced-motion → tout statique.
+**Mention jury** : l'encadré filet or + losange (v2.4 H6) est RETIRÉ — la phrase
+(INTOUCHABLE, au mot près, désormais passée en prop `closing` depuis About.jsx) clôt
+la composition **dans le flux** : italique display bordeaux alignée au texte des
+entrées, sous un court filet or — signature de la section.
+**Preuve d'ordre** (`k1-order.mjs`) : 36 chaînes (label + year/name/institution × 11
++ jury) à index **strictement croissants** dans le textContent de la section, et
+longueur de section = concaténation attendue EXACTE (1067 = 1067 caractères).
+
+### K2 — Révélation au survol : cartes en mode « titre seul »
+Généralisation du langage de la carte-portrait About (référence Bens) à TOUTES les
+cartes RevealList `variant="cards"` (About ×4, FA ×9, pacemaker, défibrillateur,
+palpitations, montres) : au REPOS **titre + « Lire » seulement** — l'extrait clampé
+2 lignes vit dans un repli `.rv-peek` (grid-rows 0fr↔1fr, ~280 ms) et se révèle au
+**SURVOL** (pointeur fin) ou au **FOCUS clavier** (`:focus-within`, hors media query) ;
+le **clic ouvre toujours le texte complet** (clamp levé, état épinglé aria-expanded).
+- **Tactile (décision documentée)** : pas d'état intermédiaire — le **premier tap
+  OUVRE directement le texte complet** (comportement unique, aucun piège double-tap ;
+  c'est le comportement v2.5 conservé).
+- **Reduced-motion** : révélation instantanée (transition écrasée par la règle
+  globale — vérifié 1e-05s).
+- **DOM intégral en permanence** (repli purement visuel) → verbatim & GEO intacts.
+- `.rv-hovercard` (lot F, About seul, révélation TOTALE au survol) est retiré,
+  remplacé par `.rv-card` (hover = teaser clampé, plus progressif). Le prop `hover`
+  de RevealList disparaît.
+- **Non traités (jugés page par page)** : LeadCard/chapôs (l'extrait clampé reste
+  visible : c'est le point d'entrée de la page, la masquer viderait l'écran au repos) ·
+  sommaires & FAQ (déjà compacts, consigne) · variante `flat` et Stepper (déjà
+  titre seul).
+- Preuves CDP événements réels (`k2-verify.mjs`, About/pacemaker/FA) : repos peekH=0 ·
+  hover révèle (aria inchangé, teaser CLAMPÉ) · départ souris replie · focus révèle ·
+  clic ouvre complet · tactile émulé (hover:none) repos masqué + 1er tap ouvre ·
+  reduced instantané. Régression : LeadCard ablation 63→221 px (identique v2.5),
+  carte FA 0→232 px (repos 60→0 = K2 voulu).
+
+### K3 — Corps About en Source Serif 4 (voix autoritaire)
+Nouveau prop `face="serif"` sur RevealList (About uniquement) : les <p> des fiches
+Parcours/Vision/CCU/Engagement passent d'Inter 17px à **Source Serif 4 18px /
+interligne 1,66** (graisse 400, déjà chargée — zéro coût réseau, cohérence
+display/corps). Chapô de la carte-portrait aligné (serif 15px/1,62 sur plaque sombre,
+craie/90). **PORTÉE (décision documentée)** : About SEULEMENT — About est la page
+identitaire/éditoriale (la voix serif y répond au display et à l'exergue) ; les corps
+des pages cliniques longues RESTENT Inter (lisibilité médicale, assumé « deux
+registres » : éditorial serif sur About, clinique Inter ailleurs — pas d'incohérence
+constatée sur rendu réel, les deux ne cohabitent jamais dans une même vue). Le hero
+(PageHero.answer) reste Inter partout : c'est du chrome système commun aux 17 routes.
+Contraste : ardoise sur craie inchangé (AA large).
+
+### Vérifications V2.6 (toutes vertes, 2026-07-23)
+- **Verbatim : dumps textContent 17 routes (390) avant/après → diff VIDE partout.**
+- **Ordre K1 prouvé** (dump ciblé section, cf. K1). **Gelés byte-identiques**
+  (App.jsx/site.js/content.js/Seo.jsx/vercel.json). Aucune commande vercel/push.
+- **Smoke 51/51** (17 routes × 390/768/1440) : 0 erreur console, tout replié au load.
+- **Overflow** : scrollWidth=390 sur les 17 routes.
+- **K2 CDP** : cf. ci-dessus (3 pages × 6 états + tactile + reduced).
+- **K3 calculé** : fiches About « Source Serif 4 » 18px · PortraitCard serif ·
+  FA resté Inter 17px.
+- **Palettes A ET B** : parcours K1 (1440/390) + About repos/hover/ouvert + FA
+  repos/hover — B = forêt & or, famille or/fonds inchangés, rien de cassé.
+- **Captures `_captures-v26/`** (non suivi) : v26-{a,b}-parcours-{1440,768,390} ·
+  v26-{a,b}-about-repos-1440 + a-390 · v26-a-about-{hover,ouvert}-1440 ·
+  v26-{a,b}-fa-repos-1440 · v26-a-fa-hover-1440.
+- Serveur dev Bens (5173, PID 19224, démarré APRÈS le commit v2.5.1) laissé en vie —
+  tailwind.config.js n'a PAS été touché ce run → HMR suffit, pas de redémarrage requis.
+
+### Fichiers V2.6
+Modifiés (5, styles/chrome uniquement) : `Timeline.jsx` (réécrit — composition
+éditoriale), `RevealList.jsx` (rv-peek + face serif), `PortraitCard.jsx` (chapô serif),
+`About.jsx` (Timeline flows/closing + face serif), `globals.css` (.rv-peek/.rv-card,
+retrait .rv-hovercard) (+ ce doc). Gelés inchangés. Aucun nouveau composant, aucune
+dépendance. Validation : `npm run build && npx vite preview --port 5180 --strictPort
+--host 127.0.0.1` (ou dev 5173) → `/dr-sana-amraoui`, puis `?palette=b` / retour
+`?palette=a`.
+
+### Restant après V2.6
+- Validation Bens sur localhost (About : parcours K1, cartes K2 au survol/clic, corps
+  serif K3 ; FA/pacemaker : cartes K2).
+- Décisions en attente inchangées : Palette B (proposition) · point Maneesh « visible
+  content » gelé côté CONTENU (K2 est un traitement de surface compatible) · dette
+  or-patine (§6/§9) — notamment institutions K1 en or-patine sur sable ≈3,5:1, même
+  dette connue.

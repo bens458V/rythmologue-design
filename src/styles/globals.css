@@ -358,17 +358,30 @@
     overflow: hidden;
   }
 
-  /* Révélation au SURVOL (langage fiches équipe cardio-check-up.com) — DESKTOP à pointeur
-     fin UNIQUEMENT. C'est une révélation purement VISUELLE : elle NE touche pas
-     `aria-expanded` (piloté par le clic/clavier = état épinglé) et ne monte/démonte rien
-     (le texte reste dans le DOM). Sur tactile (hover:none / pointer:coarse) → inactif, le
-     tap continue d'ouvrir/fermer. Le clic reste prioritaire : une carte épinglée reste
-     ouverte même sans survol. Mêmes ressorts d'animation que le clic (grid-rows / chevron). */
+  /* ═══ v2.6 (K2) — RÉVÉLATION AU SURVOL, généralisée (retour Bens : moins de texte
+     visible au repos, réf. carte-portrait About). Les cartes RevealList sont en mode
+     TITRE SEUL : l'extrait clampé vit dans `.rv-peek` (grid-rows 0fr, replié) et se
+     révèle en ~280 ms au SURVOL (pointeur fin) ou au FOCUS clavier (:focus-within,
+     hors media query → marche partout). Révélation purement VISUELLE : ne touche pas
+     `aria-expanded` (état épinglé au clic/clavier), ne monte/démonte RIEN — le texte
+     reste en permanence dans le DOM (verbatim & GEO). Carte ouverte (data-open) →
+     extrait déployé quoi qu'il arrive. Tactile (hover:none) : pas d'état intermédiaire,
+     le premier tap OUVRE le texte complet (comportement unique). Reduced-motion :
+     transition-duration écrasée à 0.01ms par la règle globale → révélation instantanée.
+     Remplace `.rv-hovercard` (lot F, About seul, révélation totale au survol). */
+  .rv-peek {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .rv-peek > .rv-peek-inner { overflow: hidden; }
+  .rv-peek[data-open="true"] { grid-template-rows: 1fr; }
+  .rv-card:focus-within .rv-peek { grid-template-rows: 1fr; }
+
   @media (hover: hover) and (pointer: fine) {
-    /* v2.4 : les cartes sont passées au frame-premium (double-background) — un
-       background-color serait peint SOUS la couche padding-box et resterait invisible.
-       On pilote donc le fond via --frame-bg et on renforce le dégradé de bordure. */
-    .rv-hovercard:hover {
+    /* v2.4 : cartes au frame-premium (double-background) — un background-color serait
+       peint SOUS la couche padding-box ; on pilote --frame-bg et le dégradé de bordure. */
+    .rv-card:hover {
       --frame-bg: var(--color-craie-soft);
       background:
         linear-gradient(var(--frame-bg), var(--frame-bg)) padding-box,
@@ -380,13 +393,7 @@
           rgb(var(--c-or) / 0.32) 100%
         ) border-box;
     }
-    .rv-hovercard:hover .rv-clamp {
-      display: block;
-      -webkit-line-clamp: unset;
-      overflow: visible;
-    }
-    .rv-hovercard:hover .rv-panel { grid-template-rows: 1fr; }
-    .rv-hovercard:hover .rv-chevron { transform: rotate(-135deg); }
+    .rv-card:hover .rv-peek { grid-template-rows: 1fr; }
   }
 
   /* ═══ Carte-portrait CCU (lot G) — la PHOTO est la carte ; au SURVOL (desktop pointeur

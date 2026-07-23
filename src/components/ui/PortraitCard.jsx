@@ -46,7 +46,9 @@ export default function PortraitCard({ src, alt, name, role, children }) {
         <div id={panelId} className="pc-reveal relative">
           <div className="pc-reveal-inner">
             <span aria-hidden className="mt-4 block h-px w-12 bg-gradient-to-r from-or to-transparent" />
-            <div className="pc-prose scroll-strip mt-4 max-h-[22rem] overflow-y-auto pr-1 [&_p]:font-sans [&_p]:text-[0.9rem] [&_p]:leading-[1.62] [&_p]:text-craie/90">
+            {/* v2.6 (K3) : chapô en Source Serif 4 (même voix que le corps des fiches
+                About) — 15px/1.62 sur plaque sombre, craie/90 = contraste large. */}
+            <div className="pc-prose scroll-strip mt-4 max-h-[22rem] overflow-y-auto pr-1 [&_p]:font-display [&_p]:text-[0.9375rem] [&_p]:leading-[1.62] [&_p]:text-craie/90">
               {children}
             </div>
           </div>

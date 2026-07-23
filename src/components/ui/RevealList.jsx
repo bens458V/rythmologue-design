@@ -6,16 +6,20 @@ import { decorateParagraphs } from './LabeledProse'
  * Liste de sections « repliées au premier regard » (revue CEO V2.1) — réduit
  * DRASTIQUEMENT le texte visible : chaque section = un point d'entrée (titre) + le
  * texte complet révélé au clic. Le contenu reste TOUJOURS dans le DOM (repli visuel
- * `.rv-panel` grid-rows + `.rv-clamp` line-clamp) → verbatim & GEO intacts.
+ * `.rv-peek`/`.rv-panel` grid-rows + `.rv-clamp` line-clamp) → verbatim & GEO intacts.
  *
- *  variant = 'cards' : cartes ivoire à filet or (langage cardio-check-up.com) — titre +
- *            extrait tronqué (1er paragraphe clampé) + « Lire → ». Repliées sur TOUS les
- *            breakpoints (contrairement à l'Accordion legacy, déplié en desktop).
+ *  variant = 'cards' : cartes à filet or (langage cardio-check-up.com). v2.6 (K2) :
+ *            TITRE SEUL au repos — l'extrait (1er paragraphe clampé 2 lignes) se révèle
+ *            au SURVOL (pointeur fin) ou au FOCUS clavier (repli .rv-peek ~280 ms,
+ *            instantané en reduced-motion via la règle globale) ; le clic ouvre le texte
+ *            complet. TACTILE : pas de survol → le premier tap OUVRE directement
+ *            (comportement unique documenté §19). Généralise la carte-portrait About.
  *  variant = 'flat'  : rangées éditoriales à filet, chevron or à droite (façon <details>
  *            premium) — titre seul, corps révélé au clic. Pour les longs paragraphes.
  *
  * @param sections [{ h, body, id? }]
  * @param serif  corps éditorial Inter 17px (pages narratives) ; false = Inter compact (légal).
+ * @param face   'serif' = corps Source Serif 4 18px (About, voix autoritaire — K3) ; défaut Inter.
  */
 
 const toNodes = (body) => {
@@ -27,7 +31,7 @@ const toNodes = (body) => {
   return Children.toArray([body])
 }
 
-export default function RevealList({ sections, idPrefix = 'rv', serif = true, variant = 'cards', hover = false }) {
+export default function RevealList({ sections, idPrefix = 'rv', serif = true, variant = 'cards', face = 'sans' }) {
   // Règle v2.2 : TOUT replié par défaut, sur tous les breakpoints et pour toutes les
   // variantes — chaque section = un point d'entrée (titre + extrait clampé pour les cartes),
   // l'utilisateur choisit ce qu'il ouvre. Plus aucune section ouverte d'office.
@@ -39,10 +43,15 @@ export default function RevealList({ sections, idPrefix = 'rv', serif = true, va
       return next
     })
 
+  // v2.6 (K3) : face="serif" — corps en Source Serif 4 graisse texte (About : voix
+  // éditoriale « authoritative », cohérence display/corps ; +1px et interligne resserré
+  // pour la serif). Défaut 'sans' = Inter (pages cliniques : lisibilité médicale).
   const proseCls = `${
-    serif
-      ? '[&_p]:font-sans [&_p]:text-[1.0625rem] [&_p]:leading-[1.75] [&_p]:text-ardoise'
-      : '[&_p]:leading-relaxed [&_p]:text-ardoise'
+    face === 'serif'
+      ? '[&_p]:font-display [&_p]:text-[1.125rem] [&_p]:leading-[1.66] [&_p]:text-ardoise'
+      : serif
+        ? '[&_p]:font-sans [&_p]:text-[1.0625rem] [&_p]:leading-[1.75] [&_p]:text-ardoise'
+        : '[&_p]:leading-relaxed [&_p]:text-ardoise'
   } [&_strong]:font-semibold [&_strong]:text-bordeaux [&_a]:font-semibold [&_a]:text-bordeaux [&_a]:underline [&_a]:decoration-or/60 [&_a]:underline-offset-2`
 
   const cards = variant === 'cards'
@@ -62,12 +71,17 @@ export default function RevealList({ sections, idPrefix = 'rv', serif = true, va
           return (
             <Reveal key={s.h} delay={i * 0.03}>
               {/* v2.4 (H1) : carte au frame-premium (bordure dégradée bordeaux→or,
-                  ombre chaude) — le bord neutre bordeaux/12 et l'ombre grise partent. */}
+                  ombre chaude) — le bord neutre bordeaux/12 et l'ombre grise partent.
+                  v2.6 (K2) : mode « TITRE SEUL » au repos — l'extrait clampé quitte
+                  l'écran (repli .rv-peek) et se révèle au SURVOL (pointeur fin) ou au
+                  FOCUS clavier ; le clic ouvre toujours le texte complet. Tactile : pas
+                  de survol → le premier tap OUVRE directement (un seul comportement,
+                  aucun double-tap). Le texte reste en permanence dans le DOM (GEO). */}
               <div
                 id={s.id}
-                className={`frame-premium scroll-mt-28 overflow-hidden rounded-xl2 shadow-warm ${
-                  hover ? 'rv-hovercard' : ''
-                } ${open ? 'frame-premium--soft frame-premium--strong' : ''}`}
+                className={`frame-premium rv-card scroll-mt-28 overflow-hidden rounded-xl2 shadow-warm ${
+                  open ? 'frame-premium--soft frame-premium--strong' : ''
+                }`}
               >
                 <div className="relative">
                   <span
@@ -91,16 +105,22 @@ export default function RevealList({ sections, idPrefix = 'rv', serif = true, va
                       </span>
                     </button>
                   </h2>
-                  <div id={panelId} className={`px-5 pb-5 sm:px-6 sm:pb-6 ${proseCls}`}>
-                    <div className={open ? '' : 'rv-clamp text-brume'}>{lead}</div>
-                    {rest.length > 0 && (
-                      <div className="rv-panel" data-open={open}>
-                        <div className="rv-inner">
-                          {/* Children.toArray = clés stables (decorateParagraphs clone sans clé) */}
-                          <div className="space-y-4 pt-4">{Children.toArray(rest)}</div>
-                        </div>
+                  {/* Repli extrait (K2) : grid-rows 0fr↔1fr, padding bas DANS l'inner
+                      (carte fermée = zéro espace mort sous le titre). */}
+                  <div id={panelId} className={`rv-peek ${proseCls}`} data-open={open}>
+                    <div className="rv-peek-inner">
+                      <div className="px-5 pb-5 sm:px-6 sm:pb-6">
+                        <div className={open ? '' : 'rv-clamp text-brume'}>{lead}</div>
+                        {rest.length > 0 && (
+                          <div className="rv-panel" data-open={open}>
+                            <div className="rv-inner">
+                              {/* Children.toArray = clés stables (decorateParagraphs clone sans clé) */}
+                              <div className="space-y-4 pt-4">{Children.toArray(rest)}</div>
+                            </div>
+                          </div>
+                        )}
                       </div>
-                    )}
+                    </div>
                   </div>
                 </div>
               </div>

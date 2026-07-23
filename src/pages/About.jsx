@@ -130,10 +130,13 @@ export default function About() {
               </div>
               <Reveal delay={0.1}>
                 <div className="text-ardoise">
-                  {/* Corps en révélation progressive : fiches à filet latéral qui s'ouvrent (langage
-                      CCU), survol desktop conservé (lot F). Remontées en tête de colonne (chapô parti
-                      dans la carte). Les <p> internes sont STRICTEMENT verbatim ; toujours dans le DOM. */}
-                  <RevealList sections={bioSections} idPrefix="about-bio" serif variant="cards" hover />
+                  {/* Corps en révélation progressive : fiches CCU en mode « titre seul » au repos,
+                      extrait révélé au survol/focus, texte complet au clic (v2.6 K2 — comportement
+                      standard des cartes, l'ancien prop `hover` lot F est retiré). v2.6 (K3) :
+                      corps en Source Serif 4 (`face="serif"`) — voix éditoriale autoritaire,
+                      cohérente avec le display. Les <p> internes sont STRICTEMENT verbatim ;
+                      toujours dans le DOM. */}
+                  <RevealList sections={bioSections} idPrefix="about-bio" serif variant="cards" face="serif" />
 
                   {/* Exergue — reprise magazine d'une phrase forte DÉJÀ présente (paragraphe « Au-delà… »).
                       Reste VISIBLE (revue CEO V2.1). Seule duplication de texte tolérée sur About. */}
@@ -152,33 +155,22 @@ export default function About() {
         </Container>
       </Section>
 
-      {/* Parcours — v2.5 (I4) : deux PANNEAUX CV premium (Diplômes | Expériences), rangées
-          à hairlines or et colonne années (cf. Timeline.jsx). Côte à côte dès lg seulement
-          (à 640-1024 deux panneaux seraient trop étroits pour la colonne années), empilés
-          avant. Ordre exact conservé. */}
+      {/* Parcours — v2.6 (K1) : les deux panneaux CV symétriques (v2.5 I4) faisaient
+          « slide de soutenance » (retour Bens). UNE composition éditoriale asymétrique
+          (cf. Timeline.jsx) : années en manchette de marge, flux Diplômes PUIS
+          Expériences (ordre verbatim de chaque liste intact), et la mention jury
+          (chaîne INTOUCHABLE, au mot près) intégrée en LIGNE DE CLÔTURE du flux via la
+          prop `closing` — plus d'encadré ni de losange (v2.4 H6 retiré). Timeline anime
+          ses rangées en interne (pas de Reveal englobant, cf. v2.5.1 J2). */}
       <Section className="bg-sable py-16 lg:py-20">
         <Container>
-          {/* v2.5.1 (J2) : plus de Reveal englobant — les panneaux sont statiques et ce
-              sont leurs RANGÉES qui cascadent (Timeline anime en interne) ; un double
-              fade+translate parent/enfant brouillerait le mouvement. */}
-          <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
-            <div className="h-full"><Timeline title="Diplômes" items={diplomas} /></div>
-            <div className="h-full"><Timeline title="Expériences" items={experiences} /></div>
-          </div>
-          {/* v2.4 (H6) : la mention du jury (verbatim cliente INTOUCHABLE) n'est plus une
-              note de bas de page grise — encadré fin filet or, nœud or en losange (écho des
-              nœuds de timeline), phrase en Fraunces italique bordeaux. Alignée à gauche =
-              au pied de la colonne Diplômes. Sobre : aucun texte ajouté, ornements en
-              bordures/pseudo uniquement (textContent inchangé). */}
-          <Reveal>
-            <div className="relative mt-10 max-w-2xl rounded-card border border-or/45 bg-or/[0.07] px-5 py-4 sm:px-6">
-              <span
-                aria-hidden
-                className="absolute -left-[5px] top-1/2 h-2.5 w-2.5 -translate-y-1/2 rotate-45 bg-or shadow-[0_0_0_1px_rgb(var(--c-or-patine)/0.4)]"
-              />
-              <p className="font-display text-[1.0625rem] italic leading-relaxed text-bordeaux">Tous ses diplômes ont été obtenus avec la mention félicitations du jury.</p>
-            </div>
-          </Reveal>
+          <Timeline
+            flows={[
+              { label: 'Diplômes', items: diplomas },
+              { label: 'Expériences', items: experiences },
+            ]}
+            closing="Tous ses diplômes ont été obtenus avec la mention félicitations du jury."
+          />
         </Container>
       </Section>
 
