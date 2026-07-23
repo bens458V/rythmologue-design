@@ -12,10 +12,10 @@ export default function FloatingCall() {
       href={`tel:${tel}`}
       aria-label="Appeler le secrétariat"
       title={`Appeler le secrétariat · ${site.phones[0]}`}
-      className="group fixed bottom-24 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-prune text-craie shadow-accent transition-all duration-300 hover:-translate-y-0.5 hover:bg-prune-deep sm:bottom-6 sm:right-6 sm:h-16 sm:w-16"
+      className="group fixed bottom-24 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-action text-craie shadow-accent transition-all duration-300 hover:-translate-y-0.5 hover:bg-action-hover sm:bottom-6 sm:right-6 sm:h-16 sm:w-16"
     >
       {/* subtle pulse ring */}
-      <span className="absolute inset-0 rounded-full bg-prune/40 motion-safe:animate-ping" aria-hidden />
+      <span className="absolute inset-0 rounded-full bg-action/40 motion-safe:animate-ping" aria-hidden />
       <svg
         viewBox="0 0 24 24"
         fill="none"

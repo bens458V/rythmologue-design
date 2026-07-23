@@ -7,7 +7,7 @@ export default function StickyBookingBar() {
       <div className="flex items-stretch gap-2 p-3">
         <a
           href={`tel:${site.phones[0].replace(/\s/g, '')}`}
-          className="flex flex-1 items-center justify-center gap-2 rounded-card border border-bordeaux/25 py-3 text-sm font-semibold text-bordeaux"
+          className="flex flex-1 items-center justify-center gap-2 rounded-card border border-bordeaux/40 py-3 text-sm font-semibold text-bordeaux"
           aria-label="Appeler le secrétariat"
         >
           <span aria-hidden>☏</span> Appeler
@@ -16,7 +16,7 @@ export default function StickyBookingBar() {
           href={DOCTOLIB_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-[1.6] items-center justify-center rounded-card bg-bordeaux py-3 text-sm font-semibold text-craie"
+          className="flex flex-[1.6] items-center justify-center rounded-card bg-action py-3 text-sm font-semibold text-craie"
         >
           Prendre rendez-vous
         </a>

@@ -102,10 +102,10 @@ export default function YouTubeEmbed({ url = '', title = '', ratio = '16/9', cap
         className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-calm group-hover:scale-[1.03]"
       />
       {/* Voile bordeaux-noir bas — assoit le bouton et signe la palette. */}
-      <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#1e0a14]/70 via-transparent to-transparent" />
+      <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-encre-nuit/70 via-transparent to-transparent" />
       <span className="absolute inset-0 grid place-items-center">
         <span className="grid h-16 w-16 place-items-center rounded-full bg-bordeaux/90 shadow-btn ring-1 ring-or-clair/60 transition-all duration-300 group-hover:scale-105 group-hover:bg-bordeaux">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="#FFFDF9" aria-hidden>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="var(--color-craie)" aria-hidden>
             <path d="M8 5.5v13l11-6.5z" />
           </svg>
         </span>
@@ -137,7 +137,7 @@ export default function YouTubeEmbed({ url = '', title = '', ratio = '16/9', cap
         <div className="flex items-center gap-3 border-b border-or/25 px-4 py-3 sm:px-5">
           {/* /8 hors échelle d'opacité Tailwind (classe non générée) → syntaxe crochets. */}
           <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-bordeaux/[0.08] ring-1 ring-or/45">
-            <svg viewBox="0 0 24 24" width="9" height="9" fill="#7B1C42" aria-hidden>
+            <svg viewBox="0 0 24 24" width="9" height="9" fill="var(--color-bordeaux)" aria-hidden>
               <path d="M8 5.5v13l11-6.5z" />
             </svg>
           </span>
@@ -145,9 +145,9 @@ export default function YouTubeEmbed({ url = '', title = '', ratio = '16/9', cap
             <p className="truncate font-display text-[15px] leading-snug text-marine">{meta.title}</p>
             {/* Or profond #856520 (pas or-patine ≈3,9:1) : ≥4,5:1 AA sur le fond crème
                 #FBF5EA — c'est le ton déjà ciblé par la passe a11y or-texte actée (§6). */}
-            <p className="mt-0.5 truncate font-sans text-2xs font-medium uppercase tracking-eyebrow text-[#856520]">{meta.author}</p>
+            <p className="mt-0.5 truncate font-sans text-2xs font-medium uppercase tracking-eyebrow text-or-profond">{meta.author}</p>
           </div>
-          <span className="shrink-0 font-sans text-xs font-medium tabular-nums text-[#856520]">{meta.duration}</span>
+          <span className="shrink-0 font-sans text-xs font-medium tabular-nums text-or-profond">{meta.duration}</span>
         </div>
       )}
 

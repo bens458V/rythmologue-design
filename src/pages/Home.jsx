@@ -34,7 +34,7 @@ const HERO_CROP = {
 // Voile bordeaux dense à gauche → transparent à droite (texte blanc/or AAA), réf p2-immersif.
 const HERO_VEIL = {
   background:
-    'linear-gradient(100deg, rgba(36,7,20,.97) 0%, rgba(52,10,30,.92) 30%, rgba(70,16,42,.60) 52%, rgba(84,22,52,.20) 72%, rgba(84,22,52,0) 90%), linear-gradient(0deg, rgba(22,4,13,.55) 0%, transparent 42%), radial-gradient(52% 60% at 88% 8%, rgba(201,169,110,.14), transparent 62%)',
+    'linear-gradient(100deg, rgb(var(--c-veil-1)/.97) 0%, rgb(var(--c-veil-2)/.92) 30%, rgb(var(--c-veil-3)/.60) 52%, rgb(var(--c-veil-4)/.20) 72%, rgb(var(--c-veil-4)/0) 90%), linear-gradient(0deg, rgb(var(--c-veil-low)/.55) 0%, transparent 42%), radial-gradient(52% 60% at 88% 8%, rgb(var(--c-or)/.14), transparent 62%)',
 }
 
 // Barre 3 cellules — 'bordeaux' (bande sombre) OU 'ivoire' (ivoire bordé or). L'équipe tranche.
@@ -204,7 +204,7 @@ export default function Home() {
       />
 
       {/* ── A · HERO IMMERSIF (photo pleine page + voile bordeaux, texte blanc/or) ── */}
-      <Section className="grain relative isolate overflow-hidden bg-[#2a0816] text-craie">
+      <Section className="grain relative isolate overflow-hidden bg-hero-home text-craie">
         {/* Fond desktop : 3 couches, une seule source d'image */}
         <div className="absolute inset-0 z-0 hidden lg:block" aria-hidden>
           <img
@@ -254,11 +254,11 @@ export default function Home() {
               maskImage: 'linear-gradient(180deg,#000 58%,transparent 100%)',
             }}
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2a0816] via-transparent to-transparent" aria-hidden />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-hero-home via-transparent to-transparent" aria-hidden />
         </div>
 
         {/* Copie */}
-        <div className="relative z-10 flex items-center bg-gradient-to-b from-[#37152a] to-[#2a0816] lg:min-h-[88vh] lg:bg-none">
+        <div className="relative z-10 flex items-center bg-gradient-to-b from-hero-home2 to-hero-home lg:min-h-[88vh] lg:bg-none">
           <Container className="w-full py-12 lg:py-24">
             <div className="max-w-[600px] pt-2 lg:pt-8">
               <Reveal>
@@ -272,7 +272,7 @@ export default function Home() {
               </div>
               <Reveal delay={0.45}>
                 <div className="mt-6 max-w-[280px]">
-                  <ECGLine variant="resolved" height={44} strokeWidth={1.5} stroke="#E4C88E" />
+                  <ECGLine variant="resolved" height={44} strokeWidth={1.5} stroke="var(--color-or-clair)" />
                 </div>
               </Reveal>
               <Reveal delay={0.5}>
@@ -286,14 +286,14 @@ export default function Home() {
                     href={DOCTOLIB_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex w-full items-center justify-center gap-2 rounded-card bg-bordeaux-soft px-6 py-3.5 text-sm font-semibold text-craie shadow-btn transition-all duration-300 hover:-translate-y-0.5 hover:bg-bordeaux hover:shadow-btn-hover sm:w-auto"
+                    className="group inline-flex w-full items-center justify-center gap-2 rounded-card bg-action px-6 py-3.5 text-sm font-semibold text-craie shadow-btn transition-all duration-300 hover:-translate-y-0.5 hover:bg-action-hover hover:shadow-btn-hover sm:w-auto"
                   >
                     Prendre rendez-vous
                     <span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden>→</span>
                   </a>
                   <a
                     href="#approche"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-card border border-craie/40 px-6 py-3.5 text-sm font-semibold text-craie transition-colors hover:border-or-clair hover:text-or-clair sm:w-auto"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-card border border-craie/45 px-6 py-3.5 text-sm font-semibold text-craie transition-all duration-300 ease-calm hover:border-craie hover:bg-craie hover:text-bordeaux sm:w-auto"
                   >
                     Découvrir mon approche
                   </a>
@@ -304,7 +304,7 @@ export default function Home() {
         </div>
 
         {/* Bandeau chiffres — sur le voile, bas du hero (fond renforcé + contraste lisible) */}
-        <div className="relative z-10 border-t border-or/25 bg-[#1a0410]/55 backdrop-blur-sm">
+        <div className="relative z-10 border-t border-or/25 bg-hero-g1/55 backdrop-blur-sm">
           <Container className="grid gap-x-6 gap-y-2 py-4 sm:grid-cols-3">
             {heroStats.map((s) => (
               <p key={s} className="flex items-start gap-2 font-sans font-medium text-[13px] uppercase tracking-[0.08em] leading-snug text-craie/95">
@@ -362,8 +362,8 @@ export default function Home() {
             {/* Panneau signature « tracé vivant » — ECG animé, desktop uniquement (allège le mobile) */}
             <Reveal delay={0.1} className="hidden h-full lg:block">
               <div className="grain grain-dark relative flex h-full min-h-[300px] items-center justify-center overflow-hidden rounded-xl2 bg-gradient-to-br from-encre to-encre-nuit p-10">
-                <ECGLine variant="calm" height={200} strokeWidth={1} stroke="#E4C88E" className="absolute inset-x-8 top-1/2 -translate-y-1/2 opacity-[0.12]" />
-                <ECGLine variant="resolved" height={120} strokeWidth={1.5} stroke="#E4C88E" loop className="relative z-10 w-full" />
+                <ECGLine variant="calm" height={200} strokeWidth={1} stroke="var(--color-or-clair)" className="absolute inset-x-8 top-1/2 -translate-y-1/2 opacity-[0.12]" />
+                <ECGLine variant="resolved" height={120} strokeWidth={1.5} stroke="var(--color-or-clair)" loop className="relative z-10 w-full" />
               </div>
             </Reveal>
           </div>
@@ -424,7 +424,7 @@ export default function Home() {
           <div className="mt-12 grid gap-px overflow-hidden rounded-xl2 border border-craie/10 bg-craie/10 md:grid-cols-3">
             {treatmentBlocks.map((b, i) => (
               <Reveal key={b.title} delay={i * 0.1}>
-                <Link to={b.href} className="flex h-full flex-col bg-gradient-to-b from-encre to-encre-nuit p-7 transition-colors hover:from-[#3a1524] hover:to-[#25101a]">
+                <Link to={b.href} className="flex h-full flex-col bg-gradient-to-b from-encre to-encre-nuit p-7 transition-colors hover:from-encre-lift hover:to-encre-lift2">
                   <span className="font-display text-sm font-semibold text-or-clair">{b.n}</span>
                   <h3 className="mt-3 font-display text-2xl text-craie">{b.title}</h3>
                   <p className="mt-3 flex-1 text-sm text-craie/70">{b.desc}</p>
@@ -522,7 +522,7 @@ export default function Home() {
                   </p>
                   <Link
                     to="/cardio-check-up"
-                    className="group mt-6 inline-flex items-center justify-center gap-2 rounded-card border border-or/40 px-6 py-3.5 text-sm font-semibold text-craie transition-colors hover:border-or-clair hover:text-or-clair"
+                    className="group mt-6 inline-flex items-center justify-center gap-2 rounded-card border border-craie/45 px-6 py-3.5 text-sm font-semibold text-craie transition-all duration-300 ease-calm hover:border-craie hover:bg-craie hover:text-bordeaux"
                   >
                     Découvrir Cardio Check-Up
                     <span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden>→</span>
@@ -579,7 +579,7 @@ export default function Home() {
               >
                 Prendre rendez-vous →
               </a>
-              <a href={`tel:${site.phones[0].replace(/\s/g, '')}`} className="text-lg font-semibold text-craie/90 hover:text-craie">
+              <a href={`tel:${site.phones[0].replace(/\s/g, '')}`} className="w-full rounded-card border border-craie/45 px-7 py-4 text-base font-semibold text-craie transition-all duration-300 ease-calm hover:border-craie hover:bg-craie hover:text-bordeaux sm:w-auto">
                 {site.phones[0]}
               </a>
             </div>

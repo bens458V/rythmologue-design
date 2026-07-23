@@ -68,17 +68,17 @@ export default function EcgSignature({ className = '', height = 110, strokeWidth
         {/* Fondu d'extrémités + intensité or par phase (objectBoundingBox : les offsets
             suivent la largeur réelle du path, cf. RESOLVED_PHASES). */}
         <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#C9A96E" stopOpacity="0" />
-          <stop offset="0.05" stopColor="#C9A96E" stopOpacity="0.9" />
-          <stop offset={fibStart - 0.02} stopColor="#C9A96E" stopOpacity="0.9" />
-          <stop offset={fibStart + 0.04} stopColor="#A8894F" stopOpacity="0.68" />
-          <stop offset={fibEnd - 0.05} stopColor="#A8894F" stopOpacity="0.68" />
-          <stop offset={fibEnd + 0.02} stopColor="#E4C88E" stopOpacity="1" />
-          <stop offset="0.95" stopColor="#F0DCAB" stopOpacity="1" />
-          <stop offset="1" stopColor="#F0DCAB" stopOpacity="0" />
+          <stop offset="0" stopColor="var(--color-or)" stopOpacity="0" />
+          <stop offset="0.05" stopColor="var(--color-or)" stopOpacity="0.9" />
+          <stop offset={fibStart - 0.02} stopColor="var(--color-or)" stopOpacity="0.9" />
+          <stop offset={fibStart + 0.04} stopColor="rgb(var(--c-or-dim))" stopOpacity="0.68" />
+          <stop offset={fibEnd - 0.05} stopColor="rgb(var(--c-or-dim))" stopOpacity="0.68" />
+          <stop offset={fibEnd + 0.02} stopColor="var(--color-or-clair)" stopOpacity="1" />
+          <stop offset="0.95" stopColor="rgb(var(--c-or-bright))" stopOpacity="1" />
+          <stop offset="1" stopColor="rgb(var(--c-or-bright))" stopOpacity="0" />
         </linearGradient>
       </defs>
-      <line x1="0" y1={BASE} x2={W} y2={BASE} stroke="#E4C88E" strokeOpacity="0.1" />
+      <line x1="0" y1={BASE} x2={W} y2={BASE} stroke="var(--color-or-clair)" strokeOpacity="0.1" />
       <path
         ref={pathRef}
         d={d}

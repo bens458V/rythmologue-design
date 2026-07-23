@@ -11,8 +11,8 @@ export default function EcgRail({ sticky = true, className = '' }) {
       <div
         className={`grain grain-dark flex min-h-[340px] items-center justify-center overflow-hidden rounded-xl2 bg-gradient-to-br from-encre to-encre-nuit p-8 ${sticky ? 'sticky top-28' : 'h-full'}`}
       >
-        <ECGLine variant="calm" height={220} strokeWidth={1} stroke="#E4C88E" className="absolute inset-x-6 top-1/2 -translate-y-1/2 opacity-[0.12]" />
-        <ECGLine variant="resolved" height={130} strokeWidth={1.5} stroke="#E4C88E" loop className="relative z-10 w-full" />
+        <ECGLine variant="calm" height={220} strokeWidth={1} stroke="var(--color-or-clair)" className="absolute inset-x-6 top-1/2 -translate-y-1/2 opacity-[0.12]" />
+        <ECGLine variant="resolved" height={130} strokeWidth={1.5} stroke="var(--color-or-clair)" loop className="relative z-10 w-full" />
       </div>
     </div>
   )

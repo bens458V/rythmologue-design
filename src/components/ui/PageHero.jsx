@@ -16,9 +16,9 @@ export default function PageHero({ crumbs = [], eyebrow, title, answer, variant 
         className="absolute inset-0 -z-20"
         style={{
           background:
-            'radial-gradient(120% 90% at 88% -20%, rgba(158,51,88,0.45), transparent 58%),' +
-            'radial-gradient(90% 60% at 0% 118%, rgba(201,169,110,0.12), transparent 55%),' +
-            'linear-gradient(180deg,#1a0410 0%,#230816 42%,#2c0f1e 70%,#431325 100%)',
+            'radial-gradient(120% 90% at 88% -20%, rgb(var(--c-bordeaux-glow)/0.45), transparent 58%),' +
+            'radial-gradient(90% 60% at 0% 118%, rgb(var(--c-or)/0.12), transparent 55%),' +
+            'linear-gradient(180deg,rgb(var(--c-hero-g1)) 0%,rgb(var(--c-hero-g2)) 42%,rgb(var(--c-hero-g3)) 70%,rgb(var(--c-hero-g4)) 100%)',
         }}
       />
       {/* Grain fin anti-banding sur le dégradé sombre */}
@@ -30,13 +30,13 @@ export default function PageHero({ crumbs = [], eyebrow, title, answer, variant 
         variant={variant}
         height={64}
         strokeWidth={2}
-        stroke="#E4C88E"
+        stroke="var(--color-or-clair)"
         className="pointer-events-none absolute inset-x-0 bottom-6 -z-10 opacity-[0.6] sm:bottom-8"
       />
       {/* Fondu bas vers l'ivoire chaud (v2.2) — soude le hero aux nouvelles sections beiges. */}
       <div
         aria-hidden
-        className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent via-[#431325]/40 to-ivoire sm:h-28"
+        className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent via-hero-g4/40 to-ivoire sm:h-28"
       />
 
       <Container>

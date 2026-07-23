@@ -97,7 +97,7 @@ export default function About() {
             {/* Div positionné (left+right) : ECGLine porte width="100%" — le poser
                 directement en inset-x-8 serait sur-contraint et déborderait à droite. */}
             <div className="pointer-events-none absolute inset-x-8 bottom-4 text-or-patine opacity-[0.09]">
-              <ECGLine variant="calm" height={72} strokeWidth={1} stroke="#9A7526" />
+              <ECGLine variant="calm" height={72} strokeWidth={1} stroke="var(--color-or-patine)" />
             </div>
             <span aria-hidden className="pointer-events-none absolute bottom-4 right-4 h-7 w-7 border-b border-r border-or/45" />
             <div className="grid gap-9 lg:grid-cols-[0.82fr_1.18fr] lg:items-start lg:gap-12">
@@ -152,12 +152,15 @@ export default function About() {
         </Container>
       </Section>
 
-      {/* Parcours — deux frises (Diplômes | Expériences), empilées en mobile. Ordre exact conservé. */}
+      {/* Parcours — v2.5 (I4) : deux PANNEAUX CV premium (Diplômes | Expériences), rangées
+          à hairlines or et colonne années (cf. Timeline.jsx). Côte à côte dès lg seulement
+          (à 640-1024 deux panneaux seraient trop étroits pour la colonne années), empilés
+          avant. Ordre exact conservé. */}
       <Section className="bg-sable py-16 lg:py-20">
         <Container>
-          <div className="grid gap-10 sm:grid-cols-2 lg:gap-16">
-            <Reveal><Timeline title="Diplômes" items={diplomas} /></Reveal>
-            <Reveal delay={0.1}><Timeline title="Expériences" items={experiences} /></Reveal>
+          <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
+            <Reveal className="h-full"><Timeline title="Diplômes" items={diplomas} /></Reveal>
+            <Reveal delay={0.1} className="h-full"><Timeline title="Expériences" items={experiences} /></Reveal>
           </div>
           {/* v2.4 (H6) : la mention du jury (verbatim cliente INTOUCHABLE) n'est plus une
               note de bas de page grise — encadré fin filet or, nœud or en losange (écho des
@@ -168,7 +171,7 @@ export default function About() {
             <div className="relative mt-10 max-w-2xl rounded-card border border-or/45 bg-or/[0.07] px-5 py-4 sm:px-6">
               <span
                 aria-hidden
-                className="absolute -left-[5px] top-1/2 h-2.5 w-2.5 -translate-y-1/2 rotate-45 bg-or shadow-[0_0_0_1px_rgba(154,117,38,0.4)]"
+                className="absolute -left-[5px] top-1/2 h-2.5 w-2.5 -translate-y-1/2 rotate-45 bg-or shadow-[0_0_0_1px_rgb(var(--c-or-patine)/0.4)]"
               />
               <p className="font-display text-[1.0625rem] italic leading-relaxed text-bordeaux">Tous ses diplômes ont été obtenus avec la mention félicitations du jury.</p>
             </div>

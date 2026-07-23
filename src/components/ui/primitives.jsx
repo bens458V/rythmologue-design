@@ -23,15 +23,27 @@ export function Eyebrow({ children, num, center = false }) {
   )
 }
 
-/** Primary CTA — ink fill with a signal glow on hover. Never coral (coral = risk). */
+/** Primary CTA — ink fill with a signal glow on hover. Never coral (coral = risk).
+ *  Hiérarchie v2.5 (I1+I3) : sur fond CLAIR → primaire = `primary` (action plein),
+ *  secondaire = `ghost` (outline bordeaux) · sur fond SOMBRE → primaire = `invert`
+ *  (craie plein), secondaire = `outline` (outline blanc, langage du bouton
+ *  « Découvrir mon approche » du hero home, aimé par Maneesh). */
 export function Button({ to, href, children, variant = 'primary', className = '', ...rest }) {
   const base =
     'group inline-flex items-center justify-center gap-2 rounded-card px-6 py-3.5 text-sm font-semibold tracking-tight transition-all duration-300 ease-calm focus-visible:outline-2'
   const styles = {
+    // v2.5 (I1) : les CTA pleins passent au bordeaux d'ACTION lumineux (token `action`
+    // centralisé — feedback Maneesh « it looks pale ») ; hover encore plus lumineux.
     primary:
-      'bg-prune text-craie shadow-accent hover:bg-prune-deep hover:-translate-y-0.5',
-    signal: 'bg-prune text-craie hover:bg-prune-deep hover:shadow-accent hover:-translate-y-0.5',
-    ghost: 'border border-current/25 text-current hover:border-prune hover:text-prune',
+      'bg-action text-craie shadow-accent hover:bg-action-hover hover:-translate-y-0.5',
+    signal: 'bg-action text-craie hover:bg-action-hover hover:shadow-accent hover:-translate-y-0.5',
+    // v2.5 (I3) : CTA secondaire sur fond CLAIR — outline fin bordeaux, hover rempli.
+    ghost:
+      'border border-bordeaux/40 bg-transparent text-bordeaux hover:border-bordeaux hover:bg-bordeaux hover:text-craie',
+    // v2.5 (I3) : CTA secondaire sur fond SOMBRE — outline fin blanc, fond transparent,
+    // hover REMPLI craie (décliné du bouton blanc du hero home).
+    outline:
+      'border border-craie/45 bg-transparent text-craie hover:border-craie hover:bg-craie hover:text-bordeaux',
     // Fond ivoire, texte bordeaux — CTA principal posé sur une bande sombre.
     invert: 'bg-craie text-bordeaux shadow-lift hover:-translate-y-0.5 hover:bg-craie-soft',
   }

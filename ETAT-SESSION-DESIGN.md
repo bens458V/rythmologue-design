@@ -1,7 +1,28 @@
 # État session — Refonte design site Dr Amraoui (rythmologue.fr)
 
 > **Document de reprise autonome.** Une session neuve doit pouvoir continuer à
-> partir de ce seul fichier, sans autre contexte. Dernière mise à jour : 2026-07-23 (V2.4).
+> partir de ce seul fichier, sans autre contexte. Dernière mise à jour : 2026-07-23 (V2.5).
+>
+> **⚑⚑⚑⚑⚑⚑⚑⚑ Session V2.5 « feedback Maneesh + Palette B » 2026-07-23 — voir §18.**
+> **ÉTAT : FAIT + VÉRIFIÉ, COMMIT LOCAL UNIQUE sur la branche NEUVE `bens/polish-v2.5`
+> (créée depuis `7a3f42c` = v2.4 ; `bens/polish-v2.2` reste INTACTE au commit près — le
+> Shareable Link du groupe pointe dessus). AUCUN deploy, AUCUN push.** Feedback Slack
+> Maneesh sur la preview v2.4 + demande Bens (palette alternative). ⚠️ Le point Maneesh
+> « structurally still a lot of visible content » est GELÉ par lui-même (« lets wait for
+> doc's input ») — PAS touché, à ne pas traiter tant que la Dr n'a pas donné son retour.
+> Livré = **I1** bordeaux d'ACTION lumineux centralisé (token `action` #A32456, hover
+> #B73468 — tous les CTA pleins : nav, hero, StickyBookingBar, Button, FloatingCall,
+> drawer, Contact) · **I2** display **Source Serif 4** remplace Fraunces (autoritaire ;
+> écartées : Newsreader, STIX Two Text, Libre Caslon Text) · **I3** langage « bouton
+> outline » systématisé (secondaire blanc sur sombre hover rempli + `ghost` bordeaux sur
+> clair ; variantes Button `outline`/`ghost`) · **I4** Diplômes & Expériences refondus en
+> 2 PANNEAUX CV premium (rangées hairlines or + colonne années ; mention jury v2.4
+> intacte) · **I5** couleurs 100 % centralisées en variables CSS (canaux `--c-*`) +
+> **Palette B « Forêt & Or » commutable à chaud via `?palette=b`** (proposition — la
+> Palette A bordeaux RESTE le défaut).
+> **Verbatim : delta textContent = ZÉRO (17 routes)**, gelés byte-identiques, smoke
+> 51/51, scrollWidth=390 ×17, dropdowns/façades/stickies/accordéons OK, AA calculés.
+> Captures : `_captures-v25/` (séries A vs B home/FA/About 390/768/1440).
 >
 > **⚑⚑⚑⚑⚑⚑⚑ Session V2.4 « encadrements premium » 2026-07-23 (retour Bens après
 > validation v2.3 sur localhost : « les CADRES sont le problème — bords gris tech
@@ -1428,3 +1449,131 @@ revue) (+ ce doc). Gelés inchangés. Aucun nouveau composant, aucune dépendanc
 - Dette or-patine texte (§6/§9) : les nouveaux small-caps (chaîne/durée lecteur)
   suivront la même correction globale le moment venu.
 - Points groupe §9 inchangés ; vidéo tierce `XusqaX3z1U8` (article) au dégel de content.js.
+
+## 18. Session V2.5 « feedback Maneesh + Palette B » (2026-07-23)
+
+**Run 100 % LOCAL** (zéro `vercel`, zéro `git push`). **Branche NEUVE `bens/polish-v2.5`**
+créée depuis `7a3f42c` (v2.4) — **`bens/polish-v2.2` INTACTE au commit près** (le
+Shareable Link du groupe pointe dessus, la Dr peut l'ouvrir à tout moment). UN commit.
+Entrées : feedback Slack de Maneesh sur la preview v2.4 (verbatim ci-dessous) + demande
+Bens d'une palette alternative prête à proposer.
+
+**⚠️ POINT GELÉ (ne pas traiter sans retour de la Dr)** : Maneesh a aussi écrit
+« structurally still a lot of visible content » puis « lets wait for doc's input » →
+ce point est EXPLICITEMENT en attente du retour de la Dr. Interdiction d'y toucher.
+
+### I1 — CTA « rdv » plus lumineux (« this "rdv" button, please make it a bit brighter, it looks pale »)
+Diagnostic : le CTA hero était `bg-bordeaux-soft` **#A85875** (rosé DÉSATURÉ = le
+« pale ») et la nav en bordeaux dominant #7B1C42 (sombre). Livré : **token `action`
+centralisé** (tailwind `action`/`action-hover` → canaux `--c-action`/`--c-action-hover`) :
+- **`#A32456`** (bordeaux framboise, nettement plus lumineux/saturé, blanc **7,0:1**) ·
+  hover **`#B73468`** (encore plus lumineux, blanc **5,6:1** — AA partout).
+- Appliqué à TOUS les CTA primaires pleins : Navbar (2 CTA), hero home, StickyBookingBar,
+  MobileDrawer, FloatingCall (+ ping), `Button` variantes `primary`/`signal`, Contact
+  (orpheline). Un seul canal à changer pour tout re-régler. Le liseré d'onglet actif nav
+  reste bordeaux dominant (accent, pas un CTA).
+
+### I2 — Serif display autoritaire (« too "bookish" and cute. but the site has to be authoritative »)
+**Source Serif 4** remplace Fraunces PARTOUT (token `font-display` + `.exergue` en
+globals.css + chargement index.html, axes `ital,opsz,wght 0,8..60,400..600 ; 1,…400..600`
+= graisses/italiques réellement utilisées : semibold titres/années, medium, italiques
+exergue/jury/accent hero). **Évaluation sur rendu réel** (script `eval-font.mjs` :
+injection Google Fonts + override à chaud, captures hero home 390 / About 1440) :
+- **Retenue — Source Serif 4** : transitionnelle institutionnelle (voix « presse/
+  institution médicale »), titres fermes, italique élégante mais retenue.
+- Écartées : **Newsreader** (délicate aux corps intermédiaires, italique calligraphique →
+  même reproche « cute », voix magazine littéraire) · **STIX Two Text** (voix Times/
+  article scientifique, générique, italique banale) · **Libre Caslon Text** (sur pièces :
+  400/700 seulement — pas de 500/600 utilisés — et Caslon = la voix « livre » qu'on quitte).
+- Vérifs chasse : nav 5 items **sans wrap ni chevauchement à 1024/1152/1280/1440**
+  (mesures logo/nav/CTA), heros mobiles sans débordement (scrollWidth=390 ×17),
+  letter-spacing global -0.02em conservé (rendu vérifié).
+
+### I3 — Langage « bouton outline » décliné (« I like the last white "rdv" button on the homepage »)
+Le bouton aimé = outline blanc du hero home. Systématisé en **CTA secondaire** :
+- **Sur sombre** : outline fin `border-craie/45`, fond transparent, **hover REMPLI craie**
+  (texte bordeaux/dominante — 9,9:1 A · 10,7:1 B). Appliqué : hero home « Découvrir mon
+  approche » (hover or→rempli), bande CCU sombre « Découvrir Cardio Check-Up » (était
+  outline or), CTA final home (le tél. devient bouton outline à côté du primaire craie).
+- **Sur clair** : variante `ghost` redéfinie = outline bordeaux, hover rempli bordeaux ;
+  StickyBookingBar « Appeler » aligné (`border-bordeaux/40`).
+- **Hiérarchie systématique** : clair → `primary` (action plein) + `ghost` (outline) ·
+  sombre → `invert` (craie plein) + `outline` (blanc). Variantes disponibles dans
+  `primitives.jsx` (`Button`). Heros internes (PageHero) : AUCUN CTA n'y existe → rien à
+  décliner (constaté, pas oublié). InlineCTA garde son unique primaire `invert`.
+
+### I4 — Diplômes & Expériences repensés (« the diplome et experience section we can rethink »)
+La frise verticale fil+nœuds (Timeline v2.1) devient **2 PANNEAUX CV PREMIUM**
+(`Timeline.jsx` réécrit, même API/usage About) : carte `frame-premium` + ombre chaude,
+rangées **année | intitulé | institution** séparées par des **hairlines `divide-or/25`**,
+**colonne années alignée** (6,75 rem, display semibold bordeaux/dominante) ≥ sm, année
+au-dessus de l'intitulé en mobile ; coin or bas-droit (écho SectionNav). Côte à côte
+dès **lg** seulement (avant : trop étroit pour la colonne années), empilés sinon.
+Choix vs autres pistes : grille de cartes = 11 tuiles fragmentées ; frise horizontale
+scrollable = contenu caché + ordre chronologique illisible. **Ordre verbatim conservé**
+(mêmes nœuds texte, même ordre DOM), **mention jury v2.4 INTACTE** (plaque filet or +
+losange + italique), vérifié 1440/390 en A ET B.
+
+### I5 — Centralisation couleurs + Palette B « Forêt & Or » commutable
+**a) Centralisation (prérequis)** : TOUTE la couleur vit en canaux CSS « R G B »
+`--c-*` dans `globals.css` (:root) ; `tailwind.config.js` consomme via
+`rgb(var(--c-*) / <alpha-value>)` (opacités `/25`, `/[0.08]` intactes), **ombres
+comprises** (`--c-shadow-cool/warm`). Zéro hex en dur restant dans les composants
+(SVG → `var(--color-*)` ou `rgb(var(--c-*))`, heros/voiles → canaux `--c-hero-*`/
+`--c-veil-*`, arbitraires Tailwind → tokens `hero-*`, `encre-lift*`, `creme`,
+`or-profond`…). Rendu Palette A vérifié IDENTIQUE après refactor (styles calculés).
+**Nouveaux tokens tailwind** : `action`, `creme`, `or-profond`, `hero.g1-g4/home/home2`,
+`encre.lift/lift2`.
+**b) Palette B** (bloc `html[data-palette='b']` dans globals.css) : **vert forêt profond
++ or** — dominante #1E4438 (deep #122E26), action #266353/hover #2F7A66, bandes sombres
+forêt-noir #12241E/#0B1915, titres #14382E, heros/voiles déclinés forêt, ombres teintées
+forêt. **FAMILLE OR INCHANGÉE** (signature conservée : filets, ECG, frame-premium
+identiques). Fonds ivoire/crème INCHANGÉS. Écartées sur rendu réel : marine+laiton
+(bascule tout l'or en laiton froid = rupture de signature ; famille navy déjà écartée
+par décision CEO pour A) · ardoise+cuivre (voix corporate tech). **AA Palette B** :
+blanc/action 6,9:1 · hover 5,1:1 · titres/ivoire 11,7:1 · craie/encre 15,9:1 ·
+or-clair/hero 10,4:1 · la dette or-patine ≈3,9:1 reste IDENTIQUE à A (passe a11y §6
+à faire d'un coup, valable pour les deux palettes).
+**c) Bascule (pour le screen record)** :
+1. `npm run build && npx vite preview --port 5180 --strictPort --host 127.0.0.1`
+   (ou `npm run dev` → http://localhost:5173).
+2. Ouvrir **n'importe quelle URL avec `?palette=b`** (ex. `http://localhost:5173/?palette=b`)
+   → Palette B s'active et **PERSISTE** (localStorage) sur toute la navigation, même sans
+   le paramètre. Retour : **`?palette=a`**. Zéro UI, zéro flash (script inline dans
+   `index.html` AVANT la feuille de styles). Vérifié en session réelle (activation,
+   persistance après navigation, retour A).
+
+### Vérifications V2.5 (toutes vertes, 2026-07-23)
+- **Verbatim : dumps `textContent` 17 routes (390) avant/après → diff VIDE partout**
+  (NBSP normalisés) — run 100 % stylistique.
+- **Gelés byte-identiques** (diff vs 7a3f42c VIDE sur App.jsx/site.js/content.js/
+  Seo.jsx/vercel.json). Aucune commande vercel/push (garde-fou respecté).
+- **Smoke 51/51** (17 routes × 390/768/1440) : 0 erreur console, tout replié au load.
+- **Overflow** : scrollWidth=390 sur les **17 routes** (nouvelle fonte comprise).
+- **Nav** : 5 items sans wrap/chevauchement à 1024/1152/1280/1440 (mesuré).
+- **Interactions** : dropdowns souris+clavier+Esc 1024/1280/1440 (`dropdown-v23.mjs`,
+  événements réels) · façades vidéo 0→1 iframe (holter/FA/hub) · LeadCard ablation
+  aria false→true→false, panneau 63→221 px · carte FA 60→208 px · EcgSignature dessine
+  (1948→633) · stickies FA sommaire + About portrait épinglés à 112 · **hover outline
+  I3 vérifié en événement réel** (rempli craie, texte bordeaux en A / forêt en B).
+- **AA** (calculés, `contrast.mjs`) : action 7,0/5,6 (A) · 6,9/5,1 (B) · cf. I5b.
+- **Captures `_captures-v25/`** (non suivi) : séries **A vs B** home hero + FA + About
+  (390/768/1440), parcours I4 (1440/390 × A/B), home 390 pleine page, BEFORE-*
+  (Fraunces, CTA v2.4) et EVAL-* (candidates fontes + palettes écartées).
+
+### Fichiers V2.5
+Modifiés (18, styles/chrome uniquement) : `globals.css` (canaux + palette B + frame/halos
+var-isés), `tailwind.config.js` (tokens → canaux, action, ombres), `index.html` (fonte +
+script palette), `primitives.jsx` (Button action + outline/ghost), `Navbar.jsx`,
+`StickyBookingBar.jsx`, `MobileDrawer.jsx`, `FloatingCall.jsx`, `Footer.jsx`,
+`EcgSignature.jsx`, `EcgRail.jsx`, `PageHero.jsx`, `Stepper.jsx`, `YouTubeEmbed.jsx`,
+`Timeline.jsx` (réécrit — panneaux CV), `Home.jsx`, `About.jsx`, `Contact.jsx`
+(+ ce doc). Gelés inchangés. Aucun nouveau composant, aucune dépendance.
+
+### Restant après V2.5
+- Validation Bens sur localhost (screen record A puis B : `?palette=b` / `?palette=a`).
+- Décision équipe/Dr sur la Palette B (proposition — A reste le défaut acté).
+- Point Maneesh « visible content » GELÉ en attente du retour de la Dr.
+- Dette or-patine texte (§6/§9) inchangée, valable pour A et B (un seul canal à corriger
+  par palette désormais : `--c-or-patine`).
+- Points groupe §9 inchangés.

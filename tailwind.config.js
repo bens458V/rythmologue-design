@@ -1,4 +1,11 @@
 /** @type {import('tailwindcss').Config} */
+
+// v2.5 (I5) — les tokens couleur pointent sur les canaux CSS « R G B » définis dans
+// globals.css (:root = Palette A « Héritage Bordeaux », html[data-palette="b"] = Palette B
+// proposée). `<alpha-value>` préserve les modificateurs d'opacité (/25, /[0.08]).
+// ⚠️ Rappel v2.4 : opacité Tailwind = multiples de 5, sinon syntaxe crochets [0.xx].
+const v = (ch) => `rgb(var(${ch}) / <alpha-value>)`
+
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
@@ -7,31 +14,41 @@ export default {
         // ═══ PALETTE 1 — HÉRITAGE BORDEAUX (actée équipe · réf maquettes/iteration8-palettes/p1-bordeaux) ═══
         // RÈGLE : fond ivoire · bordeaux dominant (surfaces + action) · or en accent.
         // Marine / navy = TEXTE UNIQUEMENT (titres, bouton fantôme). AUCUN aplat bleu (décision CEO).
-        bordeaux: { DEFAULT: '#7B1C42', deep: '#5C1030', soft: '#A85875', glow: '#9E3358' }, // dominant + action
-        or: { DEFAULT: '#C9A96E', patine: '#9A7526', clair: '#E4C88E', soft: '#E2D2B0' }, // patine (#9A7526)=AA texte sur ivoire · clair (#E4C88E)=texte or sur fond sombre
-        craie: { DEFAULT: '#FFFDF9', soft: '#FAF7F2', pure: '#FFFFFF' },   // ivoire — cartes & texte sur sombre
+        bordeaux: { DEFAULT: v('--c-bordeaux'), deep: v('--c-bordeaux-deep'), soft: v('--c-bordeaux-soft'), glow: v('--c-bordeaux-glow') }, // dominant (surfaces)
+        // v2.5 (I1) — couleur d'ACTION centralisée : TOUS les CTA primaires pleins
+        // (nav, hero, StickyBookingBar, Button primary/signal, FloatingCall, drawer).
+        action: { DEFAULT: v('--c-action'), hover: v('--c-action-hover') },
+        or: { DEFAULT: v('--c-or'), patine: v('--c-or-patine'), profond: v('--c-or-profond'), clair: v('--c-or-clair'), soft: v('--c-or-soft') }, // patine=AA texte sur ivoire · profond=AA sur crème · clair=texte or sur sombre
+        craie: { DEFAULT: v('--c-craie'), soft: v('--c-craie-soft'), pure: v('--c-craie-pure') },   // ivoire — cartes & texte sur sombre
         // Fonds de SECTION chauds (polish v2.2) : 2 nuances de crème alternées pour rythmer
         // la lecture verticale — les cartes claires (craie-pure) se détachent sur fond chaud.
-        ivoire: { DEFAULT: '#FAF4E9' },                                    // crème claire — fond de section
-        sable: { DEFAULT: '#F2E9D8' },                                     // crème soutenue — fond de section alterné
-        encre: { DEFAULT: '#2B0F1D', nuit: '#1E0A14' },                    // bandes sombres = bordeaux-noir (JAMAIS navy)
-        marine: { DEFAULT: '#0E2F47', soft: '#2B5672', deep: '#0E2F47' },  // navy — TEXTE seul (titres, ghost)
-        ardoise: { DEFAULT: '#1D272F', soft: '#3A444E' },                  // corps de texte (foncé)
-        brume: { DEFAULT: '#5A6570', light: '#8A94A0' },                   // légendes / texte secondaire
-        petrole: { DEFAULT: '#7B1C42', glow: '#9E3358' },                  // trait ECG → bordeaux (réf p1)
+        ivoire: { DEFAULT: v('--c-ivoire') },                                    // crème claire — fond de section
+        sable: { DEFAULT: v('--c-sable') },                                      // crème soutenue — fond de section alterné
+        creme: { DEFAULT: v('--c-creme') },                                      // fond carte lecteur (v2.4 H2)
+        encre: { DEFAULT: v('--c-encre'), nuit: v('--c-nuit'), lift: v('--c-encre-lift'), lift2: v('--c-encre-lift2') }, // bandes sombres = bordeaux-noir (JAMAIS navy)
+        marine: { DEFAULT: v('--c-navy'), soft: v('--c-navy-soft'), deep: v('--c-navy') },  // navy — TEXTE seul (titres, ghost)
+        ardoise: { DEFAULT: v('--c-ardoise'), soft: v('--c-ardoise-soft') },     // corps de texte (foncé)
+        brume: { DEFAULT: v('--c-brume'), light: v('--c-brume-light') },         // légendes / texte secondaire
+        petrole: { DEFAULT: v('--c-bordeaux'), glow: v('--c-bordeaux-glow') },   // trait ECG → bordeaux (réf p1)
+        // Heros sombres (PageHero + hero home) — centralisés pour la Palette B (I5).
+        hero: { g1: v('--c-hero-g1'), g2: v('--c-hero-g2'), g3: v('--c-hero-g3'), g4: v('--c-hero-g4'), home: v('--c-hero-home'), home2: v('--c-hero-home2') },
 
         // ── Alias legacy → remappés pour que les 12 pages se re-skinnent seules (aucune chaîne touchée).
-        signal: { DEFAULT: '#7B1C42', deep: '#5C1030', soft: '#A85875', glow: '#9E3358' }, // action → bordeaux
-        prune: { DEFAULT: '#7B1C42', deep: '#5C1030', soft: '#A85875' },                    // → bordeaux
-        alert: { DEFAULT: '#7B1C42', soft: '#E7C6D3' },                                     // callouts → bordeaux
-        ink: { DEFAULT: '#0E2F47', soft: '#2B5672', mute: '#3A444E' },   // → navy (titres, TEXTE)
-        paper: { DEFAULT: '#FFFDF9', warm: '#FAF7F2', pure: '#FFFFFF' }, // → ivoire
-        gold: { DEFAULT: '#C9A96E', patine: '#9A7526', clair: '#E4C88E', soft: '#E2D2B0' }, // → or
-        slate: { DEFAULT: '#5A6570', light: '#8A94A0' },                 // → brume
+        signal: { DEFAULT: v('--c-bordeaux'), deep: v('--c-bordeaux-deep'), soft: v('--c-bordeaux-soft'), glow: v('--c-bordeaux-glow') }, // action → bordeaux
+        prune: { DEFAULT: v('--c-bordeaux'), deep: v('--c-bordeaux-deep'), soft: v('--c-bordeaux-soft') },                    // → bordeaux
+        alert: { DEFAULT: v('--c-bordeaux'), soft: '#E7C6D3' },                                     // callouts → bordeaux
+        ink: { DEFAULT: v('--c-navy'), soft: v('--c-navy-soft'), mute: v('--c-ardoise-soft') },   // → navy (titres, TEXTE)
+        paper: { DEFAULT: v('--c-craie'), warm: v('--c-craie-soft'), pure: v('--c-craie-pure') }, // → ivoire
+        gold: { DEFAULT: v('--c-or'), patine: v('--c-or-patine'), clair: v('--c-or-clair'), soft: v('--c-or-soft') }, // → or
+        slate: { DEFAULT: v('--c-brume'), light: v('--c-brume-light') },                 // → brume
       },
       fontFamily: {
-        // Réf actée : Fraunces (display) · Inter (corps) · Space Mono (chiffres [01][02][03], data).
-        display: ['Fraunces', 'Georgia', 'serif'],
+        // v2.5 (I2) : Source Serif 4 remplace Fraunces (feedback Maneesh « too bookish and
+        // cute. the site has to be authoritative ») — serif éditoriale institutionnelle.
+        // Écartées sur rendu réel : Newsreader (italique calligraphique, délicate aux corps
+        // intermédiaires) · STIX Two Text (voix Times/scientifique générique) · Libre Caslon
+        // Text (pas de 500/600, voix « livre »). Inter (corps) inchangé.
+        display: ['"Source Serif 4"', 'Georgia', 'serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
         mono: ['"Space Mono"', 'ui-monospace', 'monospace'],
       },
@@ -60,22 +77,23 @@ export default {
         22: '5.5rem', // 88px
       },
       boxShadow: {
-        // Ombres à 2 couches, teintées marine (43,86,114) et bordeaux (123,28,66) — jamais noires ni dures.
+        // Ombres à 2 couches, teintées via les canaux (--c-shadow-cool = marine acier,
+        // --c-shadow-warm = dominante) — jamais noires ni dures ; suivent la Palette B.
         // Couche 1 = contact 1px · Couche 2 = portée diffuse basse opacité (réf hero-cisele).
-        card: '0 1px 2px rgba(43,86,114,0.06), 0 12px 32px rgba(43,86,114,0.08)',
-        lift: '0 1px 2px rgba(43,86,114,0.06), 0 18px 44px -20px rgba(43,86,114,0.22)',
-        panel: '0 1px 2px rgba(43,86,114,0.06), 0 18px 44px -20px rgba(43,86,114,0.22)',
-        photo: '0 2px 6px rgba(43,86,114,0.07), 0 24px 60px rgba(43,86,114,0.12)',
-        chip: '0 1px 2px rgba(43,86,114,0.06), 0 12px 30px -16px rgba(43,86,114,0.20)',
-        nav: '0 1px 2px rgba(43,86,114,0.06), 0 12px 32px rgba(43,86,114,0.08)',
-        mon: '0 1px 2px rgba(14,47,71,0.12), 0 14px 34px rgba(14,47,71,0.16)',
+        card: '0 1px 2px rgb(var(--c-shadow-cool) / 0.06), 0 12px 32px rgb(var(--c-shadow-cool) / 0.08)',
+        lift: '0 1px 2px rgb(var(--c-shadow-cool) / 0.06), 0 18px 44px -20px rgb(var(--c-shadow-cool) / 0.22)',
+        panel: '0 1px 2px rgb(var(--c-shadow-cool) / 0.06), 0 18px 44px -20px rgb(var(--c-shadow-cool) / 0.22)',
+        photo: '0 2px 6px rgb(var(--c-shadow-cool) / 0.07), 0 24px 60px rgb(var(--c-shadow-cool) / 0.12)',
+        chip: '0 1px 2px rgb(var(--c-shadow-cool) / 0.06), 0 12px 30px -16px rgb(var(--c-shadow-cool) / 0.20)',
+        nav: '0 1px 2px rgb(var(--c-shadow-cool) / 0.06), 0 12px 32px rgb(var(--c-shadow-cool) / 0.08)',
+        mon: '0 1px 2px rgb(var(--c-navy) / 0.12), 0 14px 34px rgb(var(--c-navy) / 0.16)',
         // v2.4 (H1) : ombres CHAUDES teintées bordeaux pour les cartes au frame-premium
         // (l'ombre grise/marine « tech » est remplacée par une portée bordeaux basse opacité).
-        warm: '0 1px 2px rgba(123,28,66,0.05), 0 14px 36px -10px rgba(123,28,66,0.12)',
-        'warm-lift': '0 2px 5px rgba(123,28,66,0.07), 0 22px 48px -16px rgba(123,28,66,0.20)',
-        btn: '0 1px 2px rgba(123,28,66,0.16), 0 10px 26px rgba(123,28,66,0.20)',
-        'btn-hover': '0 2px 4px rgba(123,28,66,0.18), 0 16px 36px rgba(123,28,66,0.26)',
-        accent: '0 1px 2px rgba(123,28,66,0.16), 0 10px 26px rgba(123,28,66,0.20)',
+        warm: '0 1px 2px rgb(var(--c-shadow-warm) / 0.05), 0 14px 36px -10px rgb(var(--c-shadow-warm) / 0.12)',
+        'warm-lift': '0 2px 5px rgb(var(--c-shadow-warm) / 0.07), 0 22px 48px -16px rgb(var(--c-shadow-warm) / 0.20)',
+        btn: '0 1px 2px rgb(var(--c-shadow-warm) / 0.16), 0 10px 26px rgb(var(--c-shadow-warm) / 0.20)',
+        'btn-hover': '0 2px 4px rgb(var(--c-shadow-warm) / 0.18), 0 16px 36px rgb(var(--c-shadow-warm) / 0.26)',
+        accent: '0 1px 2px rgb(var(--c-shadow-warm) / 0.16), 0 10px 26px rgb(var(--c-shadow-warm) / 0.20)',
       },
       transitionTimingFunction: { calm: 'cubic-bezier(0.22, 1, 0.36, 1)' },
       keyframes: {

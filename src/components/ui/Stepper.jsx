@@ -48,7 +48,7 @@ export default function Stepper({ sections, idPrefix = 'step', serif = true }) {
               {/* Nœud plein or + halo (identique aux Timeline About) */}
               <span
                 aria-hidden
-                className="absolute left-[7px] top-[1.55rem] z-10 h-3.5 w-3.5 -translate-x-1/2 rounded-full bg-or shadow-[0_0_0_4px_rgba(201,169,110,0.18),0_0_0_1px_rgba(154,117,38,0.45)]"
+                className="absolute left-[7px] top-[1.55rem] z-10 h-3.5 w-3.5 -translate-x-1/2 rounded-full bg-or shadow-[0_0_0_4px_rgb(var(--c-or)/0.18),0_0_0_1px_rgb(var(--c-or-patine)/0.45)]"
               />
               <h2 className="m-0 ml-8">
                 <button

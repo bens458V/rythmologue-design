@@ -4,24 +4,87 @@
 
 @layer base {
   :root {
-    /* ═══ PALETTE 1 — HÉRITAGE BORDEAUX (actée équipe) ═══
+    /* ═══ v2.5 (I5) — SOURCE DE VÉRITÉ COULEUR : canaux « R G B » ═══
+       TOUTE la palette vit ici (et est SURCHARGÉE par html[data-palette="b"] plus bas).
+       tailwind.config.js consomme ces canaux via rgb(var(--c-*) / <alpha-value>) → les
+       modificateurs d'opacité Tailwind (/25, /[0.08]) continuent de marcher. Les
+       composants consomment les héx dérivés --color-* (définis juste après) ou les
+       classes Tailwind. ⚠️ Ne JAMAIS remettre un hex en dur dans un composant. */
+
+    /* — Palette A « Héritage Bordeaux » (actée équipe — DÉFAUT) —
        Fond ivoire · bordeaux dominant · or accent · navy = TEXTE seul. Aucun aplat bleu. */
-    --color-bordeaux: #7b1c42;
-    --color-bordeaux-deep: #5c1030;
-    --color-or: #c9a96e;
-    --color-or-patine: #9a7526;
-    --color-craie: #fffdf9;
-    --color-craie-soft: #faf7f2;
-    --color-ivoire: #faf4e9;  /* crème claire — fond de section (polish v2.2) */
-    --color-sable: #f2e9d8;   /* crème soutenue — fond de section alterné */
-    --color-encre: #2b0f1d;
-    --color-nuit: #1e0a14;
-    --color-navy: #0e2f47;   /* marine — TEXTE seul (titres) */
-    --color-marine: #2b5672; /* marine acier — bouton fantôme (texte) */
-    --color-ink: #1d272f;
-    --color-muted: #5a6570;
-    --line: rgba(29, 39, 47, 0.1);
-    --gline: rgba(201, 169, 110, 0.5);
+    --c-bordeaux: 123 28 66;        /* #7B1C42 — dominant (surfaces) */
+    --c-bordeaux-deep: 92 16 48;    /* #5C1030 */
+    --c-bordeaux-soft: 168 88 117;  /* #A85875 */
+    --c-bordeaux-glow: 158 51 88;   /* #9E3358 */
+    /* v2.5 (I1) — bordeaux d'ACTION : plus lumineux/saturé que le dominant (feedback
+       Maneesh « the rdv button looks pale »). Blanc dessus : 7,0:1 · hover 5,6:1 (AA). */
+    --c-action: 163 36 86;          /* #A32456 — CTA primaires */
+    --c-action-hover: 183 52 104;   /* #B73468 — hover encore plus lumineux */
+    --c-or: 201 169 110;            /* #C9A96E */
+    --c-or-patine: 154 117 38;      /* #9A7526 — texte or sur ivoire (dette AA connue §6) */
+    --c-or-profond: 133 101 32;     /* #856520 — texte or AA sur crème (barre lecteur) */
+    --c-or-clair: 228 200 142;      /* #E4C88E — texte or sur fond sombre */
+    --c-or-soft: 226 210 176;       /* #E2D2B0 */
+    --c-or-dim: 168 137 79;         /* #A8894F — passage FA du tracé EcgSignature */
+    --c-or-bright: 240 220 171;     /* #F0DCAB — fin lumineuse du tracé EcgSignature */
+    --c-craie: 255 253 249;         /* #FFFDF9 */
+    --c-craie-soft: 250 247 242;    /* #FAF7F2 */
+    --c-craie-pure: 255 255 255;
+    --c-ivoire: 250 244 233;        /* #FAF4E9 — fond de section (polish v2.2) */
+    --c-sable: 242 233 216;         /* #F2E9D8 — fond de section alterné */
+    --c-creme: 251 245 234;         /* #FBF5EA — carte lecteur (v2.4 H2) */
+    --c-panel: 250 246 239;         /* #FAF6EF — panneau About (v2.4 H6) */
+    --c-halo-top: 252 248 240;      /* #FCF8F0 — dégradé .bg-ivoire-halo */
+    --c-halo-bot: 245 237 221;      /* #F5EDDD */
+    --c-encre: 43 15 29;            /* #2B0F1D — bandes sombres (bordeaux-noir) */
+    --c-nuit: 30 10 20;             /* #1E0A14 */
+    --c-encre-lift: 58 21 36;       /* #3A1524 — hover des cellules de la bande sombre */
+    --c-encre-lift2: 37 16 26;      /* #25101A */
+    --c-plaque: 20 8 13;            /* #14080D — plaque PortraitCard */
+    --c-navy: 14 47 71;             /* #0E2F47 — marine, TEXTE seul (titres) */
+    --c-navy-soft: 43 86 114;       /* #2B5672 */
+    --c-ardoise: 29 39 47;          /* #1D272F — corps de texte */
+    --c-ardoise-soft: 58 68 78;     /* #3A444E */
+    --c-brume: 90 101 112;          /* #5A6570 — légendes */
+    --c-brume-light: 138 148 160;   /* #8A94A0 */
+    /* Heros sombres (PageHero g1→g4 · hero home + voile) */
+    --c-hero-g1: 26 4 16;           /* #1A0410 */
+    --c-hero-g2: 35 8 22;           /* #230816 */
+    --c-hero-g3: 44 15 30;          /* #2C0F1E */
+    --c-hero-g4: 67 19 37;          /* #431325 */
+    --c-hero-home: 42 8 22;         /* #2A0816 — fond hero home */
+    --c-hero-home2: 55 21 42;       /* #37152A — haut du dégradé mobile */
+    --c-veil-1: 36 7 20;            /* voile hero home, du dense… */
+    --c-veil-2: 52 10 30;
+    --c-veil-3: 70 16 42;
+    --c-veil-4: 84 22 52;           /* …au transparent */
+    --c-veil-low: 22 4 13;          /* assise basse du voile */
+    /* Teintes d'ombre (tailwind boxShadow) — cool = marine acier, warm = dominante */
+    --c-shadow-cool: 43 86 114;
+    --c-shadow-warm: 123 28 66;
+    /* Décor hors palette stricte */
+    --c-ecg-footer: 46 138 143;     /* #2E8A8F — tracé ECG décoratif du footer (op. 25) */
+    --c-logo-ecg: 203 179 136;      /* #CBB388 — glyphe ECG du logo nav */
+
+    /* — Héx dérivés, consommés par les composants (SVG stroke, styles inline, CSS) — */
+    --color-bordeaux: rgb(var(--c-bordeaux));
+    --color-bordeaux-deep: rgb(var(--c-bordeaux-deep));
+    --color-or: rgb(var(--c-or));
+    --color-or-patine: rgb(var(--c-or-patine));
+    --color-or-clair: rgb(var(--c-or-clair));
+    --color-craie: rgb(var(--c-craie));
+    --color-craie-soft: rgb(var(--c-craie-soft));
+    --color-ivoire: rgb(var(--c-ivoire));
+    --color-sable: rgb(var(--c-sable));
+    --color-encre: rgb(var(--c-encre));
+    --color-nuit: rgb(var(--c-nuit));
+    --color-navy: rgb(var(--c-navy));   /* marine — TEXTE seul (titres) */
+    --color-marine: rgb(var(--c-navy-soft)); /* marine acier — bouton fantôme (texte) */
+    --color-ink: rgb(var(--c-ardoise));
+    --color-muted: rgb(var(--c-brume));
+    --line: rgb(var(--c-ardoise) / 0.1);
+    --gline: rgb(var(--c-or) / 0.5);
 
     /* Alias consommés par les composants existants → remappés sur bordeaux. */
     --color-signal: var(--color-bordeaux);
@@ -31,6 +94,48 @@
     --petrole: var(--color-bordeaux);
     --ink: var(--color-navy);
     --paper: var(--color-craie);
+  }
+
+  /* ═══ v2.5 (I5) — PALETTE B « FORÊT & OR » (PROPOSITION, pas un remplacement) ═══
+     Alternative prête à montrer si l'équipe/la Dr veut se démarquer de cardio-check-up :
+     vert forêt profond en dominante, OR SIGNATURE CONSERVÉ (filets, ECG, frame-premium
+     identiques), fonds ivoire/crème inchangés. La Palette A bordeaux reste le DÉFAUT.
+     Bascule dev SANS rebuild : ouvrir n'importe quelle page avec `?palette=b`
+     (persiste en localStorage) · retour : `?palette=a`. Cf. script index.html.
+     Écartées sur rendu réel : marine+laiton (bascule tout l'or en laiton froid = rupture
+     de la signature, et famille navy déjà écartée par décision CEO pour la palette A) ·
+     ardoise+cuivre (voix « corporate tech », la moins médicale-premium).
+     AA vérifiés : blanc/action 6,9:1 · hover 5,1:1 · titres #14382E/ivoire 11,7:1 ·
+     craie/encre 15,9:1 · or-clair/hero-home 10,4:1 (la dette or-patine ≈3,9:1 reste
+     IDENTIQUE à la palette A — même passe a11y à venir, §6). */
+  html[data-palette='b'] {
+    --c-bordeaux: 30 68 56;         /* #1E4438 — dominante forêt */
+    --c-bordeaux-deep: 18 46 38;    /* #122E26 */
+    --c-bordeaux-soft: 95 130 115;  /* #5F8273 */
+    --c-bordeaux-glow: 46 95 78;    /* #2E5F4E */
+    --c-action: 38 99 83;           /* #266353 — CTA (blanc 6,9:1) */
+    --c-action-hover: 47 122 102;   /* #2F7A66 — hover (5,1:1) */
+    /* famille OR inchangée (signature conservée) — pas de surcharge */
+    --c-encre: 18 36 30;            /* #12241E — bandes sombres = forêt-noir */
+    --c-nuit: 11 25 21;             /* #0B1915 */
+    --c-encre-lift: 30 58 48;       /* #1E3A30 */
+    --c-encre-lift2: 20 37 31;      /* #142520 */
+    --c-plaque: 12 26 21;           /* #0C1A15 — plaque PortraitCard */
+    --c-navy: 20 56 46;             /* #14382E — titres = vert profond (11,7:1) */
+    --c-navy-soft: 58 99 85;        /* #3A6355 */
+    --c-hero-g1: 10 27 21;          /* dégradé PageHero forêt */
+    --c-hero-g2: 14 35 28;
+    --c-hero-g3: 20 48 41;
+    --c-hero-g4: 30 68 56;
+    --c-hero-home: 13 33 26;        /* #0D211A — fond hero home */
+    --c-hero-home2: 26 58 47;       /* #1A3A2F */
+    --c-veil-1: 11 28 22;           /* voile hero home décliné forêt */
+    --c-veil-2: 16 40 32;
+    --c-veil-3: 24 58 47;
+    --c-veil-4: 33 75 61;
+    --c-veil-low: 7 18 14;
+    --c-shadow-cool: 58 99 85;      /* ombres neutres teintées forêt-acier */
+    --c-shadow-warm: 30 68 56;      /* portées chaudes → dominante forêt */
   }
 
   html {
@@ -56,7 +161,7 @@
 
   ::selection { background: var(--color-bordeaux); color: #fff; }
 
-  /* Display face — Fraunces. Titres = navy (marine, TEXTE structurel). */
+  /* Display face — Source Serif 4 (v2.5 I2). Titres = navy (marine, TEXTE structurel). */
   h1, h2, h3 {
     @apply font-display text-marine;
     letter-spacing: -0.02em;
@@ -82,10 +187,10 @@
   .exergue::before,
   .exergue::after {
     position: absolute;
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: 'Source Serif 4', Georgia, serif;
     font-size: 3.75rem;
     line-height: 1;
-    color: rgba(201, 169, 110, 0.55);
+    color: rgb(var(--c-or) / 0.55);
     pointer-events: none;
   }
   .exergue::before {
@@ -111,8 +216,8 @@
   /* Micro-grille structurelle — teinte encre très basse opacité (aucun bleu). */
   .bg-grid {
     background-image:
-      linear-gradient(to right, rgba(29, 39, 47, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(29, 39, 47, 0.045) 1px, transparent 1px);
+      linear-gradient(to right, rgb(var(--c-ardoise) / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--c-ardoise) / 0.045) 1px, transparent 1px);
     background-size: 64px 64px;
   }
 
@@ -120,9 +225,9 @@
      Base réchauffée v2.2 pour se fondre dans les fonds de section ivoire/sable. */
   .bg-ivoire-halo {
     background:
-      radial-gradient(88% 68% at 80% -6%, rgba(201, 169, 110, 0.1), transparent 60%),
-      radial-gradient(72% 82% at 8% 106%, rgba(123, 28, 66, 0.05), transparent 62%),
-      linear-gradient(180deg, #fcf8f0 0%, #f5eddd 100%);
+      radial-gradient(88% 68% at 80% -6%, rgb(var(--c-or) / 0.1), transparent 60%),
+      radial-gradient(72% 82% at 8% 106%, rgb(var(--c-bordeaux) / 0.05), transparent 62%),
+      linear-gradient(180deg, rgb(var(--c-halo-top)) 0%, rgb(var(--c-halo-bot)) 100%);
   }
 
   /* Grain fin anti-aplat (feTurbulence), non interactif. Poser sur un parent position:relative. */
@@ -174,17 +279,17 @@
       linear-gradient(var(--frame-bg), var(--frame-bg)) padding-box,
       linear-gradient(
         150deg,
-        rgba(123, 28, 66, 0.38) 0%,
-        rgba(158, 51, 88, 0.26) 28%,
-        rgba(201, 169, 110, 0.58) 60%,
-        rgba(201, 169, 110, 0.16) 100%
+        rgb(var(--c-bordeaux) / 0.38) 0%,
+        rgb(var(--c-bordeaux-glow) / 0.26) 28%,
+        rgb(var(--c-or) / 0.58) 60%,
+        rgb(var(--c-or) / 0.16) 100%
       ) border-box;
   }
   /* Fonds déclinés : soft = carte ouverte/survolée · creme = carte lecteur vidéo (H2,
      décliné du beige qui se fond dans les sections ivoire/sable) · panel = panneau About. */
   .frame-premium--soft { --frame-bg: var(--color-craie-soft); }
-  .frame-premium--creme { --frame-bg: #fbf5ea; }
-  .frame-premium--panel { --frame-bg: #faf6ef; }
+  .frame-premium--creme { --frame-bg: rgb(var(--c-creme)); }
+  .frame-premium--panel { --frame-bg: rgb(var(--c-panel)); }
   /* Renfort du dégradé — état ouvert (cartes repliables) ou survol (cartes-liens). */
   .frame-premium--strong,
   .frame-premium-hover:hover {
@@ -192,10 +297,10 @@
       linear-gradient(var(--frame-bg), var(--frame-bg)) padding-box,
       linear-gradient(
         150deg,
-        rgba(123, 28, 66, 0.55) 0%,
-        rgba(158, 51, 88, 0.4) 28%,
-        rgba(201, 169, 110, 0.8) 60%,
-        rgba(201, 169, 110, 0.32) 100%
+        rgb(var(--c-bordeaux) / 0.55) 0%,
+        rgb(var(--c-bordeaux-glow) / 0.4) 28%,
+        rgb(var(--c-or) / 0.8) 60%,
+        rgb(var(--c-or) / 0.32) 100%
       ) border-box;
   }
 
@@ -269,10 +374,10 @@
         linear-gradient(var(--frame-bg), var(--frame-bg)) padding-box,
         linear-gradient(
           150deg,
-          rgba(123, 28, 66, 0.55) 0%,
-          rgba(158, 51, 88, 0.4) 28%,
-          rgba(201, 169, 110, 0.8) 60%,
-          rgba(201, 169, 110, 0.32) 100%
+          rgb(var(--c-bordeaux) / 0.55) 0%,
+          rgb(var(--c-bordeaux-glow) / 0.4) 28%,
+          rgb(var(--c-or) / 0.8) 60%,
+          rgb(var(--c-or) / 0.32) 100%
         ) border-box;
     }
     .rv-hovercard:hover .rv-clamp {
@@ -293,13 +398,13 @@
   /* Plaque sombre (bordeaux-noir) — fond fiable en CSS (le modificateur d'opacité Tailwind
      sur cette couleur imbriquée ne générait pas). Solide sous le texte + fondu ::before qui
      mêle son bord haut à la photo, pour que le nom/rôle ET le chapô révélé restent lisibles. */
-  .pc-plaque { background-color: rgba(20, 8, 13, 0.95); }
+  .pc-plaque { background-color: rgb(var(--c-plaque) / 0.95); }
   .pc-plaque::before {
     content: "";
     position: absolute;
     left: 0; right: 0; top: -2.75rem;
     height: 2.75rem;
-    background: linear-gradient(to top, rgba(20, 8, 13, 0.95), transparent);
+    background: linear-gradient(to top, rgb(var(--c-plaque) / 0.95), transparent);
     pointer-events: none;
   }
 

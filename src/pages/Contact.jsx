@@ -92,7 +92,7 @@ export default function Contact() {
                     <input type="checkbox" required className="mt-0.5 accent-bordeaux" />
                     J’accepte que mes données soient utilisées pour traiter ma demande (RGPD).
                   </label>
-                  <button type="submit" className="w-full rounded-card bg-bordeaux py-3.5 text-sm font-semibold text-craie transition-colors hover:bg-bordeaux-deep">
+                  <button type="submit" className="w-full rounded-card bg-action py-3.5 text-sm font-semibold text-craie transition-colors hover:bg-action-hover">
                     Envoyer
                   </button>
                 </form>

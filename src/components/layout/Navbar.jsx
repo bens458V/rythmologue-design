@@ -36,7 +36,7 @@ function LogoMark({ className = '' }) {
   return (
     <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden className={className}>
       <rect x="1" y="1" width="34" height="34" rx="8" fill="none" stroke="currentColor" strokeOpacity="0.35" />
-      <path d="M5 18h5l2-6 4 12 3-8 2 4h10" fill="none" stroke="#CBB388" strokeWidth="2"
+      <path d="M5 18h5l2-6 4 12 3-8 2 4h10" fill="none" stroke="rgb(var(--c-logo-ecg))" strokeWidth="2"
         strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
@@ -183,7 +183,7 @@ export default function Navbar() {
             href={DOCTOLIB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden whitespace-nowrap rounded-card bg-prune px-5 py-2.5 text-sm font-semibold text-craie shadow-accent transition-all duration-300 hover:bg-prune-deep hover:-translate-y-0.5 xl:inline-flex"
+            className="hidden whitespace-nowrap rounded-card bg-action px-5 py-2.5 text-sm font-semibold text-craie shadow-accent transition-all duration-300 hover:bg-action-hover hover:-translate-y-0.5 xl:inline-flex"
           >
             Prendre rendez-vous&nbsp;→
           </a>
@@ -194,7 +194,7 @@ export default function Navbar() {
             href={DOCTOLIB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden whitespace-nowrap rounded-card bg-prune px-4 py-2 text-sm font-semibold text-craie sm:inline-flex xl:hidden"
+            className="hidden whitespace-nowrap rounded-card bg-action px-4 py-2 text-sm font-semibold text-craie transition-colors duration-300 hover:bg-action-hover sm:inline-flex xl:hidden"
           >
             RDV&nbsp;→
           </a>
