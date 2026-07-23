@@ -1,7 +1,34 @@
 # État session — Refonte design site Dr Amraoui (rythmologue.fr)
 
 > **Document de reprise autonome.** Une session neuve doit pouvoir continuer à
-> partir de ce seul fichier, sans autre contexte. Dernière mise à jour : 2026-07-23 (V2.3).
+> partir de ce seul fichier, sans autre contexte. Dernière mise à jour : 2026-07-23 (V2.4).
+>
+> **⚑⚑⚑⚑⚑⚑⚑ Session V2.4 « encadrements premium » 2026-07-23 (retour Bens après
+> validation v2.3 sur localhost : « les CADRES sont le problème — bords gris tech
+> générique, rebords blancs froids ») — voir §17.** **ÉTAT : FAIT + VÉRIFIÉ, COMMIT
+> LOCAL UNIQUE au-dessus de `9ac7f01` (v2.3, jamais amendée) sur `bens/polish-v2.2`.
+> AUCUN deploy, AUCUN push.** Livré = **H1** langage d'encadrement signature
+> `.frame-premium` (bordure 1px en dégradé fondu bordeaux→or par DOUBLE-BACKGROUND —
+> zéro wrapper, zéro risque sticky — + ombres CHAUDES `shadow-warm`/`warm-lift`
+> teintées bordeaux) appliqué partout où il y avait un bord gris/neutre : cartes
+> RevealList, SectionNav (+ coin or), stats/formes/traitements FA, énergies Ablation,
+> cartes hub, 3 familles de cartes Home, hairlines OR sur les variantes flat/FAQ ·
+> **H2** carte lecteur `YouTubeEmbed` refondue « encadrement d'atelier » : fond CRÈME
+> `--creme #FBF5EA` fondu dans les sections beiges, zone média sombre INSET dans un
+> passe-partout crème + liseré or, titre Fraunces, chaîne/durée en or profond AA
+> `#856520`, hairline or sous la barre, légende à filet or — mécanique
+> façade/YT_META/letterbox INTACTE, partout (FA, holter, hub, ablation, article,
+> + cartes /blog alignées) · **H3** holter : layout
+> vedette non touché, carte seule · **H5** LeadCard : frame + filet latéral affirmé
+> (op. 60) + affordance « Lire » intégrée (hairline or menant au bouton) · **H6**
+> About : panneau `--panel`, cartes bio au frame, mention jury en DISTINCTION
+> (plaque filet or + losange or + Fraunces italique bordeaux — texte intouché) ·
+> **H7** hero home : portrait descendu (`HERO_CROP` commenté : object-position 10→2 %
+> desktop / 8→0 % mobile + panneau top:40px + fondu haut 72px) — l'air sous la nav
+> aux 4 largeurs, taille photo inchangée.
+> **Verbatim : delta textContent = ZÉRO (17 routes, diff avant/après VIDE)**, gelés
+> byte-identiques, smoke 51/51, stickies 112, façades 0→1 iframe, dropdowns OK,
+> scrollWidth=390 partout.
 >
 > **⚑⚑⚑⚑⚑⚑ Session V2.3 « finition » 2026-07-23 (retour visuel Bens après validation v2.2
 > sur localhost) — voir §16.** **ÉTAT : FAIT + VÉRIFIÉ, COMMIT LOCAL UNIQUE au-dessus de
@@ -1240,3 +1267,164 @@ Gelés inchangés : `App.jsx`, `site.js`, `content.js`, `Seo.jsx`, `vercel.json`
   Holter) — sans barre de titre volontairement ; à remplacer au dégel.
 - Décisions groupe §9 inchangées + vidéos tierces `treatmentVideos` (cf. §15 F7) ;
   a11y or-patine texte (§6) toujours à faire d'un coup.
+
+---
+
+## 17. Session V2.4 « encadrements premium » (2026-07-23) — retour Bens sur la v2.3 localhost
+
+**Run 100 % LOCAL** (zéro `vercel`, zéro `git push`). UN commit au-dessus de `9ac7f01`
+(v2.3, jamais amendée) sur `bens/polish-v2.2`. Diagnostic transversal de Bens : **les
+CADRES étaient le problème** (bords gris/neutres « tech générique », rebords blancs
+froids) — pas les fonds ni les contenus. Run ~100 % stylistique : **delta textContent
+= ZÉRO prouvé sur les 17 routes** (diff avant/après vide, NBSP normalisés).
+
+### H1 — LE SYSTÈME DE CADRE (à réutiliser tel quel)
+**`.frame-premium`** (globals.css, @layer components) : bordure 1px en **dégradé fondu
+bordeaux→or** + fond de carte, par la technique **DOUBLE-BACKGROUND** :
+```css
+border: 1px solid transparent;
+background:
+  linear-gradient(var(--frame-bg), var(--frame-bg)) padding-box,
+  linear-gradient(150deg, rgba(123,28,66,.38), rgba(158,51,88,.26) 28%,
+                  rgba(201,169,110,.58) 60%, rgba(201,169,110,.16) 100%) border-box;
+```
+**Pourquoi ce choix** : (1) ZÉRO wrapper ajouté → aucun risque sticky/overflow (§7) —
+un wrapper p-px aurait été un ancêtre de plus autour des stickies About/montres ;
+(2) compatible `border-radius` (⚠️ `border-image` l'IGNORE — jamais border-image ici) ;
+(3) rétrofit pur classes sur les cartes existantes.
+**Modificateurs** : `--soft` (fond craie-soft, carte ouverte) · `--creme` (#FBF5EA,
+carte lecteur H2) · `--panel` (#FAF6EF, panneau About = équivalent opaque de l'ancien
+craie-soft/70 sur ivoire) · `--strong` (dégradé renforcé, état ouvert) ·
+`frame-premium-hover` (renfort au survol des cartes-liens).
+**Ombres chaudes** (tailwind.config.js) : `shadow-warm` / `shadow-warm-lift` — portée
+bordeaux basse opacité, remplacent card/lift sur les cartes au frame.
+**⚠️ PIÈGES du double-background (à retenir)** :
+- un utilitaire **`bg-*` Tailwind sur le même élément est RECOUVERT** par la couche
+  padding-box → le fond se pilote UNIQUEMENT via `--frame-bg` ;
+- même chose pour `background-color` en CSS : le hover `.rv-hovercard` a été réécrit
+  (il posait background-color !important → invisible) : il change `--frame-bg` ET
+  re-déclare le background complet ;
+- `hover:border-*` devient invisible (le border est transparent sous le dégradé
+  border-box) → remplacé par `frame-premium-hover` ;
+- le changement de `--frame-bg` n'est PAS transitionnable (dégradés) — assumé, les
+  autres ressorts (rail, chevron, ombre) animent toujours.
+**Appliqué à** : cartes RevealList (cards), LeadCard, SectionNav (+ coin or bas-droit
+écho PhotoFrame, fil `border-or/30`), stats + formes + traitements (non-hot) FA,
+énergies (non-badge) Ablation, cartes-liens Hub, Home (symptômes, blog,
+reconnaissance), panneau About. Les cartes ACCENT bordeaux (hot/badge/« Cartographie
+3D »/« Le bon moment ») gardent leur langage — c'est voulu, elles ne sont pas neutres.
+**Hairlines OR** au lieu des filets gris : RevealList flat, PageFaq, Faq
+(`divide-or/25 border-or/30`), rail sommaire. Rails latéraux des cartes repliables :
+opacité 60 fermé → 100 ouvert (filet affirmé).
+**NON touchés volontairement** : Stepper (langage fil+nœuds Timeline, pas de carte),
+Timeline, PortraitCard, InfoBar, bandes sombres, Blog/Article/Contact.
+
+### H2 — Carte lecteur YouTubeEmbed « encadrement d'atelier »
+Fini le tech gris : carte `frame-premium --creme` (**#FBF5EA**, décliné du beige qui
+se FOND dans les sections ivoire/sable — demande explicite de Bens), **zone média
+sombre INSET dans un passe-partout crème** (`px-3/4`, media `rounded-card ring-1
+ring-or/30`) — le sombre reste pour la vidéo mais son cadre fond dans le beige.
+Barre : titre **Fraunces** marine 15px, chaîne small-caps et durée tabulaire en
+**or profond `#856520`** (4,99:1 sur crème = AA ; PAS or-patine ≈3,9:1 — c'est le ton
+déjà ciblé par la passe a11y or-texte actée §6), **hairline `border-or/25`** (plus de
+séparateur neutre), pastille `bg-bordeaux/[0.08]` ring-or. Légende : filet or `w-10` puis captionTitle/caption. Sans YT_META (article
+blog XusqaX3z1U8) : ni barre ni durée, passe-partout avec pt — inchangé. Placeholder
+sans url : frame --creme. **Mécanique INTACTE** : 0 iframe au load, clic →
+youtube-nocookie autoplay, letterbox carré FA (G3) conservé tel quel.
+Appliqué PARTOUT via le composant : FA, holter (layout vedette G4 non touché = H3),
+hub Traitements ×4, Ablation ×2, article blog.
+
+### H5 / H6 — LeadCard & About
+- **LeadCard** : frame + rail 60→100 + affordance intégrée : `mt-4 flex` avec
+  **hairline or fondue `flex-1` qui MÈNE au bouton « Lire »** (droite). Ouvert :
+  `--soft --strong`. Labels inchangés (« Lire »/« Réduire » = chrome v2.2).
+- **About** : panneau → `frame-premium --panel` + shadow-warm (toujours SANS
+  overflow-hidden, sticky §7 revérifié épinglé 112). Cartes bio via RevealList.
+  **Mention jury** (verbatim INTOUCHÉ) : sortie du gris `text-sm text-brume` → plaque
+  `border-or/45 bg-or/[0.07] rounded-card` + **losange or** sur le filet gauche (écho
+  nœuds Timeline, span vide → hors textContent) + **Fraunces italique bordeaux**
+  17px, `max-w-2xl` alignée au pied de la colonne Diplômes. Contraste ≈8:1.
+
+### H7 — Hero home : cadrage portrait
+Const **`HERO_CROP`** en tête de Home.jsx (la photo peut changer → 4 valeurs à
+ajuster, rien d'autre) : `desktopY '2%'` (object-position vertical, était 10 %),
+`mobileY '0%'` (était 8 %), `desktopTop 40` (le panneau photo passe
+`inset-y-0`→`bottom-0 + top:40px`, le fond flouté remplit derrière), `desktopFade 72`
+(mask vertical sur l'IMG — cumulable avec le mask horizontal du CONTENEUR — dissout
+le bord haut de la photo nette dans le flou). Vérifié 1280/1440/1728 + 390 : tête
+dégagée sous la nav (« À propos »/CTA ne la touchent plus), taille et bas de cadrage
+inchangés, aucun seam. NB : la photo source a ≈9 % de marge au-dessus de la tête.
+
+### Vérifications V2.4 (toutes vertes, 2026-07-23)
+- **Verbatim** : dumps `textContent` 17 routes (390) avant/après → **diff VIDE
+  partout** (zéro exception — run 100 % stylistique).
+- **Gelés** byte-identiques (diff HEAD vide sur App.jsx/site.js/content.js/Seo.jsx/
+  vercel.json). Aucune commande vercel/push.
+- **Smoke 51/51** (17 routes × 390/768/1440, dev) : 0 erreur console, tout replié.
+- **Overflow** : scrollWidth = 390 sur les 12 routes touchées (find-overflow ; seuls
+  faux positifs connus : ping FloatingCall en fixed, trust-bar scroll-strip).
+- **Stickies** (sweep multi-scrollY) : FA sommaire 112 (900→1700), About portrait 112
+  (700–800), montres 112 (700) — courses raccourcies « tout replié » normales.
+- **Interactions** : façades 0→1 iframe (holter/FA/hub) · LeadCard aria false→true→
+  false, clamp libéré, --strong appliqué · carte FA rows 0→315px · dropdowns
+  souris+clavier 1024/1280/1440 (dropdown-v23, événements réels) · EcgSignature
+  dessine (1948→517).
+- **AA** : corps sur crème #FBF5EA — brume 5,5:1 ✓, marine ~12:1 ✓ ; jury bordeaux
+  sur or/7 % ≈8:1 ✓ ; chaîne/durée barre lecteur **#856520 = 4,99:1 ✓** (corrigé
+  après revue — voir ci-dessous). La dette or-patine ≈3,9:1 (eyebrows, « Lire »,
+  institutions) reste PRÉEXISTANTE, à corriger site-wide d'un coup (§6/§9).
+- `grep font-mono`=0 · aplats bleus=0 · build OK (CSS 52,7 kB · JS 485 kB).
+
+### Revue adversariale multi-agents (avant commit) — 7 findings confirmés, 7 traités
+5 lentilles (double-bg, sticky/overflow, JSX/DOM, responsive, régressions) + un
+sceptique par finding (18 agents). AUCUN finding réfuté — les 7 confirmés et leur sort :
+1. **`bg-bordeaux/8` = classe MORTE** (pastille barre lecteur) : /8 hors échelle
+   d'opacité Tailwind 3.4 (pas de 5), classe silencieusement non générée → **corrigé**
+   `bg-bordeaux/[0.08]` (syntaxe crochets, vérifié compilé dans dist).
+   **💡 Découverte associée, CAPITALE** : les `/12` et `/8` du codebase v2.2/v2.3
+   (`border-bordeaux/12`, `border-ardoise/8`…) n'ont JAMAIS compilé — les « bords gris
+   tech » que Bens voyait étaient le **`#e5e7eb` du preflight Tailwind**, pas un
+   bordeaux pâle. Le frame-premium les remplace sur toutes les cibles du run ; les
+   morts restants hors périmètre : Contact.jsx (page orpheline sans route),
+   `hover:bg-or/8` InfoBar Home, chip `bg-bordeaux/12` badge énergies — préexistants,
+   pour une passe de nettoyage dédiée. **Règle : opacité Tailwind = multiples de 5,
+   sinon crochets `[0.xx]`.**
+2. **Transitions cassées par le double-bg** (`background` gradients non
+   interpolables) : **corrigé** par `@property --frame-bg { syntax:'<color>' }`
+   (hors @layer, fin de globals.css) + `transition: --frame-bg .3s` dans
+   .frame-premium → le FOND des cartes fond à nouveau en 300 ms à l'ouverture/survol.
+   Le dégradé de BORDURE 1px, lui, change d'un coup (assumé, imperceptible) ;
+   navigateurs sans @property : simple snap.
+3. **`transition-shadow` inerte** sur les cartes RevealList (box-shadow constant) :
+   **retiré** (le fondu vit désormais dans .frame-premium).
+4. **Contraste chaîne/durée barre lecteur** (brume→or-patine = régression AA
+   NOUVELLE, 3,9:1) : **corrigé** en or profond `#856520` (4,99:1 sur crème).
+5. **`<figure>` sans figcaption** autour de la mention jury (rôle figure sans nom
+   dans l'arbre a11y = delta sémantique) : **corrigé** — simple `<div>`, mêmes classes.
+6. **Colonnes du bloc vedette holter faussées** : pistes `1.05fr/0.95fr` nues
+   (min:auto) élargies par le min-content du titre nowrap de la barre → **corrigé**
+   `lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]` (Simple.jsx). Ratio mesuré
+   après fix : **1,105 exact à 1024/1280/1440**. **Règle (complète celle de v2.3) :
+   pas seulement la base — TOUTE piste fr côtoyant un truncate/nowrap doit être
+   `minmax(0,·)`, breakpoints compris.**
+7. **Cartes /blog oubliées** (même objet que les teasers Home, bord réellement gris
+   preflight) : **converties** au frame-premium (Blog.jsx). Contact reste en l'état
+   (orpheline, décision de routage §9 pendante).
+- **Captures** : `_captures-v24/` (non suivi) — BEFORE-*/AFTER-* : home hero
+  (390/1280/1440/1728), FA vidéo (390/768/1440), holter (390/768/1440), hub
+  (390/768/1440), ablation LeadCard fermé+OUVERT (390/1440) + vidéos, About
+  (390/768/1440) + zoom jury (390/1440), blog 390/1440 (AFTER — converti en fix de
+  revue, pas de BEFORE dédié).
+
+### Fichiers V2.4
+Modifiés (15, classes/CSS uniquement) : `globals.css`, `tailwind.config.js`,
+`RevealList.jsx`, `LeadCard.jsx`, `SectionNav.jsx`, `PageFaq.jsx`, `YouTubeEmbed.jsx`,
+`FibrillationAtriale.jsx`, `Ablation.jsx`, `Hub.jsx`, `Home.jsx`, `About.jsx`,
+`Faq.jsx`, `Simple.jsx` (minmax bloc vedette), `Blog.jsx` (cartes au frame — fix
+revue) (+ ce doc). Gelés inchangés. Aucun nouveau composant, aucune dépendance.
+
+### Restant après V2.4
+- Validation Bens sur localhost (`npm run dev` → http://localhost:5173), décision deploy.
+- Dette or-patine texte (§6/§9) : les nouveaux small-caps (chaîne/durée lecteur)
+  suivront la même correction globale le moment venu.
+- Points groupe §9 inchangés ; vidéo tierce `XusqaX3z1U8` (article) au dégel de content.js.

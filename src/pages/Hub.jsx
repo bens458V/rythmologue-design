@@ -17,7 +17,9 @@ export default function Hub({ path, eyebrow, title, answer, crumbs, items, video
           <div className="grid gap-4 sm:grid-cols-2">
             {items.map((it, i) => (
               <Reveal key={it.href} delay={i * 0.06}>
-                <Link to={it.href} className="group flex h-full items-center justify-between gap-4 rounded-card border border-bordeaux/12 bg-craie-pure p-6 shadow-card transition-all hover:-translate-y-0.5 hover:border-bordeaux/40 hover:shadow-lift">
+                {/* v2.4 (H1) : carte-lien au frame-premium — le dégradé se renforce au survol
+                    (frame-premium-hover remplace hover:border-*, invisible sous le double-bg). */}
+                <Link to={it.href} className="frame-premium frame-premium-hover group flex h-full items-center justify-between gap-4 rounded-card p-6 shadow-warm transition-all hover:-translate-y-0.5 hover:shadow-warm-lift">
                   <div>
                     <h2 className="font-display text-xl text-marine">{it.label}</h2>
                     {it.desc && <p className="mt-1 text-sm text-brume">{it.desc}</p>}

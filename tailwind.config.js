@@ -69,6 +69,10 @@ export default {
         chip: '0 1px 2px rgba(43,86,114,0.06), 0 12px 30px -16px rgba(43,86,114,0.20)',
         nav: '0 1px 2px rgba(43,86,114,0.06), 0 12px 32px rgba(43,86,114,0.08)',
         mon: '0 1px 2px rgba(14,47,71,0.12), 0 14px 34px rgba(14,47,71,0.16)',
+        // v2.4 (H1) : ombres CHAUDES teintées bordeaux pour les cartes au frame-premium
+        // (l'ombre grise/marine « tech » est remplacée par une portée bordeaux basse opacité).
+        warm: '0 1px 2px rgba(123,28,66,0.05), 0 14px 36px -10px rgba(123,28,66,0.12)',
+        'warm-lift': '0 2px 5px rgba(123,28,66,0.07), 0 22px 48px -16px rgba(123,28,66,0.20)',
         btn: '0 1px 2px rgba(123,28,66,0.16), 0 10px 26px rgba(123,28,66,0.20)',
         'btn-hover': '0 2px 4px rgba(123,28,66,0.18), 0 16px 36px rgba(123,28,66,0.26)',
         accent: '0 1px 2px rgba(123,28,66,0.16), 0 10px 26px rgba(123,28,66,0.20)',

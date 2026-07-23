@@ -44,7 +44,10 @@ export default function Blog() {
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {list.map((a, i) => (
               <Reveal key={a.slug} delay={(i % 3) * 0.06}>
-                <Link to={`/blog/${a.slug}`} className="group flex h-full flex-col rounded-xl2 border border-bordeaux/12 bg-craie-pure p-6 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-bordeaux/30 hover:shadow-lift">
+                {/* v2.4 (H1) : même objet-carte que les teasers blog de la Home → même
+                    frame-premium (le /12 ne compilait pas : le bord affiché était le gris
+                    preflight — exactement le « bord gris tech » visé par le run). */}
+                <Link to={`/blog/${a.slug}`} className="frame-premium frame-premium-hover group flex h-full flex-col rounded-xl2 p-6 shadow-warm transition-all duration-200 hover:-translate-y-1 hover:shadow-warm-lift">
                   <div className="flex items-center justify-between gap-3">
                     <span className="rounded-full bg-bordeaux/10 px-2.5 py-1 text-2xs font-semibold text-bordeaux">
                       {categoryLabel(a.category)}

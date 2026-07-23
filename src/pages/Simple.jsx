@@ -209,7 +209,9 @@ export default function Simple({ path, eyebrow, title, answer, crumbs, blocks = 
           <Container>
             {/* grid-cols-1 explicite = minmax(0,1fr) : évite le débordement mobile dû au
                 min-content du titre nowrap de la barre lecteur. */}
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
+            {/* minmax(0,·) sur les pistes lg : sans lui, le min-content du titre nowrap
+                de la barre lecteur élargit la colonne vidéo au-delà du ratio voulu. */}
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-14">
               <Reveal>
                 <YouTubeEmbed url={PAGE_VIDEO[path].url} title={PAGE_VIDEO[path].heading} />
               </Reveal>

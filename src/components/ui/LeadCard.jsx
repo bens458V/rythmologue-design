@@ -20,16 +20,20 @@ export default function LeadCard({ children, label = 'Lire', className = '' }) {
   const lead = nodes[0]
   const rest = nodes.slice(1)
 
+  /* v2.4 (H1/H5) : l'état replié faisait « carte quelconque » — le cadre passe au
+     frame-premium (bordure dégradée bordeaux→or, ombre chaude), le filet latéral est
+     AFFIRMÉ (opacité 60 fermé → 100 ouvert) et l'affordance « Lire » est INTÉGRÉE au
+     cadre : une hairline or fondue traverse le pied de carte et mène au bouton. */
   return (
     <div
-      className={`relative overflow-hidden rounded-xl2 border shadow-card transition-colors duration-300 ${
-        open ? 'border-bordeaux/25 bg-craie-soft' : 'border-bordeaux/12 bg-craie-pure'
+      className={`frame-premium relative overflow-hidden rounded-xl2 shadow-warm ${
+        open ? 'frame-premium--soft frame-premium--strong' : ''
       } ${className}`}
     >
       <span
         aria-hidden
         className={`absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-bordeaux to-or transition-opacity duration-300 ${
-          open ? 'opacity-100' : 'opacity-40'
+          open ? 'opacity-100' : 'opacity-60'
         }`}
       />
       <div className="px-5 py-5 sm:px-6 sm:py-6">
@@ -43,16 +47,19 @@ export default function LeadCard({ children, label = 'Lire', className = '' }) {
             </div>
           )}
         </div>
-        <button
-          type="button"
-          onClick={() => setOpen((o) => !o)}
-          aria-expanded={open}
-          aria-controls={panelId}
-          className="mt-3 flex items-center gap-2 font-sans text-2xs font-medium uppercase tracking-eyebrow text-or-patine"
-        >
-          <span>{open ? 'Réduire' : label}</span>
-          <span className="rv-chevron" aria-hidden />
-        </button>
+        <div className="mt-4 flex items-center gap-3">
+          <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-transparent via-or/20 to-or/60" />
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            aria-expanded={open}
+            aria-controls={panelId}
+            className="flex shrink-0 items-center gap-2 font-sans text-2xs font-medium uppercase tracking-eyebrow text-or-patine"
+          >
+            <span>{open ? 'Réduire' : label}</span>
+            <span className="rv-chevron" aria-hidden />
+          </button>
+        </div>
       </div>
     </div>
   )

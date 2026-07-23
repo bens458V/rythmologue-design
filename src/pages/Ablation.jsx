@@ -160,7 +160,8 @@ export default function Ablation() {
           <ScrollDrift from={28} to={-28} className="grid gap-4 md:grid-cols-3">
             {energies.map((e, i) => (
               <Reveal key={e.name} delay={i * 0.1}>
-                <div className={`flex h-full flex-col rounded-xl2 border p-7 transition-all duration-200 ${e.badge ? 'border-bordeaux/40 bg-bordeaux/[0.05] shadow-card' : 'border-ardoise/8 bg-craie-pure shadow-card hover:-translate-y-1 hover:shadow-lift'}`}>
+                {/* v2.4 (H1) : bord gris → frame-premium ; la carte badge (électroporation) garde son accent bordeaux */}
+                <div className={`flex h-full flex-col rounded-xl2 p-7 transition-all duration-200 ${e.badge ? 'border border-bordeaux/40 bg-bordeaux/[0.05] shadow-card' : 'frame-premium frame-premium-hover shadow-warm hover:-translate-y-1 hover:shadow-warm-lift'}`}>
                   <div className="flex items-center justify-between">
                     <span className="font-display text-sm font-semibold text-or-patine">0{i + 1}</span>
                     {e.badge && <span className="rounded-full bg-bordeaux/12 px-2.5 py-1 text-2xs font-semibold text-bordeaux">{e.badge}</span>}

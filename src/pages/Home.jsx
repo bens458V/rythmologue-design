@@ -15,6 +15,22 @@ const ease = [0.22, 1, 0.36, 1]
 // Portrait local (robuste en prod) — substituable par le HD Wix sans autre changement.
 const HERO_PHOTO = '/dr_photo.jpeg'
 
+// v2.4 (H7) — CADRAGE du portrait hero : la tête touchait presque la nav (« À propos »
+// et le CTA lui passaient dessus). Tout le réglage vit ICI (la photo peut changer selon
+// le feedback de la Dr : ajuster ces 4 valeurs suffit, rien d'autre à toucher).
+//  · desktopY / mobileY : object-position vertical — 0% = on garde TOUT le haut de la
+//    photo (≈9 % de marge au-dessus de la tête dans dr_photo.jpeg), donc un max d'air.
+//  · desktopTop : le panneau photo desktop démarre N px sous le haut du hero (l'air
+//    supplémentaire sous la nav) — le fond flouté remplit derrière.
+//  · desktopFade : fondu vertical haut du panneau (px) — évite un bord net de la photo
+//    nette sur le fond flouté. La taille de la photo n'est PAS réduite (object-cover).
+const HERO_CROP = {
+  desktopY: '2%',
+  mobileY: '0%',
+  desktopTop: 40,
+  desktopFade: 72,
+}
+
 // Voile bordeaux dense à gauche → transparent à droite (texte blanc/or AAA), réf p2-immersif.
 const HERO_VEIL = {
   background:
@@ -197,9 +213,14 @@ export default function Home() {
             className="absolute inset-0 h-full w-full object-cover"
             style={{ transform: 'scale(1.5)', filter: 'blur(28px) saturate(.8) brightness(.7)' }}
           />
+          {/* v2.4 (H7) : panneau photo décalé de HERO_CROP.desktopTop px sous la nav +
+              object-position remonté à desktopY — de l'air au-dessus de la tête. Le fondu
+              vertical (mask sur l'IMG, cumulable avec le mask horizontal du conteneur)
+              dissout le bord haut de la photo nette dans le fond flouté. */}
           <div
-            className="absolute inset-y-0 right-0 w-[56%]"
+            className="absolute bottom-0 right-0 w-[56%]"
             style={{
+              top: HERO_CROP.desktopTop,
               WebkitMaskImage: 'linear-gradient(90deg,transparent 0%,#000 24%,#000 84%,transparent 100%)',
               maskImage: 'linear-gradient(90deg,transparent 0%,#000 24%,#000 84%,transparent 100%)',
             }}
@@ -208,7 +229,12 @@ export default function Home() {
               src={HERO_PHOTO}
               alt=""
               className="h-full w-full object-cover"
-              style={{ objectPosition: '55% 10%', filter: 'grayscale(.08) sepia(.10) contrast(1.02)' }}
+              style={{
+                objectPosition: `55% ${HERO_CROP.desktopY}`,
+                filter: 'grayscale(.08) sepia(.10) contrast(1.02)',
+                WebkitMaskImage: `linear-gradient(180deg,transparent 0,#000 ${HERO_CROP.desktopFade}px)`,
+                maskImage: `linear-gradient(180deg,transparent 0,#000 ${HERO_CROP.desktopFade}px)`,
+              }}
             />
           </div>
           <div className="absolute inset-0" style={HERO_VEIL} />
@@ -221,7 +247,9 @@ export default function Home() {
             alt="Dr Sana Amraoui, cardiologue rythmologue"
             className="h-[44vh] min-h-[300px] w-full object-cover"
             style={{
-              objectPosition: '50% 8%',
+              // v2.4 (H7) : 8% → mobileY (0%) — on garde tout le haut de la photo,
+              // l'air au-dessus de la tête sous la barre mobile.
+              objectPosition: `50% ${HERO_CROP.mobileY}`,
               WebkitMaskImage: 'linear-gradient(180deg,#000 58%,transparent 100%)',
               maskImage: 'linear-gradient(180deg,#000 58%,transparent 100%)',
             }}
@@ -360,7 +388,7 @@ export default function Home() {
               <Reveal key={c.slug} delay={i * 0.08} className={i === 0 ? 'md:col-span-2 lg:col-span-1' : ''}>
                 <Link
                   to={`/arythmies/${c.slug}`}
-                  className="group flex h-full flex-col justify-between rounded-xl2 border border-ardoise/8 bg-craie-pure p-7 shadow-card transition-all duration-200 hover:-translate-y-1 hover:border-bordeaux/40 hover:shadow-lift"
+                  className="frame-premium frame-premium-hover group flex h-full flex-col justify-between rounded-xl2 p-7 shadow-warm transition-all duration-200 hover:-translate-y-1 hover:shadow-warm-lift"
                 >
                   <div>
                     <h3 className="font-display text-2xl text-marine">{c.name}</h3>
@@ -461,7 +489,7 @@ export default function Home() {
           <div className="scroll-strip mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:overflow-visible">
             {articles.map((a, i) => (
               <Reveal key={a.slug} delay={i * 0.08} className="min-w-[78%] snap-start sm:min-w-[42%] md:min-w-0">
-                <Link to={`/blog/${a.slug}`} className="group flex h-full flex-col rounded-xl2 border border-ardoise/8 bg-craie-pure p-6 shadow-card transition-all duration-200 hover:-translate-y-1 hover:shadow-lift">
+                <Link to={`/blog/${a.slug}`} className="frame-premium frame-premium-hover group flex h-full flex-col rounded-xl2 p-6 shadow-warm transition-all duration-200 hover:-translate-y-1 hover:shadow-warm-lift">
                   <div className="flex items-center justify-between">
                     <span className={`rounded-full px-2.5 py-1 text-2xs font-semibold ${a.kind === 'Guide' ? 'bg-bordeaux/10 text-bordeaux' : 'bg-or/15 text-or-patine'}`}>{a.kind}</span>
                     <span className="font-sans font-medium text-[10px] uppercase tracking-eyebrow text-brume">{a.read}</span>
@@ -518,7 +546,7 @@ export default function Home() {
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {authority.map((m, i) => {
               const inner = (
-                <figure className="flex h-full flex-col rounded-xl2 border border-ardoise/8 bg-craie-pure p-6 shadow-card transition-all duration-200 hover:-translate-y-1 hover:shadow-lift">
+                <figure className="frame-premium frame-premium-hover flex h-full flex-col rounded-xl2 p-6 shadow-warm transition-all duration-200 hover:-translate-y-1 hover:shadow-warm-lift">
                   <span className="eyebrow">{m.tag}</span>
                   <blockquote className="mt-3 font-display text-xl text-marine">{m.title}</blockquote>
                   <figcaption className="mt-1 text-sm text-brume">{m.org}</figcaption>

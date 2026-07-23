@@ -35,7 +35,8 @@ export default function Faq() {
                   <h2 className="font-display text-2xl font-semibold text-marine sm:text-[1.75rem]">{g.cat}</h2>
                   <span aria-hidden className="mt-4 block h-px w-full bg-gradient-to-r from-or/70 via-or/35 to-transparent" />
                 </div>
-                <div className="divide-y divide-ardoise/10 border-b border-ardoise/10">
+                {/* v2.4 (H1) : hairlines OR (fin des filets gris neutres) — écho du filet or de chapitre. */}
+                <div className="divide-y divide-or/25 border-b border-or/30">
                   {g.items.map((f, ii) => (
                     <details key={f.q} className="group [&::-webkit-details-marker]:hidden">
                       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-sans text-lg font-semibold text-marine transition-colors hover:text-bordeaux sm:text-xl [&::-webkit-details-marker]:hidden">

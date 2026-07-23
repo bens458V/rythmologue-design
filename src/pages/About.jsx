@@ -82,7 +82,10 @@ export default function About() {
           position:sticky du portrait (§7). */}
       <Section className="bg-ivoire py-20 lg:py-24">
         <Container>
-          <div className="relative rounded-xl2 border border-bordeaux/10 bg-craie-soft/70 p-5 shadow-card sm:p-8 lg:p-10">
+          {/* v2.4 (H1/H6) : le panneau passe au frame-premium (--panel = équivalent opaque
+              de l'ancien craie-soft/70 sur ivoire) + ombre chaude — toujours SANS
+              overflow-hidden (sticky portrait, §7) ; le double-bg n'ajoute aucun wrapper. */}
+          <div className="frame-premium frame-premium--panel relative rounded-xl2 p-5 shadow-warm sm:p-8 lg:p-10">
             <span
               aria-hidden
               className="absolute inset-x-0 top-0 h-[3px] rounded-t-xl2 bg-gradient-to-r from-bordeaux via-or to-or/20"
@@ -156,8 +159,19 @@ export default function About() {
             <Reveal><Timeline title="Diplômes" items={diplomas} /></Reveal>
             <Reveal delay={0.1}><Timeline title="Expériences" items={experiences} /></Reveal>
           </div>
+          {/* v2.4 (H6) : la mention du jury (verbatim cliente INTOUCHABLE) n'est plus une
+              note de bas de page grise — encadré fin filet or, nœud or en losange (écho des
+              nœuds de timeline), phrase en Fraunces italique bordeaux. Alignée à gauche =
+              au pied de la colonne Diplômes. Sobre : aucun texte ajouté, ornements en
+              bordures/pseudo uniquement (textContent inchangé). */}
           <Reveal>
-            <p className="mt-10 text-sm text-brume">Tous ses diplômes ont été obtenus avec la mention félicitations du jury.</p>
+            <div className="relative mt-10 max-w-2xl rounded-card border border-or/45 bg-or/[0.07] px-5 py-4 sm:px-6">
+              <span
+                aria-hidden
+                className="absolute -left-[5px] top-1/2 h-2.5 w-2.5 -translate-y-1/2 rotate-45 bg-or shadow-[0_0_0_1px_rgba(154,117,38,0.4)]"
+              />
+              <p className="font-display text-[1.0625rem] italic leading-relaxed text-bordeaux">Tous ses diplômes ont été obtenus avec la mention félicitations du jury.</p>
+            </div>
           </Reveal>
         </Container>
       </Section>

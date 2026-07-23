@@ -47,8 +47,9 @@ export default function RevealList({ sections, idPrefix = 'rv', serif = true, va
 
   const cards = variant === 'cards'
 
+  // v2.4 (H1) : variante flat — hairlines OR (fin des filets gris neutres).
   return (
-    <div className={cards ? 'space-y-4' : 'divide-y divide-ardoise/10 border-y border-ardoise/10'}>
+    <div className={cards ? 'space-y-4' : 'divide-y divide-or/25 border-y border-or/30'}>
       {sections.map((s, i) => {
         const open = openSet.has(i)
         const panelId = `${idPrefix}-panel-${i}`
@@ -60,17 +61,19 @@ export default function RevealList({ sections, idPrefix = 'rv', serif = true, va
         if (cards) {
           return (
             <Reveal key={s.h} delay={i * 0.03}>
+              {/* v2.4 (H1) : carte au frame-premium (bordure dégradée bordeaux→or,
+                  ombre chaude) — le bord neutre bordeaux/12 et l'ombre grise partent. */}
               <div
                 id={s.id}
-                className={`scroll-mt-28 overflow-hidden rounded-xl2 border shadow-card transition-colors duration-300 ${
+                className={`frame-premium scroll-mt-28 overflow-hidden rounded-xl2 shadow-warm ${
                   hover ? 'rv-hovercard' : ''
-                } ${open ? 'border-bordeaux/25 bg-craie-soft' : 'border-bordeaux/12 bg-craie-pure'}`}
+                } ${open ? 'frame-premium--soft frame-premium--strong' : ''}`}
               >
                 <div className="relative">
                   <span
                     aria-hidden
                     className={`absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-bordeaux to-or transition-opacity duration-300 ${
-                      open ? 'opacity-100' : 'opacity-40'
+                      open ? 'opacity-100' : 'opacity-60'
                     }`}
                   />
                   <h2 className="m-0">

@@ -155,6 +155,50 @@
   }
   .link-underline:hover { background-size: 100% 1.5px; }
 
+  /* ═══ v2.4 (H1) — ENCADREMENT PREMIUM SIGNATURE ═══
+     Bordure fine en dégradé fondu bordeaux→or, appliquée PARTOUT où il y avait un bord
+     gris/neutre « tech générique ». Technique DOUBLE-BACKGROUND : le fond de carte est
+     peint en padding-box et le dégradé en border-box, sous un border 1px transparent.
+     → ZÉRO wrapper ajouté (aucun risque sticky/overflow, §7), compatible border-radius
+     (contrairement à border-image, qui l'ignore). Contrainte : le fond de carte se pilote
+     via --frame-bg (un utilitaire bg-* serait recouvert par la couche padding-box). */
+  .frame-premium {
+    --frame-bg: var(--color-craie);
+    border: 1px solid transparent;
+    /* --frame-bg est ENREGISTRÉE (@property, hors layer, en fin de fichier) : le fond
+       de carte fond en 300 ms à l'ouverture/survol. Le dégradé de BORDURE, lui, change
+       d'un coup (background-image non interpolable) — assumé, 1px à peine perceptible.
+       Navigateurs sans @property : changement instantané, aucun autre effet. */
+    transition: --frame-bg 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    background:
+      linear-gradient(var(--frame-bg), var(--frame-bg)) padding-box,
+      linear-gradient(
+        150deg,
+        rgba(123, 28, 66, 0.38) 0%,
+        rgba(158, 51, 88, 0.26) 28%,
+        rgba(201, 169, 110, 0.58) 60%,
+        rgba(201, 169, 110, 0.16) 100%
+      ) border-box;
+  }
+  /* Fonds déclinés : soft = carte ouverte/survolée · creme = carte lecteur vidéo (H2,
+     décliné du beige qui se fond dans les sections ivoire/sable) · panel = panneau About. */
+  .frame-premium--soft { --frame-bg: var(--color-craie-soft); }
+  .frame-premium--creme { --frame-bg: #fbf5ea; }
+  .frame-premium--panel { --frame-bg: #faf6ef; }
+  /* Renfort du dégradé — état ouvert (cartes repliables) ou survol (cartes-liens). */
+  .frame-premium--strong,
+  .frame-premium-hover:hover {
+    background:
+      linear-gradient(var(--frame-bg), var(--frame-bg)) padding-box,
+      linear-gradient(
+        150deg,
+        rgba(123, 28, 66, 0.55) 0%,
+        rgba(158, 51, 88, 0.4) 28%,
+        rgba(201, 169, 110, 0.8) 60%,
+        rgba(201, 169, 110, 0.32) 100%
+      ) border-box;
+  }
+
   /* Accordéon prose legacy (plus importé) — contenu TOUJOURS rendu dans le DOM (GEO),
      repli purement visuel. Règle v2.2 : plus AUCUN force-open desktop (le bloc
      @media ≥1024px qui dépliait tout a été retiré — source des pavés desktop). */
@@ -216,9 +260,20 @@
      tap continue d'ouvrir/fermer. Le clic reste prioritaire : une carte épinglée reste
      ouverte même sans survol. Mêmes ressorts d'animation que le clic (grid-rows / chevron). */
   @media (hover: hover) and (pointer: fine) {
+    /* v2.4 : les cartes sont passées au frame-premium (double-background) — un
+       background-color serait peint SOUS la couche padding-box et resterait invisible.
+       On pilote donc le fond via --frame-bg et on renforce le dégradé de bordure. */
     .rv-hovercard:hover {
-      border-color: rgba(123, 28, 66, 0.28) !important;
-      background-color: var(--color-craie-soft) !important;
+      --frame-bg: var(--color-craie-soft);
+      background:
+        linear-gradient(var(--frame-bg), var(--frame-bg)) padding-box,
+        linear-gradient(
+          150deg,
+          rgba(123, 28, 66, 0.55) 0%,
+          rgba(158, 51, 88, 0.4) 28%,
+          rgba(201, 169, 110, 0.8) 60%,
+          rgba(201, 169, 110, 0.32) 100%
+        ) border-box;
     }
     .rv-hovercard:hover .rv-clamp {
       display: block;
@@ -271,4 +326,13 @@
     .pc-card:hover .pc-reveal { grid-template-rows: 1fr; }
     .pc-card:hover .pc-chevron { transform: rotate(-135deg); }
   }
+}
+
+/* v2.4 (H1) — enregistrement de --frame-bg comme couleur : rend le fond des cartes
+   frame-premium interpolable (fondu 300 ms à l'ouverture/survol, cf. .frame-premium).
+   @property vit hors @layer (portée non-layerisée). Sans support : simple snap. */
+@property --frame-bg {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #fffdf9;
 }

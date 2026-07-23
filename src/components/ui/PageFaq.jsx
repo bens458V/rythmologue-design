@@ -26,7 +26,8 @@ export default function PageFaq({ path, items }) {
         </Reveal>
 
         <Reveal delay={0.05}>
-          <div className="mt-8 divide-y divide-ardoise/10 border-y border-ardoise/10">
+          {/* v2.4 (H1) : hairlines OR à la place des filets gris neutres. */}
+          <div className="mt-8 divide-y divide-or/25 border-y border-or/30">
             {faqs.map((f, i) => (
               <details key={f.q} className="group [&::-webkit-details-marker]:hidden">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-sans text-lg font-semibold text-marine transition-colors hover:text-bordeaux sm:text-xl [&::-webkit-details-marker]:hidden">

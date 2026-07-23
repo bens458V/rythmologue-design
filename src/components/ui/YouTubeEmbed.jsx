@@ -67,7 +67,7 @@ export default function YouTubeEmbed({ url = '', title = '', ratio = '16/9', cap
 
   if (!id) {
     return (
-      <div className="flex aspect-video items-center justify-center rounded-xl2 border border-marine/10 bg-craie-soft">
+      <div className="frame-premium frame-premium--creme flex aspect-video items-center justify-center rounded-xl2 shadow-warm">
         <span className="px-6 text-center font-sans text-2xs uppercase tracking-eyebrow text-brume">
           Vidéo à venir · {title}
         </span>
@@ -116,48 +116,69 @@ export default function YouTubeEmbed({ url = '', title = '', ratio = '16/9', cap
     </button>
   )
 
+  const hasBar = bar && meta
+  const hasCaption = captionTitle || caption
+
+  /* v2.4 (H2) — carte lecteur « encadrement premium » (retour Bens : « pas tech gris,
+     une couleur qui se fonde avec l'arrière-plan, un décliné du beige/blanc ») :
+     · bordure = dégradé fondu bordeaux→or (frame-premium, H1) + ombre chaude ;
+     · fond de carte CRÈME (--creme) qui se fond dans les sections ivoire/sable —
+       plus aucune zone grisâtre ;
+     · zone média sombre (la vidéo en a besoin) mais INSET dans un passe-partout crème
+       + liseré or fin : le cadre fond dans le beige, façon encadrement d'atelier ;
+     · hairline OR sous la barre de titre (plus de séparateur neutre), titre en Fraunces,
+       chaîne en petites capitales or-patine, durée or-patine tabulaire ;
+     · légende introduite par un filet or (langage eyebrow du site).
+     Mécanique façade v2.2/v2.3 INTACTE : 0 iframe au load, YT_META, letterbox FA. */
   return (
-    <figure className="overflow-hidden rounded-xl2 border border-bordeaux/15 bg-craie-pure shadow-card">
+    <figure className="frame-premium frame-premium--creme overflow-hidden rounded-xl2 shadow-warm">
       {/* Barre de titre du lecteur — métadonnées RÉELLES uniquement (YT_META). */}
-      {bar && meta && (
-        <div className="flex items-center gap-3 border-b border-bordeaux/8 bg-craie px-4 py-2.5 sm:px-5">
-          <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-bordeaux/10 ring-1 ring-bordeaux/20">
+      {hasBar && (
+        <div className="flex items-center gap-3 border-b border-or/25 px-4 py-3 sm:px-5">
+          {/* /8 hors échelle d'opacité Tailwind (classe non générée) → syntaxe crochets. */}
+          <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-bordeaux/[0.08] ring-1 ring-or/45">
             <svg viewBox="0 0 24 24" width="9" height="9" fill="#7B1C42" aria-hidden>
               <path d="M8 5.5v13l11-6.5z" />
             </svg>
           </span>
           <div className="min-w-0 flex-1">
-            <p className="truncate font-sans text-[13px] font-semibold leading-snug text-marine">{meta.title}</p>
-            <p className="mt-0.5 truncate font-sans text-2xs font-medium uppercase tracking-eyebrow text-brume">{meta.author}</p>
+            <p className="truncate font-display text-[15px] leading-snug text-marine">{meta.title}</p>
+            {/* Or profond #856520 (pas or-patine ≈3,9:1) : ≥4,5:1 AA sur le fond crème
+                #FBF5EA — c'est le ton déjà ciblé par la passe a11y or-texte actée (§6). */}
+            <p className="mt-0.5 truncate font-sans text-2xs font-medium uppercase tracking-eyebrow text-[#856520]">{meta.author}</p>
           </div>
-          <span className="shrink-0 font-sans text-xs tabular-nums text-brume">{meta.duration}</span>
+          <span className="shrink-0 font-sans text-xs font-medium tabular-nums text-[#856520]">{meta.duration}</span>
         </div>
       )}
 
-      <div className="relative aspect-video bg-encre">
-        {square ? (
-          <>
-            {/* Letterbox chaud (G3) : la vignette elle-même, cover + blur, sous le carré. */}
-            <img
-              src={thumb}
-              alt=""
-              aria-hidden
-              loading="lazy"
-              className="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-xl saturate-[0.85]"
-            />
-            <span aria-hidden className="absolute inset-0 bg-encre/45" />
-            <div className="absolute inset-y-0 left-1/2 aspect-square h-full -translate-x-1/2 overflow-hidden ring-1 ring-craie/15">
-              {media}
-            </div>
-          </>
-        ) : (
-          media
-        )}
+      {/* Passe-partout crème : le média est inset, liseré or fin autour de la zone sombre. */}
+      <div className={`px-3 pt-3 sm:px-4 sm:pt-4 ${hasCaption ? '' : 'pb-3 sm:pb-4'}`}>
+        <div className="relative aspect-video overflow-hidden rounded-card bg-encre ring-1 ring-or/30">
+          {square ? (
+            <>
+              {/* Letterbox chaud (G3) : la vignette elle-même, cover + blur, sous le carré. */}
+              <img
+                src={thumb}
+                alt=""
+                aria-hidden
+                loading="lazy"
+                className="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-xl saturate-[0.85]"
+              />
+              <span aria-hidden className="absolute inset-0 bg-encre/45" />
+              <div className="absolute inset-y-0 left-1/2 aspect-square h-full -translate-x-1/2 overflow-hidden ring-1 ring-craie/15">
+                {media}
+              </div>
+            </>
+          ) : (
+            media
+          )}
+        </div>
       </div>
 
       {/* Légende éditoriale intégrée À la carte (plus de légende orpheline dessous). */}
-      {(captionTitle || caption) && (
-        <figcaption className="border-t border-bordeaux/8 px-5 py-4">
+      {hasCaption && (
+        <figcaption className="px-5 pb-5 pt-4">
+          <span aria-hidden className="mb-3 block h-px w-10 bg-gradient-to-r from-or/70 to-transparent" />
           {captionTitle && <p className="font-display text-lg leading-snug text-marine">{captionTitle}</p>}
           {caption && <p className={`text-sm leading-relaxed text-brume ${captionTitle ? 'mt-1.5' : ''}`}>{caption}</p>}
         </figcaption>

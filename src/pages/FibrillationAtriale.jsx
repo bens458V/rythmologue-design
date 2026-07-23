@@ -147,7 +147,7 @@ export default function FibrillationAtriale() {
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {stats.map((s, i) => (
               <Reveal key={s.label} delay={i * 0.08}>
-                <div className="group relative h-full overflow-hidden rounded-xl2 border border-bordeaux/12 bg-craie-pure p-5 shadow-card transition-all duration-200 hover:-translate-y-1 hover:shadow-lift sm:p-6">
+                <div className="frame-premium group relative h-full overflow-hidden rounded-xl2 p-5 shadow-warm transition-all duration-200 hover:-translate-y-1 hover:shadow-warm-lift sm:p-6">
                   <span className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-or/60 to-transparent" aria-hidden />
                   <AnimatedStat {...s} />
                 </div>
@@ -196,7 +196,8 @@ export default function FibrillationAtriale() {
           <div className="grid gap-4 md:grid-cols-3">
             {forms.map((f, i) => (
               <Reveal key={f.name} delay={i * 0.08}>
-                <div className="h-full rounded-xl2 border border-ardoise/8 bg-craie-pure p-6 shadow-card transition-all duration-200 hover:-translate-y-1 hover:shadow-lift">
+                {/* v2.4 (H1) : bord gris ardoise/8 → frame-premium (dégradé bordeaux→or, ombre chaude) */}
+                <div className="frame-premium frame-premium-hover h-full rounded-xl2 p-6 shadow-warm transition-all duration-200 hover:-translate-y-1 hover:shadow-warm-lift">
                   <h3 className="font-display text-xl text-marine">{f.name}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-brume">{f.desc}</p>
                 </div>
@@ -233,7 +234,8 @@ export default function FibrillationAtriale() {
           <div className="mx-auto max-w-3xl space-y-4">
             {treatments.map((t, i) => (
               <Reveal key={t.title} delay={i * 0.06}>
-                <div className={`flex flex-col gap-4 rounded-xl2 border p-6 transition-all duration-200 sm:flex-row sm:items-center ${t.hot ? 'border-bordeaux/40 bg-bordeaux/[0.05] shadow-card' : 'border-ardoise/8 bg-craie-pure shadow-card hover:-translate-y-0.5 hover:shadow-lift'}`}>
+                {/* v2.4 (H1) : rangées neutres → frame-premium ; la carte accent (hot) garde son langage bordeaux */}
+                <div className={`flex flex-col gap-4 rounded-xl2 p-6 transition-all duration-200 sm:flex-row sm:items-center ${t.hot ? 'border border-bordeaux/40 bg-bordeaux/[0.05] shadow-card' : 'frame-premium frame-premium-hover shadow-warm hover:-translate-y-0.5 hover:shadow-warm-lift'}`}>
                   <span className={`font-display text-xl font-semibold ${t.hot ? 'text-bordeaux' : 'text-or-patine'}`}>{t.n}</span>
                   <div className="flex-1">
                     <h3 className="font-display text-xl text-marine">{t.title}</h3>

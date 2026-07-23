@@ -30,14 +30,16 @@ export default function SectionNav({ sections, className = '', sticky = true }) 
 
   return (
     <nav aria-label="Sommaire" className={`hidden lg:block ${className}`}>
-      {/* v2.2 : sommaire ENCADRÉ — carte plus claire que la section (fond chaud), bord fin,
-          padding généreux, coins du design system. Le sticky reste sur le wrapper interne. */}
+      {/* v2.2 : sommaire ENCADRÉ. v2.4 (H1) : la carte passe au frame-premium (bordure
+          dégradée bordeaux→or, ombre chaude, coin or bas-droit écho PhotoFrame). Le sticky
+          reste sur le wrapper interne — le frame ne rajoute AUCUN wrapper (double-bg). */}
       <div className={sticky ? 'sticky top-28' : ''}>
-        <div className="rounded-xl2 border border-bordeaux/12 bg-craie px-6 py-6 shadow-card">
+        <div className="frame-premium relative rounded-xl2 px-6 py-6 shadow-warm">
+          <span aria-hidden className="pointer-events-none absolute bottom-3 right-3 h-6 w-6 border-b border-r border-or/40" />
           <p className="mb-4 flex items-center gap-3 font-sans text-2xs font-medium uppercase tracking-eyebrow text-or-patine">
             <span className="h-px w-6 bg-or/60" aria-hidden />Sommaire
           </p>
-          <ul className="border-l border-ardoise/12">
+          <ul className="border-l border-or/30">
             {sections.map((s) => {
               const on = active === s.id
               return (
