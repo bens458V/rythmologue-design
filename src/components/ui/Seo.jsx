@@ -31,8 +31,9 @@ export const physicianSchema = {
   '@type': 'Physician',
   name: 'Dr Sana Amraoui',
   medicalSpecialty: 'Cardiology, Interventional Electrophysiology',
+  jobTitle: 'Cheffe d’unité au département de cardiologie et d’arythmie, Hôpital Américain de Paris',
   description:
-    'Rythmologue interventionnelle, cheffe d’unité à l’Hôpital Américain de Paris.',
+    'Rythmologue interventionnelle, cheffe d’unité au département de cardiologie et d’arythmie à l’Hôpital Américain de Paris.',
   url: 'https://www.rythmologue.fr',
   telephone: '+33755505258',
   alumniOf: [

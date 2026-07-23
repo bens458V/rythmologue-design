@@ -199,7 +199,7 @@ export default function Home() {
     <>
       <Seo
         path="/"
-        description="Le Dr Sana Amraoui, cardiologue rythmologue et cheffe d'unité à l'Hôpital Américain de Paris, traite la fibrillation atriale, assure le suivi par montres connectées et pratique l'ablation par cathéter, dont l'électroporation."
+        description="Le Dr Sana Amraoui, cardiologue rythmologue et cheffe d'unité au département de cardiologie et d'arythmie à l'Hôpital Américain de Paris, traite la fibrillation atriale, assure le suivi par montres connectées et pratique l'ablation par cathéter, dont l'électroporation."
         schema={physicianSchema}
       />
 
@@ -277,7 +277,7 @@ export default function Home() {
               </Reveal>
               <Reveal delay={0.5}>
                 <p className="mt-5 max-w-[46ch] text-lg text-craie/90">
-                  Dr Sana Amraoui · Cardiologue rythmologue · Cheffe d’unité au département de cardiologie et d’arythmie, Hôpital Américain de Paris et CEO <Link to="/cardio-check-up" className="font-semibold text-or-clair underline-offset-4 hover:underline">Cardio Check-Up</Link>.
+                  Dr Sana Amraoui · Cardiologue rythmologue · Cheffe d’unité au département de cardiologie et d’arythmie, <a href="https://www.american-hospital.org/trouver-un-medecin/sana-amraoui" target="_blank" rel="noopener noreferrer" className="font-semibold text-or-clair underline-offset-4 hover:underline">Hôpital Américain de Paris</a> et CEO <Link to="/cardio-check-up" className="font-semibold text-or-clair underline-offset-4 hover:underline">Cardio Check-Up</Link>.
                 </p>
               </Reveal>
               <Reveal delay={0.58}>
@@ -448,8 +448,9 @@ export default function Home() {
               <h2 className="mt-4 text-3xl sm:text-4xl">La précision de l’arythmie, la vision de la prévention</h2>
               <div className="mt-6 space-y-4 text-brume">
                 <p>
-                  Cheffe d’unité à l’Hôpital Américain de Paris, je traite les troubles du rythme par
-                  les techniques les plus avancées, dont l’électroporation.
+                  Cheffe d’unité au département de cardiologie et d’arythmie à l’Hôpital Américain de
+                  Paris, je traite les troubles du rythme par les techniques les plus avancées, dont
+                  l’électroporation.
                 </p>
                 <p>
                   Formée à Bordeaux, Londres et New York, diplômée en économie de la santé de la London

@@ -32,7 +32,7 @@ export default function Footer() {
         <div>
           <p className="font-display text-2xl font-semibold text-paper">Dr Sana Amraoui</p>
           <p className="mt-2 max-w-xs text-sm leading-relaxed text-paper/55">
-            Rythmologue interventionnelle. Cheffe d’unité, Hôpital Américain de Paris.
+            Rythmologue interventionnelle. Cheffe d’unité au département de cardiologie et d’arythmie, Hôpital Américain de Paris.
             Fondatrice de Cardio Check-Up.
           </p>
           <p className="mt-5 font-sans font-medium text-2xs uppercase tracking-eyebrow text-gold-soft">

@@ -44,6 +44,8 @@ const bioSections = [
 
 const experiences = [
   { year: '2020 – Présent', name: 'Cardiologue et Rythmologue | Cheffe d’unité', institution: 'département de cardiologie et d’arythmie, Hôpital Américain de Paris' },
+  // Ajout Dr 23/07 (M1d) — contenu verbatim, dates alignées sur le format des entrées existantes.
+  { year: '2018 – 2020', name: 'Fellowship à Londres et MBA à London School of Economics' },
   { year: '2012 – 2016', name: 'Chef de clinique de Rythmologie', institution: 'Hôpital Haut-Lévêque, Pessac' },
   { year: '2012', name: 'Fellowship', institution: 'St Thomas’ Hospital, Londres' },
   { year: '2008 – 2012', name: 'Interne en Cardiologie et maladies cardio-vasculaires', institution: 'Université Bordeaux-Segalen' },
@@ -56,6 +58,8 @@ const diplomas = [
   { year: '2012', name: 'Doctorat en sciences médicales', institution: 'Université Bordeaux Segalen' },
   { year: '2014', name: 'Master 2 en sciences de la vie et de la santé', institution: 'Université Paris 7 – Diderot' },
   { year: '2015', name: 'Diplôme interuniversitaire en Rythmologie, stimulation et défibrillation cardiaque', institution: 'Université Bordeaux Segalen' },
+  // Ajout Dr 23/07 (M1c) — intitulé/institution verbatim, habillage éditorial v2.6 (année en manchette).
+  { year: '2018', name: 'European certification in cardiac pacing', institution: 'European Heart Rhythm Association' },
   { year: '2021', name: 'Executive MSc in Health Economics, Outcomes and Management in Cardiovascular Sciences (MBA)', institution: 'London School of Economics and Political Science' },
 ]
 
@@ -63,7 +67,7 @@ export default function About() {
   return (
     <>
       <Seo path="/dr-sana-amraoui" title="Dr Sana Amraoui : parcours et expertise"
-        description="Rythmologue interventionnelle, cheffe d'unité à l'Hôpital Américain de Paris, fondatrice de Cardio Check-Up, diplômée de la London School of Economics."
+        description="Rythmologue interventionnelle, cheffe d'unité au département de cardiologie et d'arythmie à l'Hôpital Américain de Paris, fondatrice de Cardio Check-Up, diplômée de la London School of Economics."
         schema={physicianSchema} />
 
       <PageHero

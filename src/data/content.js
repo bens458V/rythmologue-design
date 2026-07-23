@@ -2,7 +2,7 @@
 // and the live-site audit. Kept structured so pages stay thin and GEO-friendly.
 
 export const credentials = [
-  { label: 'Cheffe d’unité', org: 'Hôpital Américain de Paris' },
+  { label: 'Cheffe d’unité au département de cardiologie et d’arythmie', org: 'Hôpital Américain de Paris' },
   { label: 'Executive MSc / MBA', org: 'London School of Economics' },
   { label: 'Fellowship', org: 'St Thomas’ Hospital · Londres' },
   { label: 'Fellowship', org: 'Columbia Memorial Health · NYC' },
@@ -298,7 +298,7 @@ export const articles = [
     "body": [
       {
         "type": "p",
-        "text": "Quand un trouble du rythme cardiaque résiste aux médicaments ou retentit sur la qualité de vie, la rythmologie interventionnelle propose une solution souvent décisive : l'ablation par cathéter. Derrière ce nom impressionnant se cache une technique éprouvée, mini-invasive, qui vise à corriger l'anomalie à sa source."
+        "text": "Quand un trouble du rythme cardiaque résiste aux médicaments ou retentit sur la qualité de vie, la rythmologie interventionnelle propose une solution souvent décisive : l'ablation par cathéter. Derrière ce nom impressionnant se cache une technique approuvée, mini-invasive, qui vise à corriger l'anomalie à sa source."
       },
       {
         "type": "h2",

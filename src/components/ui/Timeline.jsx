@@ -99,9 +99,11 @@ export default function Timeline({ flows, closing }) {
                   </span>
                   <div className="min-w-0 sm:pl-6">
                     <h3 className="inline font-display text-[0.9375rem] font-medium leading-normal tracking-normal text-marine">{it.name}</h3>
-                    <span className="ml-2 inline font-sans text-[0.6875rem] font-semibold uppercase leading-normal tracking-[0.12em] text-or-patine">
-                      {it.institution}
-                    </span>
+                    {it.institution && (
+                      <span className="ml-2 inline font-sans text-[0.6875rem] font-semibold uppercase leading-normal tracking-[0.12em] text-or-patine">
+                        {it.institution}
+                      </span>
+                    )}
                   </div>
                 </>
               )
