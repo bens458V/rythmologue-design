@@ -66,14 +66,14 @@ export default function EcgSignature({ className = '', height = 110, strokeWidth
     >
       <defs>
         {/* Fondu d'extrémités + intensité or par phase (objectBoundingBox : les offsets
-            suivent la largeur réelle du path, cf. RESOLVED_PHASES). */}
+            suivent la largeur réelle du path). v2.8 (M2) : le tracé raconte désormais
+            FA (moitié gauche) → rythme sinusal (moitié droite), cf. RESOLVED_PHASES —
+            or voilé pendant la fibrillation, or clair éclatant quand l'ordre revient. */}
         <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="var(--color-or)" stopOpacity="0" />
-          <stop offset="0.05" stopColor="var(--color-or)" stopOpacity="0.9" />
-          <stop offset={fibStart - 0.02} stopColor="var(--color-or)" stopOpacity="0.9" />
+          <stop offset="0" stopColor="rgb(var(--c-or-dim))" stopOpacity="0" />
           <stop offset={fibStart + 0.04} stopColor="rgb(var(--c-or-dim))" stopOpacity="0.68" />
-          <stop offset={fibEnd - 0.05} stopColor="rgb(var(--c-or-dim))" stopOpacity="0.68" />
-          <stop offset={fibEnd + 0.02} stopColor="var(--color-or-clair)" stopOpacity="1" />
+          <stop offset={fibEnd - 0.03} stopColor="rgb(var(--c-or-dim))" stopOpacity="0.68" />
+          <stop offset={fibEnd + 0.03} stopColor="var(--color-or-clair)" stopOpacity="1" />
           <stop offset="0.95" stopColor="rgb(var(--c-or-bright))" stopOpacity="1" />
           <stop offset="1" stopColor="rgb(var(--c-or-bright))" stopOpacity="0" />
         </linearGradient>

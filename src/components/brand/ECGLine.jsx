@@ -13,32 +13,82 @@ import { motion, useReducedMotion } from 'framer-motion'
 export const BASE = 60
 export const W = 1200
 
-// one regular PQRST beat, relative commands, ~200px wide
-const beat = 'h44 l9,-5 9,5 h8 l5,15 l7,-40 l7,34 l6,-10 h10 q9,-13 18,0 h26'
-// a chaotic FA segment — irregular, fast, low-amplitude tremor.
-// dy net = 0 sur le segment (∑dy = 0) → aucune dérive verticale quand il est
-// répété : le tracé reste centré sur BASE et ne sort plus du viewBox par le haut.
-const fib =
-  'l10,-8 8,14 9,-16 7,18 10,-20 8,16 9,-6 7,10 10,-18 8,8 9,-12 7,16 10,-10 8,6 9,-14 7,16'
+/* ═══ v2.8 (M2) — MORPHOLOGIE MÉDICALE (verdict Dr : l'ancien tracé « ne représente
+   pas un rythme cardiaque » ; les segments `beat`/`fib` en zigzag sont RETIRÉS).
+   Deux primitives crédibles, ondes ARRONDIES (quadratiques), jamais de ligne plate
+   prolongée (asystolie interdite) :
+   — CYCLE SINUSAL (120px, R-R constant) : onde P arrondie (bosse ~6px) → QRS fin
+     (q discrète 7px, R haute 42px, s petite sous la ligne) → segment ST court →
+     onde T arrondie (~8px) → repos court. ∑dy = 0 (aucune dérive verticale).
+   — FIBRILLATION ATRIALE : AUCUNE onde P ; ligne de base = ondes f (petites
+     oscillations arrondies serrées, amplitudes ET largeurs inégales, tables fixes
+     déterministes) ; QRS fins et hauts (hauteur légèrement variable, comme en
+     clinique) à intervalles R-R FRANCHEMENT irréguliers (ratios ≈ 0.7 / 1.3 /
+     0.55 / 1.1 / 0.9 du R-R moyen) ; petite onde T arrondie après chaque QRS. */
 
-// Bornes des 3 phases du path `resolved` en fraction de sa largeur (2 beats ≈ 298px,
-// 4 fib ≈ 544px, 2 beats ≈ 298px sur 1140px) — utilisées par EcgSignature pour caler
-// le dégradé d'intensité or phase par phase.
-export const RESOLVED_PHASES = { fibStart: 298 / 1140, fibEnd: 842 / 1140 }
+// Cycle P-QRS-T complet — 120px : h12 · P(18) · h8 · QRS(16) · h10 · T(26) · h30.
+const SINUS = 'h12 q9,-12 18,0 h8 l3,7 5,-49 5,48 3,-6 h10 q13,-17 26,0 h30 '
+const SINUS_W = 120
+
+// Ondes f — bosses quadratiques revenant à la ligne de base, hauteur/largeur inégales.
+const F_AMP = [4, -3, 5, -2, 3, -5, 2, -4, 5, -3, 4, -2]
+const F_W = [9, 7, 11, 8, 10, 7, 9, 12, 8, 10, 7, 9]
+function fWaves(width, i0 = 0) {
+  let d = ''
+  let x = 0
+  let i = i0
+  while (x + 6 <= width) {
+    const w = Math.min(F_W[i % F_W.length], width - x)
+    const a = F_AMP[i % F_AMP.length]
+    d += `q${w / 2},${-a} ${w},0 `
+    x += w
+    i += 1
+  }
+  if (x < width) d += `h${width - x} ` // reliquat < 6px, imperceptible
+  return d
+}
+
+// Segment FA de largeur donnée : ondes f + QRS (R variable) + T, R-R irréguliers.
+const RR = [74, 137, 58, 116, 95] // ratios ≈ 0.7 / 1.3 / 0.55 / 1.1 / 0.9 du moyen
+const R_H = [47, 44, 50, 45, 48]
+const QRS_T_W = 36 // QRS 16px + T 20px
+function fibSegment(width) {
+  let d = fWaves(28)
+  let x = 28
+  let i = 0
+  while (x + QRS_T_W <= width) {
+    const r = R_H[i % R_H.length]
+    d += `l3,6 5,${-r} 5,${r - 1} 3,-5 q10,-13 20,0 `
+    x += QRS_T_W
+    const gap = Math.min(RR[i % RR.length] - QRS_T_W, width - x)
+    if (gap > 0) {
+      d += fWaves(gap, i * 3)
+      x += gap
+    }
+    i += 1
+  }
+  if (x < width) d += fWaves(width - x, 7)
+  return d
+}
+
+// Bornes de phase du path `resolved` (fraction de largeur) — demande Dr 23/07 :
+// MOITIÉ GAUCHE = FA, MOITIÉ DROITE = rythme sinusal (avant/après traitement).
+// Utilisées par EcgSignature pour caler l'intensité or (voilée en FA, claire après).
+export const RESOLVED_PHASES = { fibStart: 0, fibEnd: 0.5 }
 
 export function buildPath(variant) {
   let d = `M0,${BASE} `
   if (variant === 'irregular') {
-    for (let i = 0; i < 7; i++) d += fib + ' '
+    d += fibSegment(W)
   } else if (variant === 'resolved') {
-    // v2.3 (G1) : le tracé raconte VRAIMENT les 3 phases promises par la légende home —
-    // rythme sinusal propre → fibrillation chaotique → rythme sinusal retrouvé.
-    // (Avant : 4×fib + 4×beat = il COMMENÇAIT en pleine FA et n'avait que 2 phases.)
-    for (let i = 0; i < 2; i++) d += beat + ' '
-    for (let i = 0; i < 4; i++) d += fib + ' '
-    for (let i = 0; i < 2; i++) d += beat + ' '
+    // Lecture gauche → droite = avant/après traitement : FA sur la moitié gauche,
+    // rythme sinusal régulier (cadence plus posée) sur la moitié droite. Transition
+    // sobre au point médian : le dernier battement irrégulier laisse simplement
+    // place au premier cycle P-QRS-T propre.
+    d += fibSegment(W / 2)
+    for (let i = 0; i < W / 2 / SINUS_W; i++) d += SINUS
   } else {
-    for (let i = 0; i < 6; i++) d += beat + ' '
+    for (let i = 0; i < W / SINUS_W; i++) d += SINUS
   }
   return d.trim()
 }

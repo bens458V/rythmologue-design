@@ -48,7 +48,7 @@ export default function RevealList({ sections, idPrefix = 'rv', serif = true, va
   // pour la serif). Défaut 'sans' = Inter (pages cliniques : lisibilité médicale).
   const proseCls = `${
     face === 'serif'
-      ? '[&_p]:font-display [&_p]:text-[1.125rem] [&_p]:leading-[1.66] [&_p]:text-ardoise'
+      ? '[&_p]:font-display [&_p]:text-[1.1875rem] [&_p]:leading-[1.62] [&_p]:text-ardoise'
       : serif
         ? '[&_p]:font-sans [&_p]:text-[1.0625rem] [&_p]:leading-[1.75] [&_p]:text-ardoise'
         : '[&_p]:leading-relaxed [&_p]:text-ardoise'

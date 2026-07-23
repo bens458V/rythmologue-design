@@ -36,7 +36,8 @@ function LogoMark({ className = '' }) {
   return (
     <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden className={className}>
       <rect x="1" y="1" width="34" height="34" rx="8" fill="none" stroke="currentColor" strokeOpacity="0.35" />
-      <path d="M5 18h5l2-6 4 12 3-8 2 4h10" fill="none" stroke="rgb(var(--c-logo-ecg))" strokeWidth="2"
+      {/* v2.8 (M2) : glyphe = micro-QRS (déclinaison de la nouvelle signature), fin du zigzag. */}
+      <path d="M5 18h6l1.5 2 2.5-12 2.5 13 1.5-3h12" fill="none" stroke="rgb(var(--c-logo-ecg))" strokeWidth="2"
         strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )

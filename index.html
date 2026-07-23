@@ -6,28 +6,31 @@
     <meta name="theme-color" content="#FFFDF9" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!-- v2.5 (I5) — bascule Palette B « Forêt & Or » (proposition, A bordeaux = défaut).
-         Mécanisme DEV, discret, zéro UI : `?palette=b` sur n'importe quelle URL active la
-         palette B et la PERSISTE (localStorage) pour toute la navigation SPA ; `?palette=a`
-         revient au défaut. Inline AVANT la feuille de styles → aucun flash. -->
+    <!-- v2.8 (M3) — palette « CCU » = DÉFAUT (directive Maneesh : couleurs alignées sur
+         cardio-check-up.com). `?palette=a` (bordeaux v2.5) et `?palette=b` (forêt & or)
+         restent commutables en interne pour comparaison (persistance localStorage,
+         retour défaut : `?palette=ccu`). Inline AVANT la feuille de styles → aucun flash. -->
     <script>
       ;(function () {
         try {
           var q = new URLSearchParams(location.search).get('palette')
-          if (q === 'a' || q === 'b') localStorage.setItem('palette', q)
-          if (localStorage.getItem('palette') === 'b') document.documentElement.dataset.palette = 'b'
-        } catch (e) {}
+          if (q === 'a' || q === 'b' || q === 'ccu') localStorage.setItem('palette', q)
+          var p = localStorage.getItem('palette') || 'ccu'
+          if (p !== 'a') document.documentElement.dataset.palette = p
+        } catch (e) {
+          document.documentElement.dataset.palette = 'ccu'
+        }
       })()
     </script>
 
-    <!-- Fonts: Source Serif 4 (display + chiffres/années — v2.5 I2 : remplace Fraunces,
-         jugée « too bookish and cute » par Maneesh ; serif éditoriale institutionnelle,
-         axes ital+opsz+wght 400..600 = graisses/italiques réellement utilisées) ·
-         Inter (corps + labels petites capitales). Space Mono retiré (v2). -->
+    <!-- Fonts v2.8 (M3, directive Maneesh « font to be same as cardio-check-up.com ») :
+         Cormorant Garamond = display (relevé live CCU : titres 600 ; poids chargés
+         400/500/600 + italique 400 = usages réels — CCU l'auto-héberge en woff2, ici
+         Google Fonts, mêmes familles/poids) · Inter (corps, comme CCU). -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 

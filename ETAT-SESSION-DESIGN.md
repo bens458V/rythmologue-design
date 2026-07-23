@@ -1873,3 +1873,158 @@ dépendance. Validation : `npm run build && npx vite preview --port 5180 --stric
   or-patine semibold ≥19px (large text, ≈3,5:1 ≥ 3:1 AA large — dans la dette connue
   mais au-dessus du seuil large) · rail sommaire holter/FA au sticky interne inerte
   (hérité, à traiter si souhaité).
+
+## 21. Session V2.8 « Retours Dr + rebrand CCU » (2026-07-23)
+
+**Run 100 % LOCAL** (zéro `vercel`, zéro `git push`), branche `bens/polish-v2.5`,
+**DEUX commits** au-dessus de v2.7 (`1ff999f`) : `content(v2.8)` = `629bd79` puis
+`design(v2.8)`. Entrées : **feedback ÉCRIT de la Dr Amraoui du 23/07** (source
+d'autorité du lot — gel de contenu PARTIELLEMENT levé, uniquement pour les deltas
+M1 a→e) + 2 directives Maneesh (couleurs/polices = cardio-check-up.com ; tracé ECG
+remplacé sur tout le site).
+
+### M1 — Contenu Dr (commit `content(v2.8)` 629bd79)
+a) **Byline hero home** : le texte cible (« …Cheffe d'unité au département de
+   cardiologie et d'arythmie, Hôpital Américain de Paris et CEO Cardio Check-Up »)
+   était DÉJÀ en place depuis v2 — delta appliqué = « Hôpital Américain de Paris »
+   devient lien EXTERNE (american-hospital.org/trouver-un-medecin/sana-amraoui,
+   `target="_blank" rel="noopener noreferrer"`), même langage discret que le lien
+   interne /cardio-check-up existant (or-clair semibold, hover souligné — 11,3:1
+   sur le hero). Vérifié au CDP (attributs + routes).
+b) **Titre harmonisé** « Cheffe d'unité au département de cardiologie et
+   d'arythmie » — inventaire COMPLET des occurrences : l'ancienne forme « cheffe
+   d'unité de rythmologie » n'existait NULLE PART dans ce worktree ; les formes
+   COURTES « cheffe d'unité à l'Hôpital Américain » ont été harmonisées :
+   `Seo.jsx` (physicianSchema.description + **ajout d'un champ `jobTitle`**, le
+   schéma n'en avait pas), `Footer.jsx` (signature), `content.js` (credentials[0],
+   donnée NON consommée par les pages — harmonisée par cohérence), About.jsx
+   (meta description), Home.jsx (meta description + bio « je traite les troubles
+   du rythme… »), `index.html` (meta description). Déjà conformes (aucun
+   changement) : byline home, hero About (answer), chapô carte-portrait About,
+   entrée Expériences 2020–Présent.
+c) **Diplômes** : + « European certification in cardiac pacing » / EHRA — **2018**,
+   inséré entre 2015 et 2021 (habillage v2.6 inchangé : année en manchette,
+   intitulé display, institution en caption). Aucun autre diplôme modifié.
+d) **Expériences** : + « Fellowship à Londres et MBA à London School of
+   Economics » — **2018 – 2020** (format de dates aligné sur les entrées
+   existantes, « 2018/2020 » écrit par la Dr), inséré entre « 2020 – Présent » et
+   « 2012 – 2016 ». Entrée SANS institution → `Timeline.jsx` rend le caption
+   institution conditionnel (aucun span vide).
+e) **Blog ablation** : « une technique éprouvée » → « une technique **approuvée** »
+   (sa demande porte « aprouvée », coquille corrigée à deux p). Un seul mot.
+f) L'accroche « Redonner au cœur son juste rythme. » est RESTÉE en place (swap
+   ultérieur v2.8.x après validation cliente).
+**Preuve** : dumps textContent 19 routes (17 + article ablation + blog) avant/après
+→ diff = EXACTEMENT ces deltas (home : bio harmonisée ; about : 2 ajouts ;
+article : 1 mot ; 16 routes : diff VIDE). Diffs conservés en scratchpad de session.
+
+### M2 — ECG signature FA → sinusal (commit `design(v2.8)`)
+Verdict Dr : l'ancien tracé « ne représente pas un rythme cardiaque ». Les
+primitives `beat`/`fib` en zigzag d'`ECGLine.buildPath` sont RETIRÉES, remplacées
+par une morphologie médicale (ondes ARRONDIES en quadratiques, ∑dy=0, jamais de
+plat prolongé = pas d'asystolie) :
+- **Cycle sinusal** (120 px, R-R constant) : P arrondie (~6 px) → QRS fin (q 7 px,
+  R 42 px, s sous la ligne) → ST court → T arrondie → repos court.
+- **Segment FA** : AUCUNE onde P ; ondes f = petites bosses quadratiques serrées à
+  amplitudes/largeurs inégales (tables fixes déterministes) ; QRS fins et hauts à
+  hauteur légèrement variable ; **R-R franchement irréguliers** (74/137/58/116/95 px
+  ≈ ratios 0.7/1.3/0.55/1.1/0.9 du moyen) ; petite T arrondie après chaque QRS.
+- **`resolved` = LA signature demandée** : moitié gauche FA → moitié droite
+  sinusal (lecture avant/après traitement), transition sobre au point médian.
+  `RESOLVED_PHASES` → {0, 0.5} ; le dégradé d'`EcgSignature` raconte or voilé
+  (FA) → or clair/éclatant (sinusal). Dessin progressif au scroll CONSERVÉ
+  (prouvé : dashoffset 2337 → 628 en vue) + reduced-motion statique complet.
+- `calm` = cycles sinusaux · `irregular` = FA pure.
+**Inventaire « across the website » (exhaustif, zéro survivance)** — tout passe
+par `buildPath` + 2 glyphes redessinés :
+1. Home hero byline (`resolved`) ; 2. Home #approche : texture `calm` + `resolved`
+loop ; 3. Home bande traitements : `EcgSignature` (resolved, scroll) — la LÉGENDE
+sous le titre (« part d'un rythme normal, traverse la fibrillation… », copie
+DESIGN équipe décrivant l'ancien décor 3 phases) devenait factuellement FAUSSE →
+alignée : « Le tracé ci-dessus part d'une fibrillation, puis retrouve son ordre :
+l'image même de ce que permet une prise en charge bien menée. » (SEUL texte modifié
+hors deltas Dr — chrome descriptif du décor, à signaler à la relecture) ;
+4. `EcgRail` (ablation/palpitations/prevention/légal/404) : `calm` + `resolved` ;
+5. `PageHero` toutes pages internes (variant par page : calm/irregular/resolved) ;
+6. Footer : `calm` — sa couleur SARCELLE #2E8A8F (hors palette) passe à la famille
+or (`--c-ecg-footer` → canaux or, toutes palettes) ; 7. About filigrane panneau :
+`calm` or ; 8. Décor defibrillateur (`PAGE_DECOR` ecg) : `irregular` ;
+9. `PulseMarker` (puces listes Simple/Ablation) : zigzag → micro-QRS crédible ;
+10. Logo nav (`LogoMark`) : zigzag → micro-QRS. Aucun remplacement par filet
+neutre nécessaire : chaque occurrence décline la nouvelle signature.
+
+### M3 — Rebrand CCU (même commit)
+**Relevé d'identité sur le site LIVE cardio-check-up.com** (curl HTML +
+`/assets/index-B1adhE96.css` + rendu headless computed, 23/07/2026, consigné AVANT
+application ; relevé complet : scratchpad `ccu/releve-computed.json` + capture) :
+- **Polices** : display **Cormorant Garamond** (h1 72px/600, h2 48px/600 ; poids
+  hébergés 400i/400/500/600/700, woff2 AUTO-HÉBERGÉS) · corps **Inter** (300–700) ·
+  variables `--font-display`/`--font-sans`.
+- **Couleurs** (`--color-*`) : burgundy **#7B1C42** / burgundy-deep **#5C1030**
+  (= NOS bordeaux, IDENTIQUES — la palette A venait déjà de là) · gold **#C9A96E**
+  (= notre or) · gold-deep **#7A5D28** · cream **#F5F0E8** (body) · cream-soft
+  **#EFE7D8** · offwhite **#FAF7F2** · ink **#2C1810** (texte, brun chaud) · muted
+  **#6C6458** · **signal #C0392B / signal-deep #A93226** = le CTA rouge « Prendre
+  rendez-vous » (rounded-full, Inter 600, hover assombrit).
+**Application** :
+1. **Palette `ccu` = DÉFAUT** — bloc `html[data-palette='ccu']` dans globals.css
+   (canaux surchargés : action rouge signal, fonds cream/offwhite, ink/muted
+   chauds, or-patine → gold-deep) ; script index.html : défaut `ccu`,
+   **`?palette=a` (bordeaux v2.5) et `?palette=b` (forêt) INTACTS et commutables**
+   (vérifié au CDP : bascule + persistance + retour).
+2. **Typo** : `font-display` → Cormorant Garamond (tailwind + .exergue
+   globals.css) ; Google Fonts `ital,wght@0,400;0,500;0,600;1,400` + Inter
+   400–700 (poids réellement utilisés uniquement ; CCU auto-héberge, nous restons
+   sur Google Fonts — mêmes familles/poids, différence documentée). **h1–h3 passent
+   en graisse 600 par défaut** (la graisse des titres CCU ; Cormorant 400 serait
+   spectrale). **Compensation optique** (hauteur d'x Cormorant < Source Serif 4) :
+   années Timeline 13→15px, intitulés 15→17px, corps serif About 18→19px, chapô
+   carte-portrait 15→17px.
+3. **Dérivés** : CTA/action → rouge signal partout (token unique v2.5) ; hovers
+   → signal-deep (CCU assombrit, remplace l'éclaircissement v2.5) ; frame-premium,
+   ECG, focus rings, ::selection → inchangés car déjà en canaux bordeaux/or =
+   les canaux CCU. Chasse hex : zéro couleur en dur restante (seuls des masques
+   alpha #000). Bandes sombres/heros : restent la déclinaison bordeaux-noir de
+   burgundy-deep (CCU n'a pas d'équivalent sombre — choix documenté).
+4. **AA (calculés, 18 paires — TOUTES ≥ 4,5:1)** : blanc/action 5,4 · hover 6,6 ·
+   action sur craie 5,1 / sur cream 4,8 · ink titres/cream 14,9 · corps/craie 15,8 ·
+   muted/cream 5,1 · **or-patine (gold-deep)/cream 5,4 · /sable 5,0 · /panel 4,9 —
+   la DETTE OR-PATINE HISTORIQUE (§6, ≈3,9:1) est SOLDÉE en palette ccu** ·
+   liens byline or-clair/hero 11,3 · aucun token CCU n'a dû être corrigé.
+
+### Vérifications V2.8 (toutes vertes, build final)
+- **Dumps 19 routes** : avant→après = deltas M1 exacts + légende ECG home (M2),
+  RIEN d'autre. **Gelés stricts byte-identiques** (checksums avant/après App.jsx,
+  site.js, vercel.json) ; content.js/Seo.jsx modifiés UNIQUEMENT au commit
+  content(v2.8), diffs archivés. Aucune commande vercel/push.
+- **Smoke 57/57** (19 routes × 390/768/1440) : 0 erreur console, 0 overflow
+  (scrollWidth = largeur).
+- **CDP** : EcgSignature dessin au scroll (2337→628) + statique reduced-motion ·
+  K2 tap mobile (repos replié h=0, 1er tap ouvre complet, clamp levé) · palettes
+  ccu/a/b (bascule + persistance) · liens byline (externe _blank
+  noopener+noreferrer, interne /cardio-check-up).
+- **Captures `_captures-v28/`** (non suivi) : home hero 1440+390 (byline liée +
+  nouvel ECG + CTA rouge), bande signature 1440, About parcours 1440+390 (2 ajouts
+  visibles, chronologie et mention jury OK), article ablation 1440+390 (le mot),
+  FA hero, types, cardio-check-up 390.
+
+### Fichiers V2.8
+Commit content(v2.8) `629bd79` (7) : index.html, Footer.jsx, Seo.jsx, Timeline.jsx
+(caption conditionnel), content.js, About.jsx, Home.jsx.
+Commit design(v2.8) (11) : index.html (palette défaut + fonts), tailwind.config.js
+(font-display), globals.css (palette ccu + ecg-footer or + h1-h3 600 + exergue),
+ECGLine.jsx (réécrit — morphologie médicale), EcgSignature.jsx (dégradé 2 phases),
+PulseMarker.jsx (micro-QRS), Navbar.jsx (logo micro-QRS), Timeline.jsx,
+RevealList.jsx, PortraitCard.jsx (compensations Cormorant), Home.jsx (légende ECG
++ commentaire) (+ ce doc). Aucun nouveau composant, aucune dépendance.
+
+### Restant après V2.8
+- Review Bens sur localhost puis PREVIEW faite par Bens (jamais par l'agent).
+- **Signaler à la relecture** : la légende ECG home reformulée (seul texte hors
+  deltas Dr — chrome design descriptif, cf. M2.3) · le champ `jobTitle` ajouté au
+  JSON-LD · l'entrée expérience 2018–2020 laissée sans caption institution (phrase
+  Dr verbatim entière en intitulé).
+- Accroche home : swap en attente de la validation cliente (v2.8.x).
+- Décisions §9 inchangées · point Maneesh « visible content » toujours gelé côté
+  contenu · dette or-patine : soldée en palette ccu (défaut), subsiste telle quelle
+  en palettes a/b (comparaison interne uniquement).

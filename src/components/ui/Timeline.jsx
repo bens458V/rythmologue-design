@@ -94,11 +94,13 @@ export default function Timeline({ flows, closing }) {
                 'grid grid-cols-1 gap-y-0.5 rounded-card py-2.5 transition-colors duration-200 hover:bg-or/[0.06] sm:grid-cols-[8.5rem_1fr] sm:gap-y-0'
               const rowInner = (
                 <>
-                  <span className="font-display text-[0.8125rem] font-semibold leading-snug tracking-tight text-bordeaux sm:pr-6 sm:pt-[3px] sm:text-right">
+                  {/* v2.8 (M3) : tailles +1 cran — Cormorant Garamond (typo CCU) a une
+                      hauteur d'x plus petite que Source Serif 4, compensation optique. */}
+                  <span className="font-display text-[0.9375rem] font-semibold leading-snug tracking-tight text-bordeaux sm:pr-6 sm:pt-[2px] sm:text-right">
                     {it.year}
                   </span>
                   <div className="min-w-0 sm:pl-6">
-                    <h3 className="inline font-display text-[0.9375rem] font-medium leading-normal tracking-normal text-marine">{it.name}</h3>
+                    <h3 className="inline font-display text-[1.0625rem] font-medium leading-normal tracking-normal text-marine">{it.name}</h3>
                     {it.institution && (
                       <span className="ml-2 inline font-sans text-[0.6875rem] font-semibold uppercase leading-normal tracking-[0.12em] text-or-patine">
                         {it.institution}

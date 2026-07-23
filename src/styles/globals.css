@@ -67,7 +67,9 @@
     --c-shadow-cool: 43 86 114;
     --c-shadow-warm: 123 28 66;
     /* Décor hors palette stricte */
-    --c-ecg-footer: 46 138 143;     /* #2E8A8F — tracé ECG décoratif du footer (op. 25) */
+    --c-ecg-footer: 201 169 110;    /* v2.8 (M2) : le tracé ECG du footer rejoint la famille
+                                       or (avant #2E8A8F sarcelle, hors palette — zéro
+                                       survivance de l'ancien langage ECG, toutes palettes) */
     --c-logo-ecg: 203 179 136;      /* #CBB388 — glyphe ECG du logo nav */
 
     /* — Héx dérivés, consommés par les composants (SVG stroke, styles inline, CSS) — */
@@ -141,6 +143,44 @@
     --c-shadow-warm: 30 68 56;      /* portées chaudes → dominante forêt */
   }
 
+  /* ═══ v2.8 (M3) — PALETTE « CCU » (DÉFAUT — directive Maneesh 23/07 : « Color and
+     font to be same as cardio-check-up.com », same brands across). Relevé sur le site
+     LIVE cardio-check-up.com (HTML + /assets/index-B1adhE96.css, 23/07/2026) :
+     · burgundy #7B1C42 / deep #5C1030 = NOS bordeaux, à l'identique (rien à changer) ;
+     · gold #C9A96E = NOTRE or, à l'identique · gold-deep #7A5D28 (texte or AA sur clair
+       — remplace or-patine #9A7526 : SOLDE la dette AA §6 en palette ccu, 5,4:1) ;
+     · fonds : cream #F5F0E8 (body) · cream-soft #EFE7D8 · offwhite #FAF7F2 (cartes) ;
+     · texte : ink #2C1810 (encre BRUNE chaude, titres et corps) · muted #6C6458 ;
+     · action : signal #C0392B / hover signal-deep #A93226 (le CTA rouge CCU
+       « Prendre rendez-vous » — blanc dessus 5,4:1 / 6,2:1, AA) ;
+     · typo : display Cormorant Garamond (titres 600) · corps Inter — cf. index.html
+       + tailwind.config.js (la typo n'est pas scopée palette : c'est LA typo du site).
+     Les bandes sombres/heros restent la déclinaison bordeaux-noir de burgundy-deep
+     (CCU n'a pas d'équivalent sombre ; hérité de :root, cohérent marque).
+     `?palette=a` (bordeaux v2.5) et `?palette=b` (forêt & or) restent commutables en
+     interne pour comparaison — blocs ci-dessus/dessous INCHANGÉS. */
+  html[data-palette='ccu'] {
+    --c-action: 192 57 43;          /* #C0392B — CTA rouge signal CCU (blanc 5,4:1) */
+    --c-action-hover: 169 50 38;    /* #A93226 — hover CCU (assombrit, blanc 6,2:1) */
+    --c-or-patine: 122 93 40;       /* #7A5D28 — gold-deep CCU, texte or AA sur clair */
+    --c-or-profond: 111 84 35;      /* #6F5423 — décliné un cran plus profond */
+    --c-craie: 250 247 242;         /* #FAF7F2 — offwhite CCU (cartes, texte sur sombre) */
+    --c-craie-soft: 245 240 232;    /* #F5F0E8 — cream (hover de carte) */
+    --c-ivoire: 245 240 232;        /* #F5F0E8 — cream = fond de section (body CCU) */
+    --c-sable: 239 231 216;         /* #EFE7D8 — cream-soft = fond alterné */
+    --c-creme: 248 243 232;         /* #F8F3E8 — carte lecteur, décliné cream */
+    --c-panel: 239 229 208;         /* #EFE5D0 — panneau About, un cran plus dense */
+    --c-halo-top: 249 245 236;      /* dégradé .bg-ivoire-halo décliné cream */
+    --c-halo-bot: 239 231 214;
+    --c-navy: 44 24 16;             /* #2C1810 — ink CCU : titres (14,9:1 sur cream) */
+    --c-navy-soft: 90 74 60;        /* #5A4A3C — décliné chaud (texte fantôme) */
+    --c-ardoise: 44 24 16;          /* #2C1810 — corps de texte = ink CCU */
+    --c-ardoise-soft: 74 58 46;     /* #4A3A2E */
+    --c-brume: 108 100 88;          /* #6C6458 — muted CCU (légendes) */
+    --c-brume-light: 154 145 134;   /* #9A9186 */
+    --c-shadow-cool: 90 74 60;      /* ombres froides → brun chaud (plus aucun acier) */
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
@@ -164,9 +204,11 @@
 
   ::selection { background: var(--color-bordeaux); color: #fff; }
 
-  /* Display face — Source Serif 4 (v2.5 I2). Titres = navy (marine, TEXTE structurel). */
+  /* Display face — Cormorant Garamond (v2.8 M3, typo CCU). Titres = marine (canal navy —
+     ink brun en palette ccu). Graisse 600 par défaut : c'est la graisse des titres du
+     site CCU relevée en live (Cormorant 400 serait spectrale aux corps de titre). */
   h1, h2, h3 {
-    @apply font-display text-marine;
+    @apply font-display font-semibold text-marine;
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
@@ -190,7 +232,7 @@
   .exergue::before,
   .exergue::after {
     position: absolute;
-    font-family: 'Source Serif 4', Georgia, serif;
+    font-family: 'Cormorant Garamond', Georgia, serif; /* v2.8 (M3) : typo display CCU */
     font-size: 3.75rem;
     line-height: 1;
     color: rgb(var(--c-or) / 0.55);

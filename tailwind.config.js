@@ -43,12 +43,10 @@ export default {
         slate: { DEFAULT: v('--c-brume'), light: v('--c-brume-light') },                 // → brume
       },
       fontFamily: {
-        // v2.5 (I2) : Source Serif 4 remplace Fraunces (feedback Maneesh « too bookish and
-        // cute. the site has to be authoritative ») — serif éditoriale institutionnelle.
-        // Écartées sur rendu réel : Newsreader (italique calligraphique, délicate aux corps
-        // intermédiaires) · STIX Two Text (voix Times/scientifique générique) · Libre Caslon
-        // Text (pas de 500/600, voix « livre »). Inter (corps) inchangé.
-        display: ['"Source Serif 4"', 'Georgia', 'serif'],
+        // v2.8 (M3) : Cormorant Garamond — directive Maneesh « font to be same as
+        // cardio-check-up.com » (relevé live : display Cormorant Garamond, corps Inter).
+        // Remplace Source Serif 4 (v2.5 I2, elle-même après Fraunces).
+        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
         mono: ['"Space Mono"', 'ui-monospace', 'monospace'],
       },

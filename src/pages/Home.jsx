@@ -403,9 +403,12 @@ export default function Home() {
       </Section>
 
       {/* ── [03] TRAITER — mes traitements (bande sombre, signature ECG) ──
-          v2.3 (G1) : le tracé signature passe EN FLUX au-dessus du titre (plus jamais
-          derrière le texte), en 3 phases fidèles à la légende (sinusal → FA → sinusal
-          retrouvé), dessiné au scroll avec montée d'intensité or (EcgSignature). */}
+          v2.8 (M2, demande Dr 23/07) : le tracé signature raconte désormais DEUX phases —
+          fibrillation atriale (moitié gauche) → rythme sinusal retrouvé (moitié droite),
+          lecture avant/après traitement — dessiné au scroll avec montée d'intensité or
+          (EcgSignature). La légende ci-dessous (copie DESIGN écrite par l'équipe pour
+          décrire ce décor, pas du contenu cliente) est alignée sur le nouveau tracé :
+          l'ancienne décrivait 3 phases et devenait factuellement fausse. */}
       <Section className="grain grain-dark relative overflow-hidden bg-gradient-to-b from-encre to-encre-nuit py-20 text-craie lg:py-28">
         <Container className="relative z-10">
           <EcgSignature height={118} strokeWidth={2.25} className="mb-10 w-full lg:mb-14" />
@@ -416,8 +419,8 @@ export default function Home() {
               </p>
               <h2 className="mt-3 text-3xl text-craie sm:text-4xl">Du diagnostic à la correction du rythme</h2>
               <p className="mx-auto mt-5 max-w-reading text-craie/70">
-                Le tracé ci-dessus part d’un rythme normal, traverse la fibrillation, puis retrouve son
-                ordre : l’image même de ce que permet une prise en charge bien menée.
+                Le tracé ci-dessus part d’une fibrillation, puis retrouve son ordre : l’image même
+                de ce que permet une prise en charge bien menée.
               </p>
             </div>
           </Reveal>

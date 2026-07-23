@@ -13,8 +13,10 @@ export default function PulseMarker({ className = '' }) {
       aria-hidden="true"
       className={`mt-[0.45em] shrink-0 text-petrole ${className}`}
     >
+      {/* v2.8 (M2) : micro-QRS crédible (q discrète, R haute, s petite) — déclinaison
+          de la nouvelle signature ECG, fin du zigzag générique. */}
       <path
-        d="M0 6h4l1.4-4.2L8 10l1.6-4H18"
+        d="M0 8.5h4.5l1 1 1.5-8 1.5 9 1-2h8.5"
         stroke="currentColor"
         strokeWidth="1.5"
         strokeLinecap="round"
