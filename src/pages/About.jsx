@@ -75,21 +75,23 @@ export default function About() {
 
       {/* Bio — carte-portrait CCU (lot G) : la photo EST la carte ; nom/rôle en surimpression,
           et AU SURVOL/TAP le chapô monte depuis le bas (photo réduite en bandeau).
-          v2.2 (F3) : un PANNEAU ENGLOBANT (fond commun + filet bordeaux→or traversant en
-          tête) relie visuellement la carte-portrait et les fiches texte — le filet du
-          panneau répond à celui de la carte photo ET aux filets latéraux des fiches.
+          v2.2 (F3) : un PANNEAU ENGLOBANT (fond commun) relie visuellement la carte-portrait
+          et les fiches texte — sa bordure dégradée bordeaux→or répond au filet de la carte
+          photo ET aux filets latéraux des fiches (le filet horizontal v2.2 est retiré en
+          v2.7, cf. commentaire du panneau).
           ⚠️ PAS d'overflow-hidden sur ce panneau : un ancêtre clippé tuerait le
           position:sticky du portrait (§7). */}
       <Section className="bg-ivoire py-20 lg:py-24">
         <Container>
-          {/* v2.4 (H1/H6) : le panneau passe au frame-premium (--panel = équivalent opaque
-              de l'ancien craie-soft/70 sur ivoire) + ombre chaude — toujours SANS
-              overflow-hidden (sticky portrait, §7) ; le double-bg n'ajoute aucun wrapper. */}
-          <div className="frame-premium frame-premium--panel relative rounded-xl2 p-5 shadow-warm sm:p-8 lg:p-10">
-            <span
-              aria-hidden
-              className="absolute inset-x-0 top-0 h-[3px] rounded-t-xl2 bg-gradient-to-r from-bordeaux via-or to-or/20"
-            />
+          {/* v2.4 (H1/H6) : le panneau passe au frame-premium — toujours SANS
+              overflow-hidden (sticky portrait, §7) ; le double-bg n'ajoute aucun wrapper.
+              v2.7 (L4) : le filet 3px pleine largeur en tête est RETIRÉ — posé au bord
+              du padding-box, il écrasait les coins arrondis 20px (radius plafonné à 3px
+              de haut → extrémités carrées qui débordaient de la courbe, retour Bens).
+              La bordure dégradée du frame porte seule le bordeaux→or de tête. Pour que
+              portrait + fiches se détachent : fond --c-panel un cran plus chaud que
+              l'ivoire de section, bordure renforcée (--strong), ombre chaude accrue. */}
+          <div className="frame-premium frame-premium--panel frame-premium--strong relative rounded-xl2 p-5 shadow-warm-lift sm:p-8 lg:p-10">
             {/* v2.3 (G6) « âme » : filigrane ECG or très discret en pied de panneau (motif
                 signature, jamais sous le texte des fiches ouvertes grâce à l'opacité) +
                 coin or bas-droit (écho des coins PhotoFrame). Panneau toujours SANS

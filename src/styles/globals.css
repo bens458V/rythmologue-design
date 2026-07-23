@@ -34,7 +34,10 @@
     --c-ivoire: 250 244 233;        /* #FAF4E9 — fond de section (polish v2.2) */
     --c-sable: 242 233 216;         /* #F2E9D8 — fond de section alterné */
     --c-creme: 251 245 234;         /* #FBF5EA — carte lecteur (v2.4 H2) */
-    --c-panel: 250 246 239;         /* #FAF6EF — panneau About (v2.4 H6) */
+    --c-panel: 246 238 224;         /* #F6EEE0 — panneau About : un cran plus chaud que
+                                       l'ivoire de section pour que portrait + fiches craie
+                                       se détachent (v2.7 L4 ; avant #FAF6EF ≈ ivoire, le
+                                       panneau se fondait dans le fond de page) */
     --c-halo-top: 252 248 240;      /* #FCF8F0 — dégradé .bg-ivoire-halo */
     --c-halo-bot: 245 237 221;      /* #F5EDDD */
     --c-encre: 43 15 29;            /* #2B0F1D — bandes sombres (bordeaux-noir) */
@@ -437,6 +440,44 @@
   @media (hover: hover) and (pointer: fine) {
     .pc-card:hover .pc-reveal { grid-template-rows: 1fr; }
     .pc-card:hover .pc-chevron { transform: rotate(-135deg); }
+  }
+
+  /* ═══ v2.7 (L2) — rangées du Stepper encadré (types-tachycardie) : mêmes règles de
+     révélation K2 que .rv-card (extrait .rv-peek au survol pointeur fin / focus
+     clavier ; le clic ouvre le texte complet ; tactile = premier tap ouvre), SANS le
+     changement de fond frame-premium des cartes (les rangées vivent dans UNE carte
+     commune — le fond ne bouge pas, seule la rangée révèle son extrait). ═══ */
+  .st-row:focus-within .rv-peek { grid-template-rows: 1fr; }
+  @media (hover: hover) and (pointer: fine) {
+    .st-row:hover .rv-peek { grid-template-rows: 1fr; }
+  }
+
+  /* ═══ v2.7 (L3) — description du bloc vidéo vedette (holter) : repliée au repos
+     façon carte-portrait About, elle SORT EN FONDU (opacity + léger translateY sous
+     un repli grid-rows) au survol (pointeur fin) ou au focus clavier ; le clic sur le
+     titre épingle via data-open (aria-expanded). Tactile : premier tap ouvre (K2).
+     Reduced-motion : transitions écrasées par la règle globale → instantané.
+     Repli purement visuel : la <p> reste dans le DOM (verbatim & GEO intacts). ═══ */
+  .vd-peek {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .vd-peek > .vd-inner {
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.04s,
+      transform 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.04s;
+  }
+  .vd-peek[data-open="true"] { grid-template-rows: 1fr; }
+  .vd-peek[data-open="true"] > .vd-inner { opacity: 1; transform: none; }
+  .vd-card:focus-within .vd-peek { grid-template-rows: 1fr; }
+  .vd-card:focus-within .vd-inner { opacity: 1; transform: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .vd-card:hover .vd-peek { grid-template-rows: 1fr; }
+    .vd-card:hover .vd-inner { opacity: 1; transform: none; }
   }
 }
 

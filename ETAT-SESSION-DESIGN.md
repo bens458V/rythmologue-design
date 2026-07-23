@@ -1746,3 +1746,130 @@ dépendance. Validation : `npm run build && npx vite preview --port 5180 --stric
   content » gelé côté CONTENU (K2 est un traitement de surface compatible) · dette
   or-patine (§6/§9) — notamment institutions K1 en or-patine sur sable ≈3,5:1, même
   dette connue.
+
+## 20. Session V2.7 « Lisibilité & finition pro » (2026-07-23)
+
+**Run 100 % LOCAL** (zéro `vercel`, zéro `git push`), branche `bens/polish-v2.5`, UN
+commit au-dessus de v2.6 (`f4c54c1`). `bens/polish-v2.2` intouchée. Entrées : quatre
+retours Bens après revue localhost de la v2.6 (CTA nav translucide illisible à
+l'arrêt · types-tachycardie à encadrer/dé-génériser/alléger · vidéo holter à replier
+façon About · finitions About : trait qui déborde, panneau à contraster).
+
+### L1 — CTA nav : blanc opaque au repos (fin du translucide)
+**Cause diagnostiquée au CDP** (computed styles, chargement frais, zéro interaction) :
+la variante `onHero` de `ctaCls` (Navbar, v2.5.1 J1) posait un OUTLINE translucide —
+`background transparent + border craie/45 + texte craie` (backdrop-filter: none, donc
+pas un blur : c'était la cascade voulue de J1, illisible sur hero à photo claire). Le
+blanc plein n'existait qu'au hover (`bg-craie text-bordeaux`). **Fix à la racine** :
+l'état repos sur hero devient `bg-craie text-action border-craie + shadow-btn` —
+blanc/craie 100 % opaque dès le chargement (prouvé : `rgb(255,253,249)`, opacity 1,
+backdrop none, sur home/FA/About/types × 1024/1280/1440 × palettes A et B). Le hover
+devient une variation légère : craie chaude (`craie-soft`) + ombre accrue
+(`shadow-btn-hover`), lift -translate-y conservé. **État scrollé INCHANGÉ** (outline
+action sur barre givrée, hover rempli action), transition douce. Le CTA du DRAWER
+mobile (même langage translucide sur fond encre-nuit) reçoit le même traitement
+(`bg-craie text-action`, hover craie-soft) — prouvé au CDP drawer ouvert. AA : action
+sur craie 7,0:1 (pal A) · 6,9:1 (pal B).
+
+### L2 — /arythmies/types-tachycardie : encadrée, dé-générisée, allégée
+`Stepper.jsx` réécrit (seul usage : cette page) :
+- **Frame-premium englobante** : la liste des 7 types vivait NUE sur l'ivoire ; elle
+  vit désormais dans UNE carte `frame-premium` (bordure dégradée bordeaux→or, fond
+  craie, ombre chaude, coins 20px) — le langage d'encadrement du site.
+- **Fin des puces PowerPoint** : le fil vertical + nœuds ronds or pleins (v2.2) sont
+  RETIRÉS. Marqueur retenu : **numérotation en manchette** (langage des années K1) —
+  le numéro DÉJÀ PRÉSENT dans le titre verbatim (« 1. Bradycardie ») est détaché en
+  colonne de marge (display semibold, or-patine, aligné à droite w-8) par un **split
+  purement visuel** : deux `<span>` + le nœud espace d'origine re-rendu tel quel →
+  textContent strictement identique (prouvé par diff). Intitulé display marine à
+  côté ; hairlines `or/25` entre rangées ; chevron or à droite. Pistes écartées :
+  losange or (déjà utilisé par les puces sous-types LabeledProse → confusion) ·
+  hairline seule (perd la séquence).
+- **Révélation K2** : au repos TITRE SEUL ; extrait clampé 2 lignes au survol
+  (pointeur fin, `.st-row:hover`) ou au focus clavier (`:focus-within`) ; clic =
+  texte complet épinglé (aria-expanded) ; tactile = premier tap OUVRE (aucun
+  double-tap) ; reduced-motion instantané. Mêmes replis `.rv-peek`/`.rv-panel` que
+  les cartes — règles `.st-row` ajoutées dans globals.css (sans le fond hover des
+  cartes : les rangées vivent dans une carte commune).
+- **Photo ECG : RETIRÉE de cette page (choix documenté)** — l'asset IA
+  `/ia/types-arythmie.jpg` (bande ECG posée sur du bois) est décoratif, pas du
+  contenu cliente ; sa tonalité bois sort de la palette et il « faisait tache » en
+  tête de colonne (retour Bens). Le fichier reste dans `public/ia` (usage éditorial
+  futur possible). La page passe en composition prose + sommaire en rail droit
+  (langage holter). **⚠️ Preuve verbatim préservée** : l'ancienne colonne visuelle
+  plaçait le Sommaire AVANT le contenu dans le DOM → nouveau `PAGE_RAIL_FIRST`
+  (Simple.jsx) : le SectionNav reste PREMIER dans le DOM et s'affiche à droite via
+  `lg:order-2` (chrome pur, textContent d'ordre identique). Sticky : sur l'ITEM de
+  grid + `lg:items-start` (pattern §7 — le sticky interne de SectionNav ne colle pas,
+  l'item non étiré colle ; prouvé 112px constant avec rangées ouvertes ; même
+  comportement qu'avant sur cette page — le rail holter/FA, hérité, est hors lot).
+
+### L3 — /arythmies/holter-implantable : bloc vidéo replié façon About
+La DESCRIPTION (« En vidéo : la Dr Amraoui explique… ») passe en révélation façon
+carte-portrait About : repliée au repos (`.vd-peek` grid-rows 0fr + inner opacity 0 /
+translateY 6px), elle SORT EN FONDU (~340 ms) au survol du bloc titre (pointeur fin)
+ou au focus clavier ; le titre devient un bouton (chevron or) qui ÉPINGLE au clic
+(aria-expanded) ; tactile : premier tap ouvre (K2 §19) ; reduced-motion instantané.
+Restent visibles : carte vidéo, eyebrow « En vidéo », titre, ligne programme. La `<p>`
+reste dans le DOM À SA PLACE (entre titre et ligne programme — ordre verbatim intact).
+État React `vidOpen` dans Simple.jsx ; classes `.vd-*` dans globals.css.
+
+### L4 — About : finitions pro
+1. **Trait bordeaux : cause + fix.** Le filet `inset-x-0 top-0 h-[3px] rounded-t-xl2`
+   (v2.2 F3) était posé au bord du padding-box, SOUS la bordure du frame : avec 3px de
+   haut, son `border-radius: 20px 20px 0 0` est écrasé par la règle CSS de
+   proportionnalité (rayon plafonné ≈3px) → extrémités quasi carrées qui débordaient
+   de la courbe des coins 20px du panneau (mesuré : left:1/right:1 du bord, visible
+   surtout à gauche côté bordeaux plein ; à droite il chevauchait la retombée du coin).
+   Un filet pleine largeur ne PEUT PAS s'inscrire dans ces coins à cette hauteur →
+   **SUPPRIMÉ** (option prévue par la demande) : la bordure dégradée bordeaux→or du
+   frame-premium porte seule le signal de tête, en épousant les coins par
+   construction. Vérifié 1024/1280/1440/1728 + 390, palettes A et B.
+2. **Contraste du panneau.** `--c-panel` passait inaperçu (#FAF6EF ≈ ivoire de section
+   #FAF4E9). Nouveau : **#F6EEE0** (246 238 224), un cran plus CHAUD/dense que
+   l'ivoire — les fiches craie et le portrait se détachent enfin. Bordure renforcée
+   (`frame-premium--strong`, alphas .55/.8 au lieu de .38/.58) + ombre chaude plus
+   présente (`shadow-warm-lift`). Sobre : aucun nouveau wrapper, palettes A/B via
+   canaux (famille or et fonds inchangés en B).
+
+### Vérifications V2.7 (toutes vertes, 2026-07-23, build final + dev)
+- **Verbatim : dumps textContent 17 routes (390) avant/après → diff VIDE partout**
+  (types re-prouvé après le déplacement du sommaire : 11 439 = 11 439).
+- **Gelés byte-identiques** (App.jsx/site.js/content.js/Seo.jsx/vercel.json — git
+  diff vide). Aucune commande vercel/push.
+- **Smoke 51/51** (17 routes × 390/768/1440, build final) : 0 erreur console, tout
+  replié au load. **Overflow** : scrollWidth=390 sur les 17 routes.
+- **L1 prouvé CDP** : repos frais (zéro interaction) = bg rgb(255,253,249) opaque,
+  texte action, backdrop none — home/FA/About/types × 1024/1280/1440 × palettes A/B ;
+  hover = craie-soft ; scrollé = outline action inchangé ; drawer = blanc opaque.
+- **L2/L3 CDP événements réels (verify-v27.mjs)** : 21 checks verts (repos masqué ·
+  hover teaser clampé aria inchangé · départ souris replie · focus clavier révèle ·
+  clic ouvre complet/épingle · autres rangées intactes · tactile émulé 1er tap ouvre ·
+  drawer blanc) + 4 checks reduced-motion (transitions 1e-05s, révélation
+  instantanée). **Régression K2/K3 v2.6 (k2-verify.mjs)** : 36 checks verts (About/
+  pacemaker/FA cards + fontes) sur le build final.
+- **Sticky sommaire types** : 112px constant au scroll avec rangées ouvertes.
+- **Captures `_captures-v27/`** (non suivi) : avant/ et apres/ — l1 (repos/hover/
+  scrollé × pages × palettes × largeurs), l2, l3, l4 (panneau + coins gauche/droit ×
+  4 largeurs + 390).
+- Serveur dev Bens (5173, PID 19224) laissé en vie — tailwind.config.js non touché,
+  HMR suffit. Preview 5180 relancé sur le build v2.7.
+
+### Fichiers V2.7
+Modifiés (6, styles/chrome uniquement) : `Navbar.jsx` (ctaCls repos blanc opaque),
+`MobileDrawer.jsx` (CTA drawer idem), `Stepper.jsx` (réécrit — carte frame-premium,
+manchettes, K2), `Simple.jsx` (PAGE_RAIL_FIRST + bloc vidéo vd-card + useState),
+`About.jsx` (trait retiré, panneau strong/warm-lift), `globals.css` (--c-panel,
+règles .st-row/.vd-*) (+ ce doc). Gelés inchangés. Aucun nouveau composant, aucune
+dépendance. Validation : `npm run build && npx vite preview --port 5180 --strictPort
+--host 127.0.0.1` (ou dev 5173) → home (CTA repos), `/arythmies/types-tachycardie`,
+`/arythmies/holter-implantable`, `/dr-sana-amraoui`, puis `?palette=b` / retour
+`?palette=a`.
+
+### Restant après V2.7
+- Validation Bens sur localhost (les 4 lots).
+- Décisions en attente inchangées : Palette B (proposition) · point Maneesh « visible
+  content » gelé côté CONTENU · dette or-patine (§6/§9) — les manchettes L2 sont en
+  or-patine semibold ≥19px (large text, ≈3,5:1 ≥ 3:1 AA large — dans la dette connue
+  mais au-dessus du seuil large) · rail sommaire holter/FA au sticky interne inerte
+  (hérité, à traiter si souhaité).

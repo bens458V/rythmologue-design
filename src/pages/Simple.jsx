@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Seo from '../components/ui/Seo'
 import PageHero from '../components/ui/PageHero'
@@ -34,8 +35,16 @@ const PAGE_VIDEO = {
 // devient la colonne visuelle d'un split 2 colonnes (l'image alterne gauche/droite d'une page
 // à l'autre). `src: null` → placeholder élégant en attendant le visuel IA ; il suffira de
 // remplacer `src: null` par le chemin en commentaire quand les images du run séparé arriveront.
+// v2.7 (L2) — types-tachycardie RETIRÉ de cette table : l'asset IA (bande ECG posée
+// sur du bois, tonalité hors palette) « faisait tache » en tête de colonne (retour
+// Bens) — décoratif, pas du contenu cliente. La page passe en composition prose +
+// sommaire en rail droit (même langage que holter) ; le fichier /ia/types-arythmie.jpg
+// reste dans public/ia pour un éventuel usage éditorial futur.
+// ⚠️ Preuve verbatim : le Sommaire précédait le contenu dans le DOM (colonne visuelle) ;
+// il doit y RESTER pour un textContent strictement identique → PAGE_RAIL_FIRST rend le
+// sommaire AVANT la prose et le pose visuellement à droite via `order` (chrome pur).
+const PAGE_RAIL_FIRST = new Set(['/arythmies/types-tachycardie'])
 const PAGE_IMAGE = {
-  '/arythmies/types-tachycardie': { label: 'Illustration des types d’arythmie', src: '/ia/types-arythmie.jpg', side: 'left' },
   '/arythmies/palpitations': { label: 'Palpitations & rythme cardiaque', src: '/ia/palpitations-holter.jpg', side: 'right' },
   '/traitements/pacemaker': { label: 'Stimulateur cardiaque (pacemaker)', src: '/ia/pacemaker.jpg', side: 'left' },
   '/traitements/defibrillateur': { label: 'Défibrillateur automatique implantable', src: '/ia/defibrillateur.jpg', side: 'right' },
@@ -101,6 +110,9 @@ function groupBlocks(blocks) {
 }
 
 export default function Simple({ path, eyebrow, title, answer, crumbs, blocks = [], variant = 'calm', draft = false, cta = true, photo, photoSrc }) {
+  // v2.7 (L3) — état épinglé de la description du bloc vidéo vedette (holter) :
+  // repliée au repos, révélée au survol/focus (CSS .vd-*), le clic/tap épingle.
+  const [vidOpen, setVidOpen] = useState(false)
   const { lead, sections: rawSections } = groupBlocks(blocks)
   const sections = rawSections.map((s, i) => ({ ...s, id: `s-sec-${i}` }))
   const pCount = blocks.filter((b) => b.p).length
@@ -216,12 +228,34 @@ export default function Simple({ path, eyebrow, title, answer, crumbs, blocks = 
                 <YouTubeEmbed url={PAGE_VIDEO[path].url} title={PAGE_VIDEO[path].heading} />
               </Reveal>
               <Reveal delay={0.08}>
-                <div>
+                {/* v2.7 (L3) — le bloc affichait trop de texte (retour Bens) : la
+                    DESCRIPTION passe en révélation façon carte-portrait About — repliée
+                    au repos (grid-rows 0fr), elle SORT EN FONDU au survol (pointeur fin)
+                    ou au focus clavier ; le clic sur le titre épingle (aria-expanded),
+                    et sur tactile le premier tap OUVRE (comportement K2 documenté §19).
+                    Restent visibles : carte vidéo, titre, ligne programme. La <p> est
+                    TOUJOURS dans le DOM, à sa place (ordre verbatim intact). */}
+                <div className="vd-card" data-open={vidOpen}>
                   <Eyebrow>En vidéo</Eyebrow>
-                  <h2 className="mt-4 text-2xl sm:text-3xl">{PAGE_VIDEO[path].heading}</h2>
-                  <p className="mt-4 font-sans text-[1.0625rem] leading-[1.7] text-ardoise">
-                    {PAGE_VIDEO[path].caption}
-                  </p>
+                  <h2 className="mt-4 text-2xl sm:text-3xl">
+                    <button
+                      type="button"
+                      onClick={() => setVidOpen((o) => !o)}
+                      aria-expanded={vidOpen}
+                      aria-controls="vd-desc"
+                      className="flex w-full items-start justify-between gap-4 text-left"
+                    >
+                      <span className="min-w-0">{PAGE_VIDEO[path].heading}</span>
+                      <span className="rv-chevron mt-3 shrink-0" aria-hidden />
+                    </button>
+                  </h2>
+                  <div id="vd-desc" className="vd-peek" data-open={vidOpen}>
+                    <div className="vd-inner">
+                      <p className="pt-4 font-sans text-[1.0625rem] leading-[1.7] text-ardoise">
+                        {PAGE_VIDEO[path].caption}
+                      </p>
+                    </div>
+                  </div>
                   <p className="mt-3 font-sans text-2xs font-medium uppercase tracking-eyebrow text-or-patine">
                     Programme Medical Talent · Hôpital Américain de Paris
                   </p>
@@ -257,6 +291,16 @@ export default function Simple({ path, eyebrow, title, answer, crumbs, blocks = 
                   {visualCol}
                 </>
               )}
+            </div>
+          ) : PAGE_RAIL_FIRST.has(path) && useSommaire ? (
+            // v2.7 (L2) — sommaire AVANT la prose dans le DOM (ordre textContent identique
+            // à l'ancienne colonne visuelle), affiché en rail droit via order (lg).
+            // <lg il est masqué par son propre `hidden lg:block` — comme avant. Le sticky
+            // vit sur l'ITEM de grid (pattern §7, comme l'ancienne colonne visuelle qui
+            // collait déjà sur cette page) — le sticky interne de SectionNav est désactivé.
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,40rem)_1fr] lg:items-start lg:gap-16">
+              <SectionNav sections={sections} sticky={false} className="lg:order-2 lg:sticky lg:top-28" />
+              <div className="min-w-0 lg:order-1">{prose}</div>
             </div>
           ) : (
             // Sinon : prose gauche + rail droite (sommaire si page longue, sinon rail ECG).

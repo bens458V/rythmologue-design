@@ -64,15 +64,16 @@ export default function Navbar() {
   const onHero = !scrolled
   const textCls = onHero ? 'text-craie' : 'text-marine'
 
-  // v2.5.1 (J1) — CTA nav en langage OUTLINE (décision Bens, aligné sur le bouton
-  // « Découvrir mon approche » aimé par Maneesh) : outline fin, fond transparent,
-  // hover REMPLI. La navbar vivant sur fonds VARIABLES, la couleur bascule avec
-  // l'état déjà existant `onHero` : hero sombre → outline/texte craie (hover rempli
-  // craie, texte bordeaux) · barre claire scrollée → outline/texte `action` (hover
-  // rempli action, texte craie) — un outline blanc sur ivoire serait invisible.
-  // Même géométrie/graisse dans les deux états : l'œil perçoit UN bouton qui s'adapte.
+  // v2.7 (L1) — retour Bens : l'outline translucide au repos (v2.5.1 J1 : fond
+  // transparent + bordure craie/45) se voyait MAL sur le hero sombre, surtout quand
+  // une photo claire passe derrière. L'état repos sur hero devient le blanc PLEIN
+  // qui n'existait qu'au hover : fond craie 100 % opaque, texte `action` (7:1 pal A ·
+  // 6,9:1 pal B), aucune transparence ni blur — lisible dès le chargement. Le hover
+  // n'est plus une bascule mais une variation légère : craie chaude + ombre accrue
+  // (le lift -translate-y existant est conservé). L'état SCROLLÉ reste l'outline
+  // action sur barre claire (inchangé), transition douce entre les deux.
   const ctaCls = onHero
-    ? 'border-craie/45 text-craie hover:border-craie hover:bg-craie hover:text-bordeaux'
+    ? 'border-craie bg-craie text-action shadow-btn hover:border-craie-soft hover:bg-craie-soft hover:shadow-btn-hover'
     : 'border-action/50 text-action hover:border-action hover:bg-action hover:text-craie'
 
   const hoverOpen = (label) => { clearTimeout(closeTimer.current); setOpenMenu(label) }

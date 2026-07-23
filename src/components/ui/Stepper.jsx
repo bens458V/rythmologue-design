@@ -3,10 +3,20 @@ import { Reveal } from './primitives'
 import { decorateParagraphs } from './LabeledProse'
 
 /**
- * Frise cliquable (stepper) — réutilise le langage visuel des Timeline d'About (fil vertical
- * or→bordeaux + nœuds or) appliqué à des SÉQUENCES (types d'arythmie numérotés, déroulés
- * d'intervention). Chaque étape = un nœud + son intitulé ; le corps se révèle au clic.
- * Contenu TOUJOURS dans le DOM (repli visuel `.rv-panel`) → verbatim & GEO intacts.
+ * Séquence éditoriale ENCADRÉE (v2.7 L2, seul usage : types-tachycardie). L'ancienne
+ * frise « fil vertical + nœuds ronds or » (v2.2) faisait puces PowerPoint et flottait
+ * NUE sur le fond (retour Bens) : la liste vit désormais dans UNE carte frame-premium
+ * (bordure dégradée bordeaux→or, ombre chaude) ; chaque étape est une rangée à
+ * MANCHETTE — le numéro déjà présent dans le titre verbatim (« 1. Bradycardie ») est
+ * détaché en colonne de marge (display semibold or, langage des années K1) par un
+ * split purement VISUEL : deux <span> + le nœud espace d'origine, textContent
+ * strictement identique. Hairlines or entre rangées, plus aucun rond plein.
+ *
+ * Révélation K2 (§19) : au repos TITRE SEUL ; extrait clampé 2 lignes au SURVOL
+ * (pointeur fin) ou au FOCUS clavier (.st-row, cf. globals.css) ; le clic ouvre le
+ * texte complet (état épinglé aria-expanded). Tactile : pas de survol → le premier
+ * tap OUVRE directement. Contenu TOUJOURS dans le DOM (replis .rv-peek/.rv-panel
+ * purement visuels) → verbatim & GEO intacts.
  * @param sections [{ h, body, id? }]
  */
 
@@ -35,36 +45,56 @@ export default function Stepper({ sections, idPrefix = 'step', serif = true }) {
   } [&_strong]:font-semibold [&_strong]:text-bordeaux [&_a]:font-semibold [&_a]:text-bordeaux [&_a]:underline [&_a]:decoration-or/60 [&_a]:underline-offset-2`
 
   return (
-    <ol className="relative">
-      {/* Fil vertical or → bordeaux, aligné sur le centre des nœuds (langage Timeline). */}
-      <span aria-hidden className="absolute left-[7px] top-3 bottom-3 w-px bg-gradient-to-b from-or via-or/70 to-bordeaux" />
+    <ol className="frame-premium overflow-hidden rounded-xl2 px-5 shadow-warm sm:px-7">
       {sections.map((s, i) => {
         const open = openSet.has(i)
         const panelId = `${idPrefix}-panel-${i}`
         const nodes = toNodes(decorateParagraphs(<>{toNodes(s.body)}</>))
+        const lead = nodes[0]
+        const rest = nodes.slice(1)
+        // Manchette : « N. » détaché du titre. m = [tout, "N.", " ", "Intitulé"] ;
+        // l'espace d'origine est re-rendu tel quel (nœud texte, ignoré par flex).
+        const m = /^(\d+\.)( )(\S.*)$/s.exec(s.h)
         return (
-          <li key={s.h} id={s.id} className="relative scroll-mt-28 pb-3 last:pb-0">
+          <li key={s.h} id={s.id} className="st-row scroll-mt-28 border-b border-or/25 last:border-b-0">
             <Reveal delay={i * 0.02}>
-              {/* Nœud plein or + halo (identique aux Timeline About) */}
-              <span
-                aria-hidden
-                className="absolute left-[7px] top-[1.55rem] z-10 h-3.5 w-3.5 -translate-x-1/2 rounded-full bg-or shadow-[0_0_0_4px_rgb(var(--c-or)/0.18),0_0_0_1px_rgb(var(--c-or-patine)/0.45)]"
-              />
-              <h2 className="m-0 ml-8">
+              <h2 className="m-0">
                 <button
                   type="button"
                   onClick={() => toggle(i)}
                   aria-expanded={open}
                   aria-controls={panelId}
-                  className="flex w-full items-center justify-between gap-4 py-4 text-left"
+                  className="flex w-full items-center justify-between gap-4 py-[1.15rem] text-left"
                 >
-                  <span className="block font-display text-lg leading-snug text-marine sm:text-xl">{s.h}</span>
+                  {m ? (
+                    <span className="flex min-w-0 items-baseline">
+                      <span className="w-8 shrink-0 text-right font-display text-lg font-semibold leading-snug text-or-patine sm:text-xl">{m[1]}</span>
+                      {m[2]}
+                      <span className="min-w-0 pl-3 font-display text-lg leading-snug text-marine sm:text-xl">{m[3]}</span>
+                    </span>
+                  ) : (
+                    <span className="block min-w-0 font-display text-lg leading-snug text-marine sm:text-xl">{s.h}</span>
+                  )}
                   <span className="rv-chevron shrink-0" aria-hidden />
                 </button>
               </h2>
-              <div id={panelId} className="rv-panel ml-8" data-open={open}>
-                <div className="rv-inner">
-                  <div className={`space-y-4 pb-5 ${proseCls}`}>{Children.toArray(nodes)}</div>
+              {/* Repli extrait (K2) : même structure que les cartes RevealList — extrait
+                  clampé révélé au survol/focus, corps complet dans le rv-panel imbriqué.
+                  Corps aligné sous l'intitulé (pl-11 = colonne manchette 2rem + pl-3),
+                  ramené au bord sur mobile (colonne étroite). */}
+              <div id={panelId} className={`rv-peek ${proseCls}`} data-open={open}>
+                <div className="rv-peek-inner">
+                  <div className="pb-5 sm:pl-11">
+                    <div className={open ? '' : 'rv-clamp text-brume'}>{lead}</div>
+                    {rest.length > 0 && (
+                      <div className="rv-panel" data-open={open}>
+                        <div className="rv-inner">
+                          {/* Children.toArray = clés stables (decorateParagraphs clone sans clé) */}
+                          <div className="space-y-4 pt-4">{Children.toArray(rest)}</div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             </Reveal>
