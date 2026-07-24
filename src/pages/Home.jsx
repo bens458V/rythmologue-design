@@ -566,8 +566,12 @@ export default function Home() {
         </Container>
       </Section>
 
-      {/* ── CTA final (bordeaux — dernière surface, plus de bleu) ── */}
-      <Section className="grain grain-dark relative overflow-hidden bg-gradient-to-br from-bordeaux to-encre py-20 text-craie lg:py-24">
+      {/* ── CTA final (bordeaux — dernière surface, plus de bleu) ──
+          v2.9 : dégradé INVERSÉ (mêmes deux couleurs, sens contraire). L'eyebrow or est en
+          haut de bande : côté `from-bordeaux` il traversait la zone 4,50→4,91:1, sous le
+          seuil AA. Côté burgundy-deep il est à 5,97:1, et burgundy réchauffe le pied de
+          bande où seul du texte offwhite passe (9,42:1). Aucun hex touché. */}
+      <Section className="grain grain-dark relative overflow-hidden bg-gradient-to-br from-encre to-bordeaux py-20 text-craie lg:py-24">
         <Container className="relative z-10 text-center">
           <Reveal>
             <p className="flex items-center justify-center gap-3 font-sans text-2xs font-medium uppercase tracking-eyebrow text-or-clair">

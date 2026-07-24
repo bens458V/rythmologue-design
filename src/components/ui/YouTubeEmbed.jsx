@@ -143,8 +143,10 @@ export default function YouTubeEmbed({ url = '', title = '', ratio = '16/9', cap
           </span>
           <div className="min-w-0 flex-1">
             <p className="truncate font-display text-[15px] leading-snug text-marine">{meta.title}</p>
-            {/* Or profond #856520 (pas or-patine ≈3,9:1) : ≥4,5:1 AA sur le fond crème
-                #FBF5EA — c'est le ton déjà ciblé par la passe a11y or-texte actée (§6). */}
+            {/* `or-profond` = gold-deep CCU #7A5D28 : 4,99:1 sur le fond de carte (cream-soft
+                #EFE7D8), AA. En palette CCU, or-profond et or-patine pointent tous deux
+                gold-deep — la palette ne compte qu'UN doré foncé, la nuance intermédiaire
+                #856520 de la palette A n'a plus de raison d'être. */}
             <p className="mt-0.5 truncate font-sans text-2xs font-medium uppercase tracking-eyebrow text-or-profond">{meta.author}</p>
           </div>
           <span className="shrink-0 font-sans text-xs font-medium tabular-nums text-or-profond">{meta.duration}</span>

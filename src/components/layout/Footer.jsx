@@ -45,7 +45,7 @@ export default function Footer() {
           <ul className="space-y-2 text-sm">
             {nav.slice(0, 5).map((n) => (
               <li key={n.href}>
-                <Link to={n.href} className="text-paper/70 transition-colors hover:text-signal-glow">
+                <Link to={n.href} className="text-paper/70 transition-colors hover:text-or-clair">
                   {n.label}
                 </Link>
               </li>
@@ -58,11 +58,11 @@ export default function Footer() {
           <ul className="space-y-2 text-sm text-paper/70">
             {site.phones.map((p) => (
               <li key={p}>
-                <a href={`tel:${p.replace(/\s/g, '')}`} className="hover:text-signal-glow">{p}</a>
+                <a href={`tel:${p.replace(/\s/g, '')}`} className="hover:text-or-clair">{p}</a>
               </li>
             ))}
             <li className="break-all">
-              <a href={`mailto:${site.email}`} className="hover:text-signal-glow">{site.email}</a>
+              <a href={`mailto:${site.email}`} className="hover:text-or-clair">{site.email}</a>
             </li>
           </ul>
           <div className="mt-4 flex items-center gap-4">
@@ -73,7 +73,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="text-paper/55 transition-colors hover:text-signal-glow"
+                className="text-paper/55 transition-colors hover:text-or-clair"
               >
                 <SocialIcon name={s.icon} />
               </a>

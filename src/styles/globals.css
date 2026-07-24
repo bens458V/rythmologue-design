@@ -143,42 +143,137 @@
     --c-shadow-warm: 30 68 56;      /* portées chaudes → dominante forêt */
   }
 
-  /* ═══ v2.8 (M3) — PALETTE « CCU » (DÉFAUT — directive Maneesh 23/07 : « Color and
-     font to be same as cardio-check-up.com », same brands across). Relevé sur le site
-     LIVE cardio-check-up.com (HTML + /assets/index-B1adhE96.css, 23/07/2026) :
-     · burgundy #7B1C42 / deep #5C1030 = NOS bordeaux, à l'identique (rien à changer) ;
-     · gold #C9A96E = NOTRE or, à l'identique · gold-deep #7A5D28 (texte or AA sur clair
-       — remplace or-patine #9A7526 : SOLDE la dette AA §6 en palette ccu, 5,4:1) ;
-     · fonds : cream #F5F0E8 (body) · cream-soft #EFE7D8 · offwhite #FAF7F2 (cartes) ;
-     · texte : ink #2C1810 (encre BRUNE chaude, titres et corps) · muted #6C6458 ;
-     · action : signal #C0392B / hover signal-deep #A93226 (le CTA rouge CCU
-       « Prendre rendez-vous » — blanc dessus 5,4:1 / 6,2:1, AA) ;
-     · typo : display Cormorant Garamond (titres 600) · corps Inter — cf. index.html
-       + tailwind.config.js (la typo n'est pas scopée palette : c'est LA typo du site).
-     Les bandes sombres/heros restent la déclinaison bordeaux-noir de burgundy-deep
-     (CCU n'a pas d'équivalent sombre ; hérité de :root, cohérent marque).
-     `?palette=a` (bordeaux v2.5) et `?palette=b` (forêt & or) restent commutables en
-     interne pour comparaison — blocs ci-dessus/dessous INCHANGÉS. */
-  html[data-palette='ccu'] {
-    --c-action: 192 57 43;          /* #C0392B — CTA rouge signal CCU (blanc 5,4:1) */
-    --c-action-hover: 169 50 38;    /* #A93226 — hover CCU (assombrit, blanc 6,2:1) */
-    --c-or-patine: 122 93 40;       /* #7A5D28 — gold-deep CCU, texte or AA sur clair */
-    --c-or-profond: 111 84 35;      /* #6F5423 — décliné un cran plus profond */
-    --c-craie: 250 247 242;         /* #FAF7F2 — offwhite CCU (cartes, texte sur sombre) */
-    --c-craie-soft: 245 240 232;    /* #F5F0E8 — cream (hover de carte) */
-    --c-ivoire: 245 240 232;        /* #F5F0E8 — cream = fond de section (body CCU) */
-    --c-sable: 239 231 216;         /* #EFE7D8 — cream-soft = fond alterné */
-    --c-creme: 248 243 232;         /* #F8F3E8 — carte lecteur, décliné cream */
-    --c-panel: 239 229 208;         /* #EFE5D0 — panneau About, un cran plus dense */
-    --c-halo-top: 249 245 236;      /* dégradé .bg-ivoire-halo décliné cream */
-    --c-halo-bot: 239 231 214;
-    --c-navy: 44 24 16;             /* #2C1810 — ink CCU : titres (14,9:1 sur cream) */
-    --c-navy-soft: 90 74 60;        /* #5A4A3C — décliné chaud (texte fantôme) */
-    --c-ardoise: 44 24 16;          /* #2C1810 — corps de texte = ink CCU */
-    --c-ardoise-soft: 74 58 46;     /* #4A3A2E */
-    --c-brume: 108 100 88;          /* #6C6458 — muted CCU (légendes) */
-    --c-brume-light: 154 145 134;   /* #9A9186 */
-    --c-shadow-cool: 90 74 60;      /* ombres froides → brun chaud (plus aucun acier) */
+  /* ═══ v2.9 — PALETTE « CCU » EXACTE (DÉFAUT — directive Maneesh 23/07 : « Color and
+     font to be same as cardio-check-up.com », same brands across).
+
+     SOURCE DE VÉRITÉ : les 13 variables ci-dessous sont relevées TELLES QUELLES dans les
+     variables CSS et les styles calculés de cardio-check-up.com. Elles sont recopiées
+     sans interprétation. Le run v2.8 déclinait des nuances intermédiaires « à peu près »
+     (#F8F3E8, #EFE5D0, #6F5423, #5A4A3C, #4A3A2E, #9A9186, #CBB388…) ET laissait fuiter
+     par héritage les canaux non surchargés de la palette A (heros #1A0410…, encre
+     #2B0F1D, voiles, or-clair #E4C88E, plaque #14080D). Ce bloc est désormais EXHAUSTIF :
+     chaque canal --c-* résout vers l'UNE des 13 couleurs, aucune autre.
+
+     RÈGLE : aucun hex hors de ces 13. Toute nuance supplémentaire (bordure, ombre, filet,
+     état désactivé, dégradé) se fabrique par OPACITÉ d'une de ces couleurs — c'est le
+     mécanisme de CCU lui-même (bordeaux 10–40 %, doré 20–95 %, blanc cassé 10–90 %). Les
+     modificateurs Tailwind (/25, /[0.08]) et les rgb(var(--c-*) / a) des composants font
+     exactement cela, sans qu'aucun canal n'ait à porter de nuance en dur.
+
+     `?palette=a` (bordeaux v2.5) et `?palette=b` (forêt & or) restent commutables pour
+     comparaison — les blocs ci-dessus sont INCHANGÉS. `html:not([data-palette])` couvre
+     le cas JS désactivé : CCU reste le défaut même sans le script d'index.html. */
+  html[data-palette='ccu'],
+  html:not([data-palette]) {
+    /* ── LES 13, en hex, à l'identique (source : variables CSS cardio-check-up.com) ── */
+    --burgundy: #7b1c42;        /* bordeaux principal */
+    --burgundy-deep: #5c1030;   /* bordeaux profond */
+    --signal: #c0392b;          /* rouge d'action (CTA) */
+    --signal-deep: #a93226;     /* rouge d'action au survol */
+    --gold: #c9a96e;            /* doré */
+    --gold-deep: #7a5d28;       /* doré foncé */
+    --ink: #2c1810;             /* encre / brun très foncé */
+    --muted: #6c6458;           /* texte secondaire */
+    --cream: #f5f0e8;           /* crème clair */
+    --cream-soft: #efe7d8;      /* crème soutenu */
+    --offwhite: #faf7f2;        /* blanc cassé */
+    --white: #ffffff;
+    --black: #000000;
+
+    /* ── Les mêmes 13, en canaux « R G B » : c'est cette forme que consomment Tailwind
+       (rgb(var(--c-*) / <alpha-value>)) et les composants, donc c'est elle qui permet la
+       modulation par opacité. scripts/color-check.py vérifie canal ≡ hex sur les 13. ── */
+    --ccu-burgundy: 123 28 66;
+    --ccu-burgundy-deep: 92 16 48;
+    --ccu-signal: 192 57 43;
+    --ccu-signal-deep: 169 50 38;
+    --ccu-gold: 201 169 110;
+    --ccu-gold-deep: 122 93 40;
+    --ccu-ink: 44 24 16;
+    --ccu-muted: 108 100 88;
+    --ccu-cream: 245 240 232;
+    --ccu-cream-soft: 239 231 216;
+    --ccu-offwhite: 250 247 242;
+    --ccu-white: 255 255 255;
+    --ccu-black: 0 0 0;
+
+    /* ═══ MAPPING RÔLE → VARIABLE — chaque ligne pointe une des 13, jamais un hex ═══ */
+
+    /* Bordeaux d'identité (surfaces, liens, filets) */
+    --c-bordeaux: var(--ccu-burgundy);
+    --c-bordeaux-deep: var(--ccu-burgundy-deep);
+    --c-bordeaux-soft: var(--ccu-burgundy);       /* nuance « soft » = burgundy modulé en opacité au point d'usage */
+    --c-bordeaux-glow: var(--ccu-burgundy);       /* halos radiaux : burgundy à 26–45 % */
+
+    /* CTA — rouge signal CCU. Blanc dessus 5,44:1 · hover 6,62:1 (AA) */
+    --c-action: var(--ccu-signal);
+    --c-action-hover: var(--ccu-signal-deep);
+
+    /* Or — gold sur fond SOMBRE, gold-deep sur fond CLAIR (gold/cream = 1,97:1, illisible) */
+    --c-or: var(--ccu-gold);
+    --c-or-clair: var(--ccu-gold);                /* texte/tracé or sur sombre : 5,97:1 sur burgundy-deep */
+    --c-or-soft: var(--ccu-gold);
+    --c-or-dim: var(--ccu-gold);                  /* passage FA du tracé : atténué par stopOpacity 0.68, pas par un hex */
+    --c-or-bright: var(--ccu-gold);               /* fin du tracé : stopOpacity 1 */
+    --c-or-patine: var(--ccu-gold-deep);          /* eyebrows sur clair : 5,41:1 sur cream */
+    --c-or-profond: var(--ccu-gold-deep);         /* barre lecteur vidéo sur crème : 4,99:1 */
+
+    /* Fonds clairs */
+    --c-craie: var(--ccu-offwhite);               /* cartes + texte clair sur sombre */
+    --c-craie-soft: var(--ccu-cream-soft);        /* survol de carte — se détache du fond cream */
+    --c-craie-pure: var(--ccu-white);
+    --c-ivoire: var(--ccu-cream);                 /* fond de section = body CCU */
+    --c-sable: var(--ccu-cream-soft);             /* fond de section alterné */
+    --c-creme: var(--ccu-offwhite);               /* carte lecteur vidéo */
+    --c-panel: var(--ccu-cream-soft);             /* panneau About */
+    --c-halo-top: var(--ccu-offwhite);            /* dégradé .bg-ivoire-halo */
+    --c-halo-bot: var(--ccu-cream-soft);
+
+    /* Fonds sombres — CCU n'a pas de « noir de marque » : les bandes sombres sont
+       burgundy-deep et ink, les deux seules valeurs sombres de la palette. Toutes portent
+       du texte or : gold/burgundy-deep 5,97:1 · gold/ink 7,54:1 (gold/burgundy tomberait
+       à 4,4964:1 — sous le seuil ; burgundy est donc réservé au décor, jamais au substrat
+       d'un texte or de petite taille). */
+    --c-encre: var(--ccu-burgundy-deep);          /* bande sombre, footer, nav déroulante */
+    --c-nuit: var(--ccu-ink);                     /* bas de dégradé, drawer mobile */
+    --c-encre-lift: var(--ccu-ink);               /* survol : le dégradé s'inverse (feedback sans burgundy) */
+    --c-encre-lift2: var(--ccu-burgundy-deep);
+    --c-plaque: var(--ccu-ink);                   /* plaque PortraitCard, posée à 95 % */
+
+    /* Texte */
+    --c-navy: var(--ccu-ink);                     /* titres — 14,87:1 sur cream */
+    --c-navy-soft: var(--ccu-muted);              /* texte fantôme, filets de séparation */
+    --c-ardoise: var(--ccu-ink);                  /* corps de texte */
+    --c-ardoise-soft: var(--ccu-muted);
+    --c-brume: var(--ccu-muted);                  /* légendes — 5,14:1 sur cream */
+    --c-brume-light: var(--ccu-muted);
+
+    /* Heros sombres — ink → burgundy-deep → burgundy vers le bas. L'eyebrow or vit dans
+       la zone 0–70 % (ink/burgundy-deep) ; burgundy n'apparaît qu'au pied, sous le fondu
+       vers cream, où seul du texte offwhite passe (9,42:1). */
+    --c-hero-g1: var(--ccu-ink);
+    --c-hero-g2: var(--ccu-burgundy-deep);
+    --c-hero-g3: var(--ccu-burgundy-deep);
+    --c-hero-g4: var(--ccu-burgundy);
+    --c-hero-home: var(--ccu-burgundy-deep);
+    --c-hero-home2: var(--ccu-ink);
+
+    /* Voile du hero home (dense à gauche → transparent à droite) — opacités portées par
+       le composant (.97 / .92 / .60 / .20 / 0), les canaux restent des couleurs pures. */
+    --c-veil-1: var(--ccu-ink);
+    --c-veil-2: var(--ccu-burgundy-deep);
+    --c-veil-3: var(--ccu-burgundy-deep);
+    --c-veil-4: var(--ccu-burgundy);
+    --c-veil-low: var(--ccu-ink);
+
+    /* Ombres — teintées, jamais noires : ink pour les portées neutres, burgundy pour les
+       portées chaudes. L'opacité vit dans tailwind.config.js (5–26 %). */
+    --c-shadow-cool: var(--ccu-ink);
+    --c-shadow-warm: var(--ccu-burgundy);
+
+    /* Décor */
+    --c-ecg-footer: var(--ccu-gold);              /* tracé ECG du footer — fond sombre */
+    --c-logo-ecg: var(--ccu-gold-deep);           /* glyphe ECG du logo — barre de nav CLAIRE */
   }
 
   html {
@@ -529,5 +624,7 @@
 @property --frame-bg {
   syntax: '<color>';
   inherits: false;
-  initial-value: #fffdf9;
+  /* Valeur initiale seulement : elle est écrasée dès la première règle .frame-premium
+     (--frame-bg: var(--color-craie)). #ffffff = le blanc de la palette CCU. */
+  initial-value: #ffffff;
 }

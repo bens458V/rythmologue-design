@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#FFFDF9" />
+    <!-- v2.9 : cream CCU #F5F0E8 = le fond de body réel (avant #FFFDF9, craie palette A). -->
+    <meta name="theme-color" content="#f5f0e8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- v2.8 (M3) — palette « CCU » = DÉFAUT (directive Maneesh : couleurs alignées sur
@@ -16,7 +17,12 @@
           var q = new URLSearchParams(location.search).get('palette')
           if (q === 'a' || q === 'b' || q === 'ccu') localStorage.setItem('palette', q)
           var p = localStorage.getItem('palette') || 'ccu'
-          if (p !== 'a') document.documentElement.dataset.palette = p
+          // v2.9 : l'attribut est TOUJOURS posé, y compris pour 'a'. La palette CCU est
+          // désormais accrochée à `html[data-palette='ccu'], html:not([data-palette])`
+          // (globals.css) — sans attribut, c'est CCU qui s'applique, donc la palette A a
+          // besoin de son propre marqueur pour retomber sur les canaux de :root.
+          // Effet de bord voulu : JS désactivé → CCU (le défaut) au lieu de la palette A.
+          document.documentElement.dataset.palette = p
         } catch (e) {
           document.documentElement.dataset.palette = 'ccu'
         }

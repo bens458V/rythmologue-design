@@ -26,8 +26,11 @@ export default function Contact() {
           {/* Primary path: Doctolib + phone */}
           <Reveal>
             <div className="space-y-4">
+              {/* v2.9 : dégradé INVERSÉ — mêmes deux couleurs, sens contraire. L'eyebrow or
+                  vit en haut à gauche, donc sur le stop `from-` : sur burgundy il tombait à
+                  4,496:1, sur burgundy-deep il est à 5,97:1. Aucun hex touché. */}
               <a href={DOCTOLIB_URL} target="_blank" rel="noopener noreferrer"
-                className="group grain grain-dark flex items-center justify-between overflow-hidden rounded-xl2 bg-gradient-to-br from-bordeaux to-encre p-7 text-craie shadow-lift transition-all hover:-translate-y-0.5">
+                className="group grain grain-dark flex items-center justify-between overflow-hidden rounded-xl2 bg-gradient-to-br from-encre to-bordeaux p-7 text-craie shadow-lift transition-all hover:-translate-y-0.5">
                 <div>
                   <p className="font-sans font-medium text-2xs uppercase tracking-eyebrow text-or-clair">Le plus rapide</p>
                   <p className="mt-2 font-display text-2xl text-craie">Réserver sur Doctolib</p>

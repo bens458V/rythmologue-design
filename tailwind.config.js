@@ -36,7 +36,11 @@ export default {
         // ── Alias legacy → remappés pour que les 12 pages se re-skinnent seules (aucune chaîne touchée).
         signal: { DEFAULT: v('--c-bordeaux'), deep: v('--c-bordeaux-deep'), soft: v('--c-bordeaux-soft'), glow: v('--c-bordeaux-glow') }, // action → bordeaux
         prune: { DEFAULT: v('--c-bordeaux'), deep: v('--c-bordeaux-deep'), soft: v('--c-bordeaux-soft') },                    // → bordeaux
-        alert: { DEFAULT: v('--c-bordeaux'), soft: '#E7C6D3' },                                     // callouts → bordeaux
+        // v2.9 : le dernier hex en dur du fichier (#E7C6D3, rose pâle hors palette CCU) est
+        // remplacé par le canal bordeaux — `alert` n'est utilisé nulle part dans src/, donc
+        // aucun rendu ne change ; l'objectif est qu'aucun hex ne subsiste hors des blocs de
+        // palette. Une nuance claire se fabrique par opacité au point d'usage (bg-alert-soft/15).
+        alert: { DEFAULT: v('--c-bordeaux'), soft: v('--c-bordeaux-soft') },                        // callouts → bordeaux
         ink: { DEFAULT: v('--c-navy'), soft: v('--c-navy-soft'), mute: v('--c-ardoise-soft') },   // → navy (titres, TEXTE)
         paper: { DEFAULT: v('--c-craie'), warm: v('--c-craie-soft'), pure: v('--c-craie-pure') }, // → ivoire
         gold: { DEFAULT: v('--c-or'), patine: v('--c-or-patine'), clair: v('--c-or-clair'), soft: v('--c-or-soft') }, // → or
