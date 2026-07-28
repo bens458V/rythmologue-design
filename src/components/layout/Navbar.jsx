@@ -31,13 +31,18 @@ export const primaryNav = [
 // FAQ retirée de la nav (revue CEO V2.1) — App.jsx gelé, route /faq intacte, accessible
 // via les liens FAQ des pages (PageFaq) et le footer.
 
-function LogoMark({ className = '' }) {
-  // Gold ECG glyph reads on both the dark hero and the white scrolled state.
+function LogoMark({ className = '', onHero = false }) {
+  // Glyphe ECG or, ALIGNÉ sur l'or contextuel (28/07) : sur le hero (fond rouge/sombre) il
+  // rejoint --or-sur-rouge #f9d99b — l'or de tout le texte or posé sur rouge — pour ne plus
+  // faire cohabiter deux ors à l'écran. Sur la barre scrollée CLAIRE (crème), il garde
+  // gold-deep #7a5d28 (--c-logo-ecg), lisible ~5:1 (le #f9d99b y serait illisible). Le cadre
+  // suit currentColor (craie/marine), inchangé.
   return (
     <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden className={className}>
       <rect x="1" y="1" width="34" height="34" rx="8" fill="none" stroke="currentColor" strokeOpacity="0.35" />
       {/* v2.8 (M2) : glyphe = micro-QRS (déclinaison de la nouvelle signature), fin du zigzag. */}
-      <path d="M5 18h6l1.5 2 2.5-12 2.5 13 1.5-3h12" fill="none" stroke="rgb(var(--c-logo-ecg))" strokeWidth="2"
+      <path d="M5 18h6l1.5 2 2.5-12 2.5 13 1.5-3h12" fill="none"
+        stroke={onHero ? 'rgb(var(--or-sur-rouge-rgb))' : 'rgb(var(--c-logo-ecg))'} strokeWidth="2"
         strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
@@ -102,7 +107,7 @@ export default function Navbar() {
       <div className={`container-edge flex items-center justify-between gap-6 transition-[height] duration-300 ease-calm ${scrolled ? 'h-[58px]' : 'h-[74px]'}`}>
         {/* Logo */}
         <Link to="/" className={`flex items-center gap-3 ${textCls}`} aria-label="Accueil, Dr Sana Amraoui">
-          <LogoMark />
+          <LogoMark onHero={onHero} />
           <span className="hidden sm:block leading-none">
             <span className="block whitespace-nowrap font-display text-xl font-semibold tracking-tightish">Dr Sana Amraoui</span>
             <span className="mt-0.5 block font-sans text-[11px] font-medium uppercase tracking-[0.14em] opacity-70">

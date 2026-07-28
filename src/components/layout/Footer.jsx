@@ -26,12 +26,19 @@ function SocialIcon({ name }) {
 
 export default function Footer() {
   return (
-    <footer className="relative mt-24 overflow-hidden bg-encre text-paper/80">
+    <footer className="bandeau-rouge relative mt-24 overflow-hidden text-paper/80">
       <ECGLine variant="calm" height={70} className="absolute inset-x-0 top-0 opacity-25" stroke="rgb(var(--c-ecg-footer))" />
+      {/* ROUGE DR / 5a — le corps porteur de texte OR (eyebrows + liens au survol) repose sur
+          bg-encre = --rouge-sombre. Éclairci à #83373d (run 28/07), mais le nouvel --or-sur-rouge
+          #f9d99b y tient 5,95:1 (l'or CCU #c9a96e y serait tombé à 4,88 — d'où le nouveau token).
+          Le bandeau rouge affleure au pied (barre légale, sans or). */}
+      <div className="relative bg-encre">
       <div className="container-edge grid gap-12 pb-28 pt-20 sm:pb-16 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
           <p className="font-display text-2xl font-semibold text-paper">Dr Sana Amraoui</p>
-          <p className="mt-2 max-w-xs text-sm leading-relaxed text-paper/55">
+          {/* Corps footer éclairci à #83373d (run 28/07) → offwhite /55 tombait à 3,47 : remonté
+              à /70 (4,62:1, AA) pour compenser le fond plus clair. Opacité offwhite, pas de nuance. */}
+          <p className="mt-2 max-w-xs text-sm leading-relaxed text-paper/70">
             Rythmologue interventionnelle. Cheffe d’unité au département de cardiologie et d’arythmie, Hôpital Américain de Paris.
             Fondatrice de Cardio Check-Up.
           </p>
@@ -87,7 +94,7 @@ export default function Footer() {
             {site.locations.map((l) => (
               <li key={l.name}>
                 <span className="block text-paper">{l.name}</span>
-                <span className="text-xs text-paper/45">{l.detail}</span>
+                <span className="text-xs text-paper/55">{l.detail}</span>
               </li>
             ))}
           </ul>
@@ -116,9 +123,13 @@ export default function Footer() {
           </a>
         </div>
       </div>
+      </div>{/* /bg-encre — fin du corps substrat-verrouillé ; la barre légale ci-dessous affleure le bandeau rouge */}
 
-      <div className="border-t border-paper/10">
-        <div className="container-edge flex flex-col gap-2 py-5 text-xs text-paper/45 sm:flex-row sm:items-center sm:justify-between">
+      {/* ROUGE DR — SEULE bande du footer qui affleure le bandeau rouge (aucun or ici).
+          offwhite@70 % sur le bandeau éclairci #83373d = 4,62:1 (≥ AA). Ajustement d'OPACITÉ
+          offwhite, pas une nuance inventée. */}
+      <div className="relative border-t border-paper/10">
+        <div className="container-edge flex flex-col gap-2 py-5 text-xs text-paper/70 sm:flex-row sm:items-center sm:justify-between">
           <p>© {2026} Dr Sana Amraoui · {site.sector}</p>
           <div className="flex gap-4">
             <Link to="/mentions-legales" className="hover:text-paper/80">Mentions légales</Link>

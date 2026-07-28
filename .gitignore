@@ -12,3 +12,7 @@ npm-debug.log*
 /hero design.png
 .vercel
 .env*
+
+# Python + venv de preuve (worktree rouge)
+__pycache__/
+.venv-rouge

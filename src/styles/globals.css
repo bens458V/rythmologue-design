@@ -197,22 +197,109 @@
     --ccu-white: 255 255 255;
     --ccu-black: 0 0 0;
 
+    /* ═══════════════════════════════════════════════════════════════════════════════
+       ROUGE DR — palier interne CCU validé par la Dr Amraoui le 27/07 (relevé dans la
+       zone NON dégradée du hero). PROVENANCE tracée : burgundy #7b1c42 fondu vers
+       signal-deep #a93226 à 38 % = #8c2437 ; ΔE2000 = 1,44 vs le relevé #862634. AUCUN
+       hex hors système CCU n'est introduit — on NOMME un palier de la palette. Les 4
+       dérivations vivent ICI, définies une seule fois, réutilisées partout : aucun
+       dégradé ni aucun hex rouge n'est écrit en dur dans un composant. ═════════════ */
+    --rouge: #862634;            /* APLAT — titres, filets, bordures, icônes, tracé ECG, petites
+                                    surfaces. Texte sur clair : 8,97:1 (blanc) · 8,40:1 (offwhite). */
+    --rouge-rgb: 134 38 52;      /* forme canal → modulation par opacité : rgb(var(--rouge-rgb) / a) */
+    --rouge-bandeau: linear-gradient(157deg,
+        var(--rouge-sombre) 0%,
+        var(--rouge-sombre) 100%); /* BANDEAU — PLAT sur --rouge-sombre = #83373d. ÉCLAIRCI (run
+                                    28/07 : « le site s'éclaircit ») : le nouvel or sur rouge relève le
+                                    plafond de fond du petit texte à ~L 12 % → le bandeau remonte du
+                                    #6a212b (L 4,3 %) au #83373d (L 7,9 %), plancher de la bande cible
+                                    #83373d–#994b50 et stop EXACT de la rampe du hero (x=22 %) → même
+                                    famille et même poids visuel que le hero. Teinte 355°. L'or sur
+                                    rouge y tient 5,95:1, l'offwhite 7,62:1. Plat : le grain (screen
+                                    +0,4 % L) donne le relief sans franchir le plafond. */
+    --rouge-voile: 241 230 227;  /* VOILE — #862634 à 8 % sur offwhite (#f1e6e3). Fonds de sections de
+                                    contenu. Testé 6 % (#f3eae7, chroma 3,6) et 10 % (#eee2df, chroma
+                                    4,6 : vire rosé) ; 8 % retenu (chroma 4,3 ≈ crème CCU 4,5). */
+    --rouge-voile-plus: 238 226 223; /* = 10 % sur offwhite — section alternée (rythme 2 tons, voile). */
+    --rouge-clair: var(--rouge-rgb); /* CLAIR — côté clair du hero, à l'image de l'existant : le rouge
+                                    posé à FAIBLE opacité (≤0,20) sur la photo. Au-delà de ~25 %
+                                    d'éclaircissement l'offwhite tombe sous AA (4,24) → cette zone ne
+                                    porte AUCUN texte (vérifié au pixel, pas à l'œil). */
+
+    /* ═══════════════════════════════════════════════════════════════════════════════
+       OR SUR ROUGE — DETTE CCU ASSUMÉE (décision Dr 28/07 : « mon or ET pas de rouge
+       sombre », les deux, pas l'un ou l'autre). L'or CCU #c9a96e (--ccu-gold) ne tient
+       AUCUN des emplacements or posés sur le rouge du hero/bandeau : sur la rampe validée
+       il chute à 2,89–3,38:1. La rampe est GELÉE (profile_check 14/14) et le fond ne peut
+       redescendre → c'est l'OR qui change, UNIQUEMENT là où il est posé sur rouge/sombre.
+       --ccu-gold (surfaces sombres décoratives) ET gold-deep #7a5d28 (or des surfaces
+       CLAIRES, or-patine) restent TOTALEMENT INTACTS — cette valeur est un token DISTINCT.
+       Valeur = l'or le PLUS SOMBRE (min dérive vs #c9a96e : ΔE2000 12,0) satisfaisant, sur
+       le PIXEL RÉEL derrière chaque élément, la famille (hue 39,6°, satHSL 89 %) et un
+       contraste à +5 % de marge : eyebrow #91454a 4,87 · lien HAP #8a3f44 5,34 · lien CCU
+       #93474c 4,75 (le plus serré, +5,6 %) · accents titre grand #873d42/#9d5055 5,56/4,16.
+       color-check verra --c-or-clair / --c-or-soft comme des dérivés « nouveaux » (divergence
+       VOLONTAIRE listée à part) — les 13 tokens CCU restent intacts. ═══════════════════ */
+    --or-sur-rouge: #f9d99b;
+    --or-sur-rouge-rgb: 249 217 155;
+
+    /* ═══════════════════════════════════════════════════════════════════════════════
+       HERO HOME — RAMPE DE RÉFÉRENCE. Ces 7 hex NE sont PAS des tokens CCU : ils sont
+       RELEVÉS au pixel sur la capture du hero validée par la Dr Amraoui (source primaire),
+       le long du profil horizontal (bande 30-70 % de hauteur). Teinte tenue 352-358° sur
+       toute la course — AUCUN ink / burgundy / burgundy-deep (source de la dérive vers 336°
+       du run précédent). Définie ICI une seule fois, jamais en dur dans le composant.
+       Éclaircit de #6a212b (bord) à #a4595b (46 %), puis fond sur la photo. ═════════════ */
+    --hero-ref-ramp: linear-gradient(90deg,
+      #6a212b 0%, #732830 8%, #7a2e36 15%, #83373d 22%,
+      #8b4045 30%, #994b50 38%, #a4595b 46%,
+      rgba(164, 89, 91, 0.55) 60%, rgba(164, 89, 91, 0) 76%);
+    /* variante MOBILE : pas de photo derrière la copie → on tient l'extrémité claire au lieu
+       de fondre. Mêmes 7 arrêts primaires jusqu'à 46 % (portion VALIDÉE, échantillonnée par
+       profile_check à x ≤ 46 %). DÉROGATION 28/07 (arbitrage Bens) : la QUEUE NON VALIDÉE
+       (x > 46 %) tenait #a4595b (L 15,8 %) → l'or #f9d99b y tombait à 3,71 sur l'eyebrow et
+       le lien HAP du chapô mobile. On CAPE cette portion au ton bandeau #8b4045 (L 9,6 %) →
+       l'or y remonte ≥ 5,29. On ne touche à RIEN à x ≤ 46 % : profile_check reste 14/14. */
+    --hero-ref-ramp-solid: linear-gradient(90deg,
+      #6a212b 0%, #732830 8%, #7a2e36 15%, #83373d 22%,
+      #8b4045 30%, #994b50 38%, #a4595b 46%, #8b4045 47%, #8b4045 100%);
+    --hero-ref-anchor: #6a212b;   /* extrémité sombre de la rampe (base de section, fondu photo mobile) */
+
+    /* ROUGE-SOMBRE — ancre de TOUTE surface bordeaux secondaire (bandeaux, footer, bandes/
+       cartes sombres, nav déroulante, --c-encre, --c-hero-g4). Étape 3 (« le site s'éclaircit »,
+       28/07) : le nouvel --or-sur-rouge relève le plafond de fond du petit texte à ~L 12 % →
+       l'ancre CESSE d'être un noir (elle valait #6a212b, L 4,3 %) et remonte à #83373d
+       (L 7,9 %, teinte 355°), plancher de la bande cible #83373d–#994b50 et stop EXACT de la
+       rampe du hero (x=22 %). AUCUN point du site sous L 7,0 %. L'or sur rouge y tient 5,95:1,
+       l'offwhite 7,62:1. Même famille, même poids visuel que le hero. */
+    --rouge-sombre: #83373d;
+    --rouge-sombre-rgb: 131 55 61;
+    --rouge-haut: #8b4045;        /* extrémité HAUTE de la bande (rampe hero x=30 %) : L 9,6 %,
+                                     teinte 356°, or 5,26 — réservé aux zones à or non fragile. */
+
     /* ═══ MAPPING RÔLE → VARIABLE — chaque ligne pointe une des 13, jamais un hex ═══ */
 
-    /* Bordeaux d'identité (surfaces, liens, filets) */
-    --c-bordeaux: var(--ccu-burgundy);
+    /* Bordeaux d'identité (surfaces, liens, filets) — ROUGE DR : le rôle « identité rouge »
+       (text-bordeaux ×52, bordures, halos, tracé ECG, petites surfaces, ::selection, focus,
+       link-underline, frame-premium) pointe désormais sur --rouge (#862634) au lieu de burgundy.
+       burgundy-deep RESTE l'ancre sombre du bandeau. color-check verra ces 4 canaux comme des
+       dérivés rouges « nouveaux » — attendu, listés à part (les 13 tokens restent intacts). */
+    --c-bordeaux: var(--rouge-rgb);
     --c-bordeaux-deep: var(--ccu-burgundy-deep);
-    --c-bordeaux-soft: var(--ccu-burgundy);       /* nuance « soft » = burgundy modulé en opacité au point d'usage */
-    --c-bordeaux-glow: var(--ccu-burgundy);       /* halos radiaux : burgundy à 26–45 % */
+    --c-bordeaux-soft: var(--rouge-rgb);          /* nuance « soft » = rouge modulé en opacité au point d'usage */
+    --c-bordeaux-glow: var(--rouge-rgb);          /* halos radiaux : rouge à 26–45 % */
 
     /* CTA — rouge signal CCU. Blanc dessus 5,44:1 · hover 6,62:1 (AA) */
     --c-action: var(--ccu-signal);
     --c-action-hover: var(--ccu-signal-deep);
 
     /* Or — gold sur fond SOMBRE, gold-deep sur fond CLAIR (gold/cream = 1,97:1, illisible) */
-    --c-or: var(--ccu-gold);
-    --c-or-clair: var(--ccu-gold);                /* texte/tracé or sur sombre : 5,97:1 sur burgundy-deep */
-    --c-or-soft: var(--ccu-gold);
+    --c-or: var(--ccu-gold);                      /* décor (halos, filets, bordures, bg-or/10) — INTACT #c9a96e */
+    --c-or-clair: var(--or-sur-rouge-rgb);        /* texte/tracé OR SUR ROUGE/SOMBRE → nouveau token #f9d99b
+                                                     (eyebrows PageHero + hero home, liens footer/chapô au survol,
+                                                     CTA final, carte « Avant la maladie »). Divergence CCU assumée. */
+    --c-or-soft: var(--or-sur-rouge-rgb);         /* text-gold-soft (« Rétablir le rythme », « Votre avis compte »)
+                                                     — or sur le corps footer #83373d → nouveau token. */
     --c-or-dim: var(--ccu-gold);                  /* passage FA du tracé : atténué par stopOpacity 0.68, pas par un hex */
     --c-or-bright: var(--ccu-gold);               /* fin du tracé : stopOpacity 1 */
     --c-or-patine: var(--ccu-gold-deep);          /* eyebrows sur clair : 5,41:1 sur cream */
@@ -222,9 +309,9 @@
     --c-craie: var(--ccu-offwhite);               /* cartes + texte clair sur sombre */
     --c-craie-soft: var(--ccu-cream-soft);        /* survol de carte — se détache du fond cream */
     --c-craie-pure: var(--ccu-white);
-    --c-ivoire: var(--ccu-cream);                 /* fond de section = body CCU */
-    --c-sable: var(--ccu-cream-soft);             /* fond de section alterné */
-    --c-creme: var(--ccu-offwhite);               /* carte lecteur vidéo */
+    --c-ivoire: var(--rouge-voile);               /* fond de section + body → VOILE ROUGE 8 % (#f1e6e3) */
+    --c-sable: var(--rouge-voile-plus);           /* fond de section alterné → VOILE ROUGE 10 % (#eee2df) */
+    --c-creme: var(--ccu-offwhite);               /* carte lecteur vidéo — reste offwhite (les cartes ressortent sur le voile) */
     --c-panel: var(--ccu-cream-soft);             /* panneau About */
     --c-halo-top: var(--ccu-offwhite);            /* dégradé .bg-ivoire-halo */
     --c-halo-bot: var(--ccu-cream-soft);
@@ -234,10 +321,14 @@
        du texte or : gold/burgundy-deep 5,97:1 · gold/ink 7,54:1 (gold/burgundy tomberait
        à 4,4964:1 — sous le seuil ; burgundy est donc réservé au décor, jamais au substrat
        d'un texte or de petite taille). */
-    --c-encre: var(--ccu-burgundy-deep);          /* bande sombre, footer, nav déroulante */
-    --c-nuit: var(--ccu-ink);                     /* bas de dégradé, drawer mobile */
+    /* ALIGNEMENT FAMILLE — les surfaces sombres bordeaux (footer, bandes, nav déroulante,
+       panneaux) quittent burgundy-deep (335°, famille refusée) pour rouge-sombre (353°),
+       même famille que le hero home. Plus sombre que le hero, l'or y tient (6,97:1). ink
+       (--c-nuit) reste neutre (brun-noir 19°, hors famille bordeaux — non concerné). */
+    --c-encre: var(--rouge-sombre-rgb);           /* bande sombre, footer, nav déroulante → rouge-sombre */
+    --c-nuit: var(--ccu-ink);                     /* bas de dégradé, drawer mobile (ink neutre, inchangé) */
     --c-encre-lift: var(--ccu-ink);               /* survol : le dégradé s'inverse (feedback sans burgundy) */
-    --c-encre-lift2: var(--ccu-burgundy-deep);
+    --c-encre-lift2: var(--rouge-sombre-rgb);
     --c-plaque: var(--ccu-ink);                   /* plaque PortraitCard, posée à 95 % */
 
     /* Texte */
@@ -254,7 +345,9 @@
     --c-hero-g1: var(--ccu-ink);
     --c-hero-g2: var(--ccu-burgundy-deep);
     --c-hero-g3: var(--ccu-burgundy-deep);
-    --c-hero-g4: var(--ccu-burgundy);
+    --c-hero-g4: var(--rouge-sombre-rgb);         /* fondu bas PageHero → ivoire : part de rouge-sombre
+                                                     #6a212b (L 4,3 %), pas de #862634 (L 7 %) qui
+                                                     éclaircissait le pied du bandeau au-dessus du plafond */
     --c-hero-home: var(--ccu-burgundy-deep);
     --c-hero-home2: var(--ccu-ink);
 
@@ -263,13 +356,13 @@
     --c-veil-1: var(--ccu-ink);
     --c-veil-2: var(--ccu-burgundy-deep);
     --c-veil-3: var(--ccu-burgundy-deep);
-    --c-veil-4: var(--ccu-burgundy);
+    --c-veil-4: var(--rouge-clair);               /* extrémité CLAIRE du voile hero home (.20 → 0) = rouge à faible opacité */
     --c-veil-low: var(--ccu-ink);
 
     /* Ombres — teintées, jamais noires : ink pour les portées neutres, burgundy pour les
        portées chaudes. L'opacité vit dans tailwind.config.js (5–26 %). */
     --c-shadow-cool: var(--ccu-ink);
-    --c-shadow-warm: var(--ccu-burgundy);
+    --c-shadow-warm: var(--rouge-rgb);            /* portées chaudes teintées ROUGE (5–26 % — décor) */
 
     /* Décor */
     --c-ecg-footer: var(--ccu-gold);              /* tracé ECG du footer — fond sombre */
@@ -347,6 +440,22 @@
   .container-edge {
     @apply mx-auto w-full max-w-edge px-5 sm:px-8 lg:px-12;
   }
+
+  /* ═══ ROUGE DR — BANDEAU pleine largeur (hero intérieur, bandeau CTA, footer) ═══
+     UNE seule définition de dégradé (--rouge-bandeau, 157°), réutilisée telle quelle :
+     aucun dégradé rouge écrit en dur (from-…/to-…) dans les composants. burgundy-deep
+     domine (0→46 %), le rouge ne peint que le pied — les textes or restent sur la moitié sombre. */
+  .bandeau-rouge { background: var(--rouge-bandeau); }
+
+  /* HERO HOME — fond de la colonne de copie MOBILE (desktop : `lg:bg-none` le retire, la
+     copie repose sur le voile photo). Reprend la MÊME rampe de référence HORIZONTALE que le
+     desktop (aucun ink/burgundy) → le profil mobile suit la même courbe. L'eyebrow et les
+     liens du chapô passent en craie (offwhite) comme en desktop. */
+  .hero-copy-mobile { background: var(--hero-ref-ramp-solid); }
+
+  /* Base de section du hero home : ancre sombre de la rampe (352°), PAS burgundy-deep —
+     évite tout burgundy résiduel là où le voile/la copie ne couvrent pas (bords, fondus). */
+  .hero-base-ramp { background-color: var(--hero-ref-anchor); }
 
   .skip-link { @apply sr-only; }
   .skip-link:focus {

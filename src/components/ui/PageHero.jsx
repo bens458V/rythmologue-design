@@ -10,15 +10,16 @@ import ECGLine from '../brand/ECGLine'
 export default function PageHero({ crumbs = [], eyebrow, title, answer, variant = 'calm' }) {
   return (
     <section className="relative isolate overflow-hidden pt-32 pb-28 text-craie sm:pt-36 sm:pb-32">
-      {/* Fond sombre bordeaux-noir → rosé (aucun bleu). Halos chauds or + bordeaux. */}
+      {/* ROUGE DR — fond = BANDEAU partagé (--rouge-bandeau, 157°) : burgundy-deep dominant,
+          rouge au pied. Un seul halo or discret par-dessus (le halo bordeaux-glow serait
+          désormais un aplat rouge redondant avec le bandeau → retiré, contrôle de densité). */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-20"
+        className="bandeau-rouge absolute inset-0 -z-20"
         style={{
           background:
-            'radial-gradient(120% 90% at 88% -20%, rgb(var(--c-bordeaux-glow)/0.45), transparent 58%),' +
             'radial-gradient(90% 60% at 0% 118%, rgb(var(--c-or)/0.12), transparent 55%),' +
-            'linear-gradient(180deg,rgb(var(--c-hero-g1)) 0%,rgb(var(--c-hero-g2)) 42%,rgb(var(--c-hero-g3)) 70%,rgb(var(--c-hero-g4)) 100%)',
+            'var(--rouge-bandeau)',
         }}
       />
       {/* Grain fin anti-banding sur le dégradé sombre */}

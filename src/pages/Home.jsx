@@ -31,10 +31,17 @@ const HERO_CROP = {
   desktopFade: 72,
 }
 
-// Voile bordeaux dense à gauche → transparent à droite (texte blanc/or AAA), réf p2-immersif.
+// HERO HOME — voile = RAMPE DE RÉFÉRENCE (--hero-ref-ramp, globals.css), relevée au pixel
+// sur la capture validée par la Dr. Teinte tenue 352-358°, AUCUN ink / burgundy /
+// burgundy-deep, PAS d'ancre sombre : elle démarre déjà rouge au bord (#6a212b) et ne fait
+// que s'éclaircir jusqu'à #a4595b (46 %), puis fond sur la photo. Opaque sur 0-46 % pour
+// reproduire EXACTEMENT la courbe (le pixel mesuré = la rampe, non un mélange sur photo).
+// L'OR n'est plus protégé ici : eyebrow + liens du chapô passent en craie (offwhite),
+// qui tient AA sur toute la course (4,73 au pire). Halo or top-right conservé (décor, x88 %).
 const HERO_VEIL = {
   background:
-    'linear-gradient(100deg, rgb(var(--c-veil-1)/.97) 0%, rgb(var(--c-veil-2)/.92) 30%, rgb(var(--c-veil-3)/.60) 52%, rgb(var(--c-veil-4)/.20) 72%, rgb(var(--c-veil-4)/0) 90%), linear-gradient(0deg, rgb(var(--c-veil-low)/.55) 0%, transparent 42%), radial-gradient(52% 60% at 88% 8%, rgb(var(--c-or)/.14), transparent 62%)',
+    'radial-gradient(52% 60% at 88% 8%, rgb(var(--c-or)/.14), transparent 62%),' +
+    'var(--hero-ref-ramp)',
 }
 
 // Barre 3 cellules — 'bordeaux' (bande sombre) OU 'ivoire' (ivoire bordé or). L'équipe tranche.
@@ -45,7 +52,10 @@ function HeroHeadline() {
   const reduce = useReducedMotion()
   // Accroche validée CEO (itérable ensuite avec la cliente) — remplace « L'électricité du
   // cœur. Maîtrisée. » (rejetée). Cohérente avec la taglineEn gelée « Restoring the heart's
-  // rhythm » (site.js). Accent italique or sur « juste rythme. ». Structure 3 lignes conservée.
+  // rhythm » (site.js). L'OR REVIENT (décision Dr 28/07) : l'accent « juste rythme. » repasse en
+  // OR — non pas #c9a96e (2,5:1 sur la rampe) mais le nouveau --or-sur-rouge #f9d99b (text-or-clair),
+  // qui tient 5,56 sur « juste » (#873d42) et 4,16 sur « rythme. » (#9d5055), grand texte (≥3,0).
+  // Italique Cormorant conservé. Structure 3 lignes conservée.
   const lines = [['Redonner'], ['au', 'cœur'], ['son', 'juste', 'rythme.']]
   const accentWords = new Set(['juste', 'rythme.'])
   let wordIndex = 0
@@ -204,7 +214,7 @@ export default function Home() {
       />
 
       {/* ── A · HERO IMMERSIF (photo pleine page + voile bordeaux, texte blanc/or) ── */}
-      <Section className="grain relative isolate overflow-hidden bg-hero-home text-craie">
+      <Section className="hero-base-ramp grain relative isolate overflow-hidden text-craie">
         {/* Fond desktop : 3 couches, une seule source d'image */}
         <div className="absolute inset-0 z-0 hidden lg:block" aria-hidden>
           <img
@@ -254,16 +264,19 @@ export default function Home() {
               maskImage: 'linear-gradient(180deg,#000 58%,transparent 100%)',
             }}
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-hero-home via-transparent to-transparent" aria-hidden />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--hero-ref-anchor)] via-transparent to-transparent" aria-hidden />
         </div>
 
         {/* Copie */}
-        <div className="relative z-10 flex items-center bg-gradient-to-b from-hero-home2 to-hero-home lg:min-h-[88vh] lg:bg-none">
+        <div className="hero-copy-mobile relative z-10 flex items-center lg:min-h-[88vh] lg:bg-none">
           <Container className="w-full py-12 lg:py-24">
             <div className="max-w-[600px] pt-2 lg:pt-8">
               <Reveal>
+                {/* HERO HOME — l'eyebrow OR REVIENT (décision Dr 28/07). Non pas #c9a96e (2,70:1
+                    sur la rampe) mais le nouveau --or-sur-rouge #f9d99b (text-or-clair) : 4,87:1
+                    sur le pixel réel #91454a (≥4,5, +5 % de marge). Filet or assorti. */}
                 <p className="flex items-center gap-2.5 font-sans text-2xs font-semibold uppercase tracking-[0.24em] text-or-clair">
-                  <span className="h-px w-6 bg-or-clair" aria-hidden />
+                  <span className="h-px w-6 bg-gradient-to-r from-or-clair to-or-clair/20" aria-hidden />
                   Cardiologue · Rythmologue interventionnelle
                 </p>
               </Reveal>
@@ -276,8 +289,14 @@ export default function Home() {
                 </div>
               </Reveal>
               <Reveal delay={0.5}>
-                <p className="mt-5 max-w-[46ch] text-lg text-craie/90">
-                  Dr Sana Amraoui · Cardiologue rythmologue · Cheffe d’unité au département de cardiologie et d’arythmie, <a href="https://www.american-hospital.org/trouver-un-medecin/sana-amraoui" target="_blank" rel="noopener noreferrer" className="font-semibold text-or-clair underline-offset-4 hover:underline">Hôpital Américain de Paris</a> et CEO <Link to="/cardio-check-up" className="font-semibold text-or-clair underline-offset-4 hover:underline">Cardio Check-Up</Link>.
+                {/* HERO HOME — chapô (corps) en craie PLEINE (offwhite ≥4,73 sur la course). Les
+                    DEUX LIENS : OR sur DESKTOP (--or-sur-rouge #f9d99b, text-or-clair) — 5,37 sur
+                    #8a3f44 (HAP) · 4,75 sur #93474c (CCU), ≥4,5 avec +5 % de marge. Sur MOBILE ils
+                    repassent en CRAIE (offwhite) : la copie mobile occupe la bande claire de la
+                    rampe (#a05457, L14,4 %) où AUCUN or de la famille ne tient (arbitrage Bens
+                    28/07) — offwhite y tient 5,05 ; souligné conservé pour l'affordance lien. */}
+                <p className="mt-5 max-w-[46ch] text-lg text-craie">
+                  Dr Sana Amraoui · Cardiologue rythmologue · Cheffe d’unité au département de cardiologie et d’arythmie, <a href="https://www.american-hospital.org/trouver-un-medecin/sana-amraoui" target="_blank" rel="noopener noreferrer" className="font-semibold text-craie lg:text-or-clair underline underline-offset-4">Hôpital Américain de Paris</a> et CEO <Link to="/cardio-check-up" className="font-semibold text-craie lg:text-or-clair underline underline-offset-4">Cardio Check-Up</Link>.
                 </p>
               </Reveal>
               <Reveal delay={0.58}>
@@ -566,12 +585,11 @@ export default function Home() {
         </Container>
       </Section>
 
-      {/* ── CTA final (bordeaux — dernière surface, plus de bleu) ──
-          v2.9 : dégradé INVERSÉ (mêmes deux couleurs, sens contraire). L'eyebrow or est en
-          haut de bande : côté `from-bordeaux` il traversait la zone 4,50→4,91:1, sous le
-          seuil AA. Côté burgundy-deep il est à 5,97:1, et burgundy réchauffe le pied de
-          bande où seul du texte offwhite passe (9,42:1). Aucun hex touché. */}
-      <Section className="grain grain-dark relative overflow-hidden bg-gradient-to-br from-encre to-bordeaux py-20 text-craie lg:py-24">
+      {/* ── CTA final — ROUGE DR : BANDEAU partagé (--rouge-bandeau, 157°). L'eyebrow or vit
+          sur la moitié burgundy-deep (0→46 %, 5,97:1) ; le rouge peint le pied, où seul le
+          texte offwhite passe (8,40:1). Reprend le principe v2.9 (or sur la moitié sombre)
+          via la variable unique — plus aucun dégradé rouge écrit en dur. */}
+      <Section className="bandeau-rouge grain grain-dark relative overflow-hidden py-20 text-craie lg:py-24">
         <Container className="relative z-10 text-center">
           <Reveal>
             <p className="flex items-center justify-center gap-3 font-sans text-2xs font-medium uppercase tracking-eyebrow text-or-clair">
