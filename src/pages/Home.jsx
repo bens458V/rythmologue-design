@@ -187,7 +187,8 @@ function InfoBar() {
                 </span>
                 <span className="min-w-0">
                   <span className={`block font-display text-base font-semibold ${dark ? 'text-craie' : 'text-marine'}`}>{c.t}</span>
-                  <span className={`mt-1 block text-sm leading-relaxed ${dark ? 'text-craie/75' : 'text-ardoise'}`}>{c.l}</span>
+                  {/* descriptions en OR sur tous les viewports (décision Bens 29/07) */}
+                  <span className={`mt-1 block text-sm leading-relaxed ${dark ? 'text-or-clair' : 'text-ardoise'}`}>{c.l}</span>
                 </span>
               </div>
             </Reveal>
@@ -264,7 +265,18 @@ export default function Home() {
               maskImage: 'linear-gradient(180deg,#000 58%,transparent 100%)',
             }}
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--hero-ref-anchor)] via-transparent to-transparent" aria-hidden />
+          {/* Correctif 29/07 (VERIF-29 point 2) : le fondu bas rejoint la couleur LOCALE de la
+              rampe (même dégradé horizontal que .hero-copy-mobile, masqué verticalement) et non
+              plus l'ancre uniforme — la couture photo/rampe disparaît sur toute la largeur. */}
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background: 'var(--hero-ref-ramp-solid)',
+              WebkitMaskImage: 'linear-gradient(180deg,transparent 50%,#000 100%)',
+              maskImage: 'linear-gradient(180deg,transparent 50%,#000 100%)',
+            }}
+            aria-hidden
+          />
         </div>
 
         {/* Copie */}
@@ -290,13 +302,13 @@ export default function Home() {
               </Reveal>
               <Reveal delay={0.5}>
                 {/* HERO HOME — chapô (corps) en craie PLEINE (offwhite ≥4,73 sur la course). Les
-                    DEUX LIENS : OR sur DESKTOP (--or-sur-rouge #f9d99b, text-or-clair) — 5,37 sur
-                    #8a3f44 (HAP) · 4,75 sur #93474c (CCU), ≥4,5 avec +5 % de marge. Sur MOBILE ils
-                    repassent en CRAIE (offwhite) : la copie mobile occupe la bande claire de la
-                    rampe (#a05457, L14,4 %) où AUCUN or de la famille ne tient (arbitrage Bens
-                    28/07) — offwhite y tient 5,05 ; souligné conservé pour l'affordance lien. */}
+                    DEUX LIENS : OR sur les deux viewports (--or-sur-rouge #f9d99b, text-or-clair) —
+                    décision Bens 29/07, l'homogénéité or prime sur l'arbitrage craie-mobile du
+                    28/07 ; le ratio réel mobile est mesuré et reporté par gold_audit (la copie
+                    mobile traverse la bande claire de la rampe, l'or y descend sous 4,5 —
+                    dette assumée, souligné conservé pour l'affordance lien). */}
                 <p className="mt-5 max-w-[46ch] text-lg text-craie">
-                  Dr Sana Amraoui · Cardiologue rythmologue · Cheffe d’unité au département de cardiologie et d’arythmie, <a href="https://www.american-hospital.org/trouver-un-medecin/sana-amraoui" target="_blank" rel="noopener noreferrer" className="font-semibold text-craie lg:text-or-clair underline underline-offset-4">Hôpital Américain de Paris</a> et CEO <Link to="/cardio-check-up" className="font-semibold text-craie lg:text-or-clair underline underline-offset-4">Cardio Check-Up</Link>.
+                  Dr Sana Amraoui · Cardiologue rythmologue · Cheffe d’unité au département de cardiologie et d’arythmie, <a href="https://www.american-hospital.org/trouver-un-medecin/sana-amraoui" target="_blank" rel="noopener noreferrer" className="font-semibold text-or-clair underline underline-offset-4">Hôpital Américain de Paris</a> et CEO <Link to="/cardio-check-up" className="font-semibold text-or-clair underline underline-offset-4">Cardio Check-Up</Link>.
                 </p>
               </Reveal>
               <Reveal delay={0.58}>

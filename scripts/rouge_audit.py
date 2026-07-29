@@ -2,15 +2,21 @@
 # -*- coding: utf-8 -*-
 """ROUGE DR — audit empirique par ÉCHANTILLONNAGE DE PIXEL.
 
+MÉTHODE 29/07 (obligatoire) : plus JAMAIS le pixel du CENTRE d'un élément. Pour chaque
+NŒUD DE TEXTE visible, on balaye ses getClientRects LIGNE PAR LIGNE sur toute leur
+largeur (pas de 3 px) et on retient le RATIO MINIMAL — c'est cette valeur qui décide.
+Le centre passait 4,87 sur l'eyebrow du hero quand ses derniers glyphes tombaient à 3,73.
+Contexte Playwright en reduced_motion='reduce' : sans lui, les Reveal (delay ≤ 0,58 s)
+composaient le fond en plein fondu (faux échec CTA à 4,16, réel 5,09) et laissaient le
+contenu sous le pli à opacité 0 dans les captures pleine page.
+
 Pour chaque route × viewport :
-  1. capture pleine page (livrable 7e) ;
-  2. contraste (7a) : pour CHAQUE bloc de texte visible, on lit sa couleur calculée,
-     PUIS on masque tout le texte (color: transparent) et on ré-capture le fond seul —
-     le pixel derrière le texte est ainsi mesuré RÉELLEMENT (dégradés, voiles, overlays,
-     photos compris), jamais deviné. La couleur de texte translucide est composée sur ce
-     pixel avant calcul du ratio WCAG. Seuil 4,5 (corps) / 3,0 (grand texte ≥ 24px ou
-     ≥ 18,66px gras) ;
-  3. densité (6) : part de la surface en ROUGE SATURÉ (famille bordeaux/rouge/signal).
+  1. capture pleine page (livrable) ;
+  2. contraste : couleur calculée du texte, PUIS texte masqué (color: transparent) et
+     re-capture du fond seul — le pixel derrière CHAQUE tronçon de ligne est mesuré
+     RÉELLEMENT (dégradés, voiles, overlays, photos compris). Texte translucide composé
+     sur le pixel avant ratio. Seuil 4,5 (corps) / 3,0 (grand ≥ 24px ou ≥ 18,66px gras) ;
+  3. densité : part de la surface en ROUGE SATURÉ (famille bordeaux/rouge/signal).
 
 Usage : rouge_audit.py <out_dir> [--base-url URL] [--only /route]
 """
@@ -32,26 +38,23 @@ def over(fg, alpha, bg):
 def slug(r):
     return (r.strip('/').replace('/', '__') or 'home')
 
-# JS : collecte des blocs de texte visibles + couleur/opacité calculées + bbox (viewport px).
+# JS : collecte PAR NŒUD DE TEXTE — couleur/opacité calculées + rects de CHAQUE ligne
+# (Range.getClientRects), coordonnées viewport. Un nœud = ses propres glyphes, jamais ceux
+# de ses enfants (un lien dans un <p> est un nœud distinct avec sa propre couleur).
 JS_COLLECT = r"""
 () => {
   const out = [];
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  const seen = new Set();
   let n;
   while ((n = walk.nextNode())) {
     const t = (n.textContent || '').trim();
     if (t.length < 2) continue;
     const el = n.parentElement;
-    if (!el || seen.has(el)) continue;
+    if (!el) continue;
     const cs = getComputedStyle(el);
     if (cs.visibility === 'hidden' || cs.display === 'none') continue;
     const op = parseFloat(cs.opacity);
     if (op === 0) continue;
-    const r = el.getBoundingClientRect();
-    if (r.width < 2 || r.height < 2) continue;
-    if (r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) continue;
-    seen.add(el);
     // overlay fixe/sticky (nav, StickyBookingBar, FloatingCall) → mesuré à part, exclu ici
     let fixed = false;
     for (let p = el; p; p = p.parentElement) {
@@ -59,6 +62,31 @@ JS_COLLECT = r"""
       if (pos === 'fixed' || pos === 'sticky') { fixed = true; break; }
     }
     if (fixed) continue;
+    // garde de CLIPPING : un texte replié (accordéon grid 0fr + overflow hidden, pc-reveal…)
+    // garde des rects mais n'est pas peint → intersection avec chaque ancêtre clippant
+    const clip = (rc) => {
+      let L = rc.left, R = rc.right, T = rc.top, B = rc.bottom;
+      for (let p = el; p; p = p.parentElement) {
+        const ps = getComputedStyle(p);
+        if (/(hidden|clip|auto|scroll)/.test(ps.overflow + ps.overflowX + ps.overflowY)) {
+          const pr = p.getBoundingClientRect();
+          L = Math.max(L, pr.left); R = Math.min(R, pr.right);
+          T = Math.max(T, pr.top); B = Math.min(B, pr.bottom);
+        }
+      }
+      return { L, R, T, B, ok: (R - L >= 2) && (B - T >= 2) };
+    };
+    const range = document.createRange();
+    range.selectNodeContents(n);
+    const rects = [];
+    for (const r of range.getClientRects()) {
+      if (r.width < 2 || r.height < 2) continue;
+      if (r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) continue;
+      const c = clip(r);
+      if (!c.ok) continue;
+      rects.push({ l: Math.round(c.L), r: Math.round(c.R), y: Math.round((c.T + c.B) / 2) });
+    }
+    if (!rects.length) continue;
     out.push({
       tag: el.tagName.toLowerCase(),
       txt: t.slice(0, 40),
@@ -66,9 +94,7 @@ JS_COLLECT = r"""
       fontSize: parseFloat(cs.fontSize),
       fontWeight: cs.fontWeight,
       cls: (el.className && el.className.baseVal !== undefined ? el.className.baseVal : (el.className || '')).toString().slice(0, 60),
-      x: Math.round(r.left + r.width/2),
-      y: Math.round(r.top + r.height/2),
-      top: Math.round(r.top), left: Math.round(r.left),
+      rects,
     });
   }
   return out;
@@ -111,14 +137,15 @@ def main():
     # Masque les overlays FIXES/STICKY (nav, StickyBookingBar, FloatingCall) avant
     # d'échantillonner le fond : sinon ils recouvrent le contenu au scroll 0 et on mesure
     # un texte in-flow contre un pixel qui ne lui appartient pas (faux positifs).
-    HIDE_FIXED = "() => { for (const e of document.querySelectorAll('*')) { const p = getComputedStyle(e).position; if (p === 'fixed' || p === 'sticky') e.style.display = 'none'; } }"
+    HIDE_FIXED = "() => { for (const e of document.querySelectorAll('*')) { const p = getComputedStyle(e).position; if (p === 'fixed' || p === 'sticky') e.style.visibility = 'hidden'; } }"
     VIEWPORTS = [('desktop-1440', 1440, 900), ('mobile-390', 390, 844)]
     fails = []; fragile = []; density_rows = []; checked = 0
 
     with sync_playwright() as p:
         b = p.chromium.launch()
         for vlabel, w, h in VIEWPORTS:
-            ctx = b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1)
+            ctx = b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1,
+                                reduced_motion='reduce')
             pg = ctx.new_page()
             for route in routes:
                 pg.goto(base + route, wait_until='networkidle')
@@ -151,14 +178,22 @@ def main():
                 bg = Image.open(io.BytesIO(bg_png)).convert('RGB'); bpx = bg.load()
                 bw, bh = bg.size
                 for t in targets:
-                    x, y = t['x'], t['y']
-                    if not (0 <= x < bw and 0 <= y < bh):
-                        continue
                     col = parse_rgb(t['color'])
                     if not col: continue
-                    bgpix = bpx[x, y]
-                    eff = over(col[:3], col[3], bgpix)  # texte translucide composé sur le fond réel
-                    ratio = contrast(eff, bgpix)
+                    # balayage : chaque rect de ligne, toute la largeur, pas de 3 px →
+                    # on retient le RATIO MINIMAL et la position du pire pixel
+                    worst = None
+                    for rc in t['rects']:
+                        y = rc['y']
+                        if not (0 <= y < bh): continue
+                        for x in range(max(rc['l'] + 1, 0), min(rc['r'] - 1, bw), 3):
+                            bgpix = bpx[x, y]
+                            eff = over(col[:3], col[3], bgpix)  # texte translucide composé sur le fond réel
+                            ratio = contrast(eff, bgpix)
+                            if worst is None or ratio < worst[0]:
+                                worst = (ratio, x, y, bgpix)
+                    if worst is None: continue
+                    ratio, x, y, bgpix = worst
                     fs, fw = t['fontSize'], t['fontWeight']
                     large = fs >= 24 or (fs >= 18.66 and (fw in ('700','800','900','bold') or (fw.isdigit() and int(fw) >= 700)))
                     thr = 3.0 if large else 4.5

@@ -16,3 +16,6 @@ npm-debug.log*
 # Python + venv de preuve (worktree rouge)
 __pycache__/
 .venv-rouge
+
+# Captures et rapports de revue (preuves locales, hors dépôt)
+revue/

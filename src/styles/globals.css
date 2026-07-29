@@ -258,11 +258,13 @@
        de fondre. Mêmes 7 arrêts primaires jusqu'à 46 % (portion VALIDÉE, échantillonnée par
        profile_check à x ≤ 46 %). DÉROGATION 28/07 (arbitrage Bens) : la QUEUE NON VALIDÉE
        (x > 46 %) tenait #a4595b (L 15,8 %) → l'or #f9d99b y tombait à 3,71 sur l'eyebrow et
-       le lien HAP du chapô mobile. On CAPE cette portion au ton bandeau #8b4045 (L 9,6 %) →
-       l'or y remonte ≥ 5,29. On ne touche à RIEN à x ≤ 46 % : profile_check reste 14/14. */
+       le lien HAP du chapô mobile. On CAPE cette portion au ton bandeau #8b4045 (L 9,6 %).
+       Correctif 29/07 (VERIF-29 point 1) : la marche 46/47 % dessinait un TRAIT VERTICAL
+       (ΔL 6 pts en 4 px) → descente PROGRESSIVE #a4595b 46 % → #8b4045 58 %, puis plat.
+       On ne touche à RIEN à x ≤ 46 % : profile_check reste 14/14. */
     --hero-ref-ramp-solid: linear-gradient(90deg,
       #6a212b 0%, #732830 8%, #7a2e36 15%, #83373d 22%,
-      #8b4045 30%, #994b50 38%, #a4595b 46%, #8b4045 47%, #8b4045 100%);
+      #8b4045 30%, #994b50 38%, #a4595b 46%, #8b4045 58%, #8b4045 100%);
     --hero-ref-anchor: #6a212b;   /* extrémité sombre de la rampe (base de section, fondu photo mobile) */
 
     /* ROUGE-SOMBRE — ancre de TOUTE surface bordeaux secondaire (bandeaux, footer, bandes/

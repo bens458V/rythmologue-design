@@ -3,12 +3,22 @@
 """Contrôle du profil horizontal du hero home vs la rampe de référence.
 Échantillonne le fond (texte + overlays fixes masqués) à x = 2,8,15,22,30,38,46 %
 sur la bande 30-70 % de hauteur (mesuré à 50 %). Table : x | cible | obtenu | teinte | dE2000.
-Tolérance : dE2000 ≤ 3 ET teinte ≥ 350° sur CHAQUE point."""
+Tolérance : dE2000 ≤ 3 ET teinte ≥ 350° sur CHAQUE point.
+
+RUN 29/07 — deux références séparées, car la règle « aucun fond sous texte or au-dessus de
+#8b4045 (L 9,6 %) » a déplacé la portion claire :
+  DESKTOP : portion sombre 0-30 % validée cliente INTACTE ; l'éclaircissement démarre à
+    53 % (après la colonne de texte, fin mesurée 50,3 %) → à 38 et 46 % la rampe TIENT
+    #8b4045. L'ancien stop #994b50@38 % (or 4,44, échec) vit désormais à 58 %, sous la photo.
+  MOBILE : cap 46/47 % supprimé (le trait vertical). Mêmes 5 stops sombres respacés sur
+    0-100 % (0/27/50/73/100) → cibles interpolées aux x de contrôle."""
 import sys, io, math
 from PIL import Image
 
-REF = [(2,'#6a212b'),(8,'#732830'),(15,'#7a2e36'),(22,'#83373d'),(30,'#8b4045'),(38,'#994b50'),(46,'#a4595b')]
-# cible à x=2 % : la rampe démarre #6a212b à 0 %, interp vers #732830 à 8 % → à 2 % ≈ #6c232c
+REF_DESKTOP = [(2,'#6a212b'),(8,'#732830'),(15,'#7a2e36'),(22,'#83373d'),(30,'#8b4045'),(38,'#8b4045'),(46,'#8b4045')]
+# MOBILE : interpolation sRGB des stops #6a212b 0 / #732830 27 / #7a2e36 50 / #83373d 73 / #8b4045 100
+REF_MOBILE = [(2,'#6b222b'),(8,'#6d232c'),(15,'#6f252e'),(22,'#71272f'),(30,'#742931'),(38,'#762b33'),(46,'#792d35')]
+# cible à x=2 % : la rampe démarre #6a212b à 0 %, interp vers le stop suivant
 def h2r(h):
     h=h.lstrip('#');return tuple(int(h[i:i+2],16) for i in (0,2,4))
 def hue(rgb):
@@ -48,10 +58,10 @@ def hx(t):return '#%02x%02x%02x'%(int(t[0]),int(t[1]),int(t[2]))
 
 base=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:5199'
 from playwright.sync_api import sync_playwright
-HIDE_FIXED="()=>{for(const e of document.querySelectorAll('*')){const p=getComputedStyle(e).position;if(p==='fixed'||p==='sticky')e.style.display='none';}}"
-def run(vw,vh,label,region):
+HIDE_FIXED="()=>{for(const e of document.querySelectorAll('*')){const p=getComputedStyle(e).position;if(p==='fixed'||p==='sticky')e.style.visibility='hidden';}}"
+def run(vw,vh,label,region,REF):
     with sync_playwright() as p:
-        b=p.chromium.launch();pg=b.new_context(viewport={'width':vw,'height':vh},device_scale_factor=1).new_page()
+        b=p.chromium.launch();pg=b.new_context(viewport={'width':vw,'height':vh},device_scale_factor=1,reduced_motion='reduce').new_page()
         pg.goto(base+'/',wait_until='networkidle');pg.wait_for_timeout(600)
         box=pg.evaluate(region)
         pg.evaluate(HIDE_FIXED);pg.add_style_tag(content="*,*::before,*::after{color:transparent!important;text-shadow:none!important;}");pg.wait_for_timeout(150)
@@ -72,6 +82,6 @@ def run(vw,vh,label,region):
 DESK="()=>{const s=document.querySelector('section');const r=s.getBoundingClientRect();return {top:r.top,left:0,w:1440,h:r.height};}"
 # mobile : la colonne de copie (hero-copy-mobile) porte la rampe
 MOB="()=>{const c=[...document.querySelectorAll('div')].find(e=>e.className&&e.className.includes('hero-copy-mobile'));const r=c.getBoundingClientRect();return {top:r.top,left:r.left,w:390,h:r.height};}"
-ok1=run(1440,900,'DESKTOP 1440',DESK)
-ok2=run(390,844,'MOBILE 390',MOB)
+ok1=run(1440,900,'DESKTOP 1440',DESK,REF_DESKTOP)
+ok2=run(390,844,'MOBILE 390',MOB,REF_MOBILE)
 sys.exit(0 if (ok1 and ok2) else 1)

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import MobileDrawer from './MobileDrawer'
+import OgImage from '../ui/OgImage'
 import { site, DOCTOLIB_URL } from '../../data/site'
 
 // Max 5 top-level items (critique §1). Cardio Check-Up + Montres demoted.
@@ -63,6 +64,16 @@ export default function Navbar() {
   }, [])
 
   useEffect(() => { setOpenDrawer(false); setOpenMenu(null) }, [pathname])
+
+  // Escape ferme le dropdown ouvert quel que soit le porteur du focus (survol souris
+  // → focus sur body, focus sur le lien parent, focus dans le popover) : un onKeyDown
+  // posé sur le popover ne couvrait que le dernier cas (D1, run fonctionnel 29/07).
+  useEffect(() => {
+    if (!openMenu) return
+    const onKey = (e) => e.key === 'Escape' && setOpenMenu(null)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [openMenu])
 
   // Toutes les pages ont désormais un hero sombre en tête (home immersif + PageHero
   // sombre sur les pages intérieures). Tant qu'on n'a pas scrollé, le texte nav est
@@ -162,7 +173,6 @@ export default function Navbar() {
                   className={`absolute left-0 top-full w-64 pt-3 transition-all duration-200 ease-calm ${
                     openMenu === item.label ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-1 opacity-0'
                   }`}
-                  onKeyDown={(e) => e.key === 'Escape' && setOpenMenu(null)}
                 >
                   <div className="relative rounded-xl2 border border-bordeaux/15 bg-craie shadow-lift">
                     <span
@@ -239,6 +249,8 @@ export default function Navbar() {
     {/* Rendered OUTSIDE <header>: the scrolled header uses backdrop-filter,
         which would otherwise become the containing block for this fixed
         overlay and mis-position it after scrolling. */}
+    {/* og:image global — vit ici car Seo.jsx et App.jsx sont gelés (cf. OgImage.jsx) */}
+    <OgImage />
     <MobileDrawer open={openDrawer} onClose={() => setOpenDrawer(false)} nav={primaryNav} />
     </>
   )

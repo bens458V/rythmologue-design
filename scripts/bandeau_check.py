@@ -32,7 +32,7 @@ def hx(t):return '#%02x%02x%02x'%(int(t[0]),int(t[1]),int(t[2]))
 
 base='http://localhost:5199'
 from playwright.sync_api import sync_playwright
-HIDE_FIXED="()=>{for(const e of document.querySelectorAll('*')){const p=getComputedStyle(e).position;if(p==='fixed'||p==='sticky')e.style.display='none';}}"
+HIDE_FIXED="()=>{for(const e of document.querySelectorAll('*')){const p=getComputedStyle(e).position;if(p==='fixed'||p==='sticky')e.style.visibility='hidden';}}"
 HIDE_TXT="*,*::before,*::after{color:transparent!important;text-shadow:none!important;}"
 # or = couleur calculée dont la teinte est ~ doré (35-55°) et clair
 def is_gold(rgb):

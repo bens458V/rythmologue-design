@@ -1,15 +1,20 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { site, DOCTOLIB_URL } from '../../data/site'
 
+const FOCUSABLE = 'a[href], button:not([disabled])'
+
 /**
- * Full-screen mobile/tablet nav over "Nuit Médicale".
+ * Full-screen mobile/tablet nav sur l'ancre rouge du hero (--hero-ref-anchor #6a212b,
+ * famille bandeaux edf7978 — remplace l'encre brune, décision Bens 29/07).
  * Large 48px+ touch targets, pinned booking CTA, morphing close (X).
  * Locks body scroll and traps focus context while open.
  */
 export default function MobileDrawer({ open, onClose, nav }) {
   const reduce = useReducedMotion()
+  const rootRef = useRef(null)
+  const prevFocus = useRef(null)
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
@@ -22,6 +27,33 @@ export default function MobileDrawer({ open, onClose, nav }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [open, onClose])
 
+  // Focus trap (D2, run fonctionnel 29/07) : aria-modal sans trap laissait Tab
+  // s'échapper derrière l'overlay. À l'ouverture le focus entre dans le drawer ;
+  // à la fermeture il est restitué au déclencheur (bouton hamburger).
+  useEffect(() => {
+    if (!open) return
+    prevFocus.current = document.activeElement
+    const t = setTimeout(() => {
+      const first = rootRef.current && rootRef.current.querySelector(FOCUSABLE)
+      if (first) first.focus()
+    }, 0)
+    return () => {
+      clearTimeout(t)
+      if (prevFocus.current && typeof prevFocus.current.focus === 'function') prevFocus.current.focus()
+    }
+  }, [open])
+
+  const trapTab = (e) => {
+    if (e.key !== 'Tab' || !rootRef.current) return
+    const items = [...rootRef.current.querySelectorAll(FOCUSABLE)]
+    if (!items.length) return
+    const first = items[0]
+    const last = items[items.length - 1]
+    if (!rootRef.current.contains(document.activeElement)) { e.preventDefault(); first.focus() }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+  }
+
   const ease = [0.22, 1, 0.36, 1]
 
   return (
@@ -29,10 +61,12 @@ export default function MobileDrawer({ open, onClose, nav }) {
       {open && (
         <motion.div
           id="mobile-drawer"
+          ref={rootRef}
+          onKeyDown={trapTab}
           role="dialog"
           aria-modal="true"
           aria-label="Menu de navigation"
-          className="fixed inset-0 z-[60] flex flex-col bg-encre-nuit text-craie lg:hidden"
+          className="fixed inset-0 z-[60] flex flex-col bg-[var(--hero-ref-anchor)] text-craie lg:hidden"
           initial={reduce ? { opacity: 0 } : { opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
           exit={reduce ? { opacity: 0 } : { opacity: 0, y: -12 }}
