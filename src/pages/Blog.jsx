@@ -48,11 +48,14 @@ export default function Blog() {
                     frame-premium (le /12 ne compilait pas : le bord affiché était le gris
                     preflight — exactement le « bord gris tech » visé par le run). */}
                 <Link to={`/blog/${a.slug}`} className="frame-premium frame-premium-hover group flex h-full flex-col rounded-xl2 p-6 shadow-warm transition-all duration-200 hover:-translate-y-1 hover:shadow-warm-lift">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="rounded-full bg-bordeaux/10 px-2.5 py-1 text-2xs font-semibold text-bordeaux">
+                  {/* Rubrique et metadonnee empilees : sur trois colonnes, la ligne unique
+                      ne tient pour aucun libelle (289 px disponibles, 304 a 369 necessaires),
+                      et les deux se coupaient en milieu de mot. */}
+                  <div className="flex flex-col items-start gap-2">
+                    <span className="whitespace-nowrap rounded-full bg-bordeaux/10 px-2.5 py-1 text-2xs font-semibold text-bordeaux">
                       {categoryLabel(a.category)}
                     </span>
-                    <span className="font-sans font-medium text-[10px] uppercase tracking-eyebrow text-brume">{a.read} · {a.date}</span>
+                    <span className="whitespace-nowrap font-sans font-medium text-[10px] uppercase tracking-eyebrow text-brume">{a.read} · {a.date}</span>
                   </div>
                   <h2 className="mt-4 font-display text-xl leading-snug text-marine group-hover:text-bordeaux">{a.title}</h2>
                   <p className="mt-3 flex-1 text-sm text-brume">{a.excerpt}</p>

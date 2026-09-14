@@ -5,7 +5,7 @@ import { Helmet } from 'react-helmet-async'
  * is the site's biggest GEO asset — see RESEARCH §4.
  */
 export default function Seo({ title, description, schema, path = '' }) {
-  const url = `https://www.rythmologue.fr${path}`
+  const url = `https://www.rythmologue.com${path}`
   const fullTitle = title
     ? `${title} · Dr Sana Amraoui`
     : 'Dr Sana Amraoui, rythmologue interventionnelle · Paris'
@@ -34,7 +34,7 @@ export const physicianSchema = {
   jobTitle: 'Cheffe d’unité au département de cardiologie et d’arythmie, Hôpital Américain de Paris',
   description:
     'Rythmologue interventionnelle, cheffe d’unité au département de cardiologie et d’arythmie à l’Hôpital Américain de Paris.',
-  url: 'https://www.rythmologue.fr',
+  url: 'https://www.rythmologue.com',
   telephone: '+33755505258',
   alumniOf: [
     { '@type': 'CollegeOrUniversity', name: 'London School of Economics' },

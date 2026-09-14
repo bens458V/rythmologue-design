@@ -1,7 +1,7 @@
 import { useParams, Link } from 'react-router-dom'
 import Seo from '../components/ui/Seo'
 import PageHero from '../components/ui/PageHero'
-import { Container, Section, Reveal } from '../components/ui/primitives'
+import { Button, Container, Section, Reveal } from '../components/ui/primitives'
 import InlineCTA from '../components/ui/InlineCTA'
 import YouTubeEmbed from '../components/ui/YouTubeEmbed'
 import { articles, categoryLabel } from '../data/content'
@@ -52,6 +52,25 @@ function Block({ b }) {
           <YouTubeEmbed url={b.videoId} title={b.caption || ''} caption={b.caption} />
         </div>
       )
+    case 'cta':
+      // Lien de rendez-vous pose dans le fil du texte, sur un motif Doctolib precis
+      // (le bouton de bas de page, lui, ouvre l'agenda general).
+      return (
+        <div className="mt-5">
+          {b.text && (
+            <p className="font-sans text-[1.0625rem] leading-[1.75] text-ardoise">{b.text}</p>
+          )}
+          <Button
+            href={b.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="ghost"
+            className="mt-3"
+          >
+            {b.label}
+          </Button>
+        </div>
+      )
     case 'p':
     default:
       return <p className="mt-5 font-sans text-[1.0625rem] leading-[1.75] text-ardoise">{b.text}</p>
@@ -76,7 +95,12 @@ export default function Article() {
 
   return (
     <>
-      <Seo path={`/blog/${article.slug}`} title={article.title} description={article.excerpt} />
+      <Seo
+        path={`/blog/${article.slug}`}
+        /* seoTitle : titre du resultat Google quand il doit differer du titre de l'article. */
+        title={article.seoTitle || article.title}
+        description={article.excerpt}
+      />
 
       <PageHero
         variant="resolved"
